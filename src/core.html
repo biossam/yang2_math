@@ -591,7 +591,7 @@ function renderShelf(){
 function placeCats(m){
   const hero=m.querySelector('.hero');if(hero)hero.insertAdjacentHTML('beforeend',hcat('hero',CAT.peek(B('hero'),40),'heroc'));
   const fc=m.querySelector('.card:last-of-type');if(fc&&!hero&&VIEW!=='run')fc.insertAdjacentHTML('beforeend',hcat('card',CAT.tail(B('card')),'cardc'));
-  const mhc=m.querySelector('.mhcard');if(mhc){const h=hcat('mhout',CAT.peek(B('mhout'),34),'mhoutc');if(h)mhc.insertAdjacentHTML('beforeend',h+((S.cats||[]).includes('mhout')?'':'<span class="pawtrail" aria-hidden="true">🐾<i>🐾</i>🐾</span>'))}
+  const mhc=m.querySelector('.mhcard');if(mhc){const h=hcat('mhout',CAT.peek(B('mhout'),34),'mhoutc');if(h)mhc.insertAdjacentHTML('afterend','<div class="mhoutw">'+h+((S.cats||[]).includes('mhout')?'':'<span class="pawtrail" aria-hidden="true">🐾<i>🐾</i>🐾</span>')+'</div>')}/* 미니홈피 버튼 밖(바로 아래)에 숨겨야 눌러도 미니홈피로 넘어가지 않아요 */
   const dly=m.querySelector('.daily');if(dly)dly.insertAdjacentHTML('beforeend',hcat('daily',CAT.loaf(B('daily'),46),'dailyc'));
   const nav=document.querySelector('.topnav');if(nav){const o=nav.querySelector('.navc');if(o)o.remove();}if(nav)nav.insertAdjacentHTML('beforeend',hcat('nav',CAT.peek(B('nav'),28),'navc'));
 }

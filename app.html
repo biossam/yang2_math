@@ -1,4 +1,4 @@
-<!doctype html><html><head><title>yang2수학</title><script>var APPVER="11-26 21:38"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
+<!doctype html><html><head><title>yang2수학</title><script>var APPVER="11-30 08:57"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
 .recbox .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.recbox .rbtn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;background:#FF7563;color:#fff;cursor:pointer}
 .recbox .rbtn.stop{background:#2B2B38}.recbox .rbtn.ghost{background:transparent;color:var(--sub,#8a7f72);border:1.5px solid var(--line,#E9DCC6)}
 .recbox .rt{font-variant-numeric:tabular-nums;font-weight:800}.recbox .dot{width:10px;height:10px;border-radius:50%;background:#FF4B3A;animation:rblink 1s infinite}@keyframes rblink{50%{opacity:.2}}
@@ -158,8 +158,9 @@
 @media (max-width:340px){.tb{padding:4px 6px;gap:2px}}
 @media (max-width:360px){.topbar .brand{display:none}.topbar{justify-content:flex-end}}
 .mhcard{position:relative}
-.mhoutc{position:absolute!important;right:44px;bottom:-16px}
-.pawtrail{position:absolute;right:8px;bottom:2px;font-size:11px;opacity:.5;letter-spacing:4px;transform:rotate(-14deg);pointer-events:none}
+.mhoutw{position:relative;height:0;z-index:3}
+.mhoutc{position:absolute!important;right:44px;top:-14px}
+.pawtrail{position:absolute;right:8px;top:-20px;font-size:11px;opacity:.5;letter-spacing:4px;transform:rotate(-14deg);pointer-events:none}
 .pawtrail i{font-style:normal;display:inline-block;transform:translateY(-5px)}
 </style></head><body>
 <!DOCTYPE html>
@@ -1734,7 +1735,7 @@ function renderShelf(){
 function placeCats(m){
   const hero=m.querySelector('.hero');if(hero)hero.insertAdjacentHTML('beforeend',hcat('hero',CAT.peek(B('hero'),40),'heroc'));
   const fc=m.querySelector('.card:last-of-type');if(fc&&!hero&&VIEW!=='run')fc.insertAdjacentHTML('beforeend',hcat('card',CAT.tail(B('card')),'cardc'));
-  const mhc=m.querySelector('.mhcard');if(mhc){const h=hcat('mhout',CAT.peek(B('mhout'),34),'mhoutc');if(h)mhc.insertAdjacentHTML('beforeend',h+((S.cats||[]).includes('mhout')?'':'<span class="pawtrail" aria-hidden="true">🐾<i>🐾</i>🐾</span>'))}
+  const mhc=m.querySelector('.mhcard');if(mhc){const h=hcat('mhout',CAT.peek(B('mhout'),34),'mhoutc');if(h)mhc.insertAdjacentHTML('afterend','<div class="mhoutw">'+h+((S.cats||[]).includes('mhout')?'':'<span class="pawtrail" aria-hidden="true">🐾<i>🐾</i>🐾</span>')+'</div>')}/* 미니홈피 버튼 밖(바로 아래)에 숨겨야 눌러도 미니홈피로 넘어가지 않아요 */
   const dly=m.querySelector('.daily');if(dly)dly.insertAdjacentHTML('beforeend',hcat('daily',CAT.loaf(B('daily'),46),'dailyc'));
   const nav=document.querySelector('.topnav');if(nav){const o=nav.querySelector('.navc');if(o)o.remove();}if(nav)nav.insertAdjacentHTML('beforeend',hcat('nav',CAT.peek(B('nav'),28),'navc'));
 }
