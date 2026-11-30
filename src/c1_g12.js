@@ -84,11 +84,11 @@ Object.assign(GEN,{
  n14c(){const a=ri(51,99);const k=pick([1,10]);return Math.random()<.5&&a+k<=100?sa(1,`${a}보다 ${k} 큰 수는?`,a+k,`${a} + ${k} = ${a+k}`):sa(1,`${a}보다 ${k} 작은 수는?`,a-k,`${a} − ${k} = ${a-k}`)},
  n15a(){const t1=ri(1,7),o1=ri(0,8),t2=ri(1,8-t1),o2=ri(0,9-o1);const a=t1*10+o1,b=Math.random()<.3?o2:t2*10+o2;return sa(1,`${a} + ${b} = ?`,a+b,`낱개 ${o1} + ${o2} = ${o1+o2}, 묶음끼리 더하면 ${a+b}`)},
  n15b(){const t1=ri(2,9),o1=ri(1,9),t2=ri(1,t1),o2=ri(0,o1);const a=t1*10+o1,b=Math.random()<.3?o2:t2*10+o2;if(a===b||!b)return GEN.n15b();return sa(1,`${a} − ${b} = ?`,a-b,`낱개 ${o1} − ${o2} = ${o1-o2}, 묶음끼리 빼면 ${a-b}`)},
- g13a(){const k=pick([3,4,0]);const nm={3:'△ 모양',4:'□ 모양',0:'○ 모양'};if(Math.random()<.5)return fig(mc(1,'그림은 어떤 모양일까요?',nm[k],Object.values(nm).filter(v=>v!==nm[k]),k?`뾰족한 곳이 ${k}군데 → ${nm[k]}`:'뾰족한 곳이 없는 둥근 모양 → ○ 모양'),figPoly(k,pick(PAL)));const n=pick([3,4]);return mc(1,`뾰족한 곳이 ${n}군데인 모양은?`,nm[n],Object.values(nm).filter(v=>v!==nm[n]),`${nm[n]}은 뾰족한 곳이 ${n}군데예요.`)},
+ g13a(){const k=pick([3,4,0]);const nm={3:'△ 모양',4:'□ 모양',0:'○ 모양'};if(Math.random()<.5)return fig(mc(1,'그림은 어떤 모양일까요?',nm[k],Object.values(nm).filter(v=>v!==nm[k]),k?`뾰족한 곳이 ${k}군데 → ${nm[k]}`:'뾰족한 곳이 없는 둥근 모양 → ○ 모양'),k===4?SV(110,100,`<rect x="15" y="10" width="80" height="80" rx="3" fill="${pick(PAL)}" stroke="${INK}" stroke-width="2.2"/>`):figPoly(k,pick(PAL)));const n=pick([3,4]);return mc(1,`뾰족한 곳이 ${n}군데인 모양은?`,nm[n],Object.values(nm).filter(v=>v!==nm[n]),`${nm[n]}은 뾰족한 곳이 ${n}군데예요.`)},
  n16a(){const a=ri(1,9);return sa(1,`${a} + □ = 10, □는?`,10-a,`${a}와 ${10-a}를 더하면 10`)},
  n16b(){const a=ri(2,9),b=ri(11-a,9);return mc(1,`${a} + ${b} = ?`,String(a+b),balDs(a+b,[],1).map(String),`${a}에 ${10-a}를 더해 10, 남은 ${b-(10-a)}를 더해 ${a+b}`)},
  n16c(){if(Math.random()<.5){const a=ri(1,9),b=10-a,c=ri(1,9);const o=shuffle([a,b,c]);return sa(1,`${o[0]} + ${o[1]} + ${o[2]} = ?`,a+b+c,`${a} + ${b} = 10을 먼저 → 10 + ${c} = ${10+c}`)}const n=ri(11,18),b=ri(n-9,9);return mc(1,`${n} − ${b} = ?`,String(n-b),numDs(n-b).map(String),`${n}에서 ${n-10}을 빼 10, ${b-(n-10)}을 더 빼면 ${n-b}`)},
- g14a(){const h=ri(1,12),half=Math.random()<.5;const ans=half?`${h}시 30분`:`${h}시`;const h2=h%12+1;return fig(mc(1,'시계가 나타내는 시각은?',ans,half?[`${h}시`,`${h2}시 30분`,`${h2}시`,`6시 ${h}분`]:[`${h}시 30분`,`${h}시 12분`,`${h2}시`,`${h===1?12:h-1}시`],half?`긴바늘이 6, 짧은바늘이 ${h}와 ${h2} 사이 → ${ans}`:`긴바늘이 12, 짧은바늘이 ${h} → ${ans}`),figClock(h,half?30:0))},
+ g14a(){const h=ri(1,12),half=Math.random()<.5;const ans=half?`${h}시 30분`:`${h}시`;const h2=h%12+1;return fig(mc(1,'시계가 나타내는 시각은?',ans,half?[`${h}시`,`${h2}시 30분`,`${h2}시`,`${h===1?12:h-1}시 30분`]:[`${h}시 30분`,`${h2}시`,`${h===1?12:h-1}시`,`${h===1?12:h-1}시 30분`],half?`긴바늘이 6, 짧은바늘이 ${h}와 ${h2} 사이 → ${ans}`:`긴바늘이 12, 짧은바늘이 ${h} → ${ans}`),figClock(h,half?30:0))},
  r11a(){const s=ri(0,20),k=pick([1,2,3,5,10]);const up=Math.random()<.7||s<5*k;const a=[0,1,2,3,4].map(i=>up?s+i*k:s+(5-i)*k);const v=up?s+5*k:s;return mc(1,`${a.join(', ')}, □ 에 알맞은 수는?`,String(v),balDs(v,[],k).map(String),`${k}씩 ${up?'커지는':'작아지는'} 규칙 → ${v}`)},
  r11b(){const S=['○','△','◇','☆','♡'];const u=shuffle(S).slice(0,pick([2,3]));const rep=pick([[0,1],[0,0,1],[0,1,1],[0,1,2]].filter(r=>Math.max(...r)<u.length));const L=rep.length*2+ri(0,rep.length-1);const seq=[];for(let i=0;i<=L;i++)seq.push(u[rep[i%rep.length]]);const v=seq.pop();return mc(1,`${seq.join(' ')} □ 에 알맞은 모양은?`,v,S.filter(x=>x!==v).slice(0,3),`「${rep.map(i=>u[i]).join(' ')}」 모양이 반복돼요 → ${v}`)}
 });
@@ -164,7 +164,7 @@ CONCEPTS.push(
 {id:'r21',u:'2R',ex:'2-2',t:'규칙 찾기 (덧셈표·곱셈표)',
  sum:['**덧셈표**: 오른쪽으로 갈수록 1씩, 아래로 갈수록 1씩 커져요.','**곱셈표**: □단의 수는 □씩 커져요. (5단은 5씩)','곱셈표에서 ↘ 대각선을 기준으로 접으면 같은 수가 만나요. (3 × 4 = 4 × 3)','무늬, 쌓기나무 개수에서도 반복되거나 늘어나는 규칙을 찾을 수 있어요.'],
  fl:[['곱셈표 7단은 몇씩 커질까요?','7씩'],['4, 8, 12, 16 은 몇 단?','4단'],['덧셈표에서 아래로 한 칸 가면?','1 커져요']],
- bk:{q:'덧셈표와 곱셈표에서 찾을 수 있는 규칙을 세 가지 이상 써 보세요.',pts:['덧셈표: 오른쪽·아래로 1씩 커짐','곱셈표: □단은 □씩 커짐','곱셈표 대각선 대칭','다음 수 예측하기']},
+ bk:{q:'덧셈표와 곱셈표에서 찾을 수 있는 규칙을 세 가지 이상 써 보세요.',pts:['덧셈표: 오른쪽·아래로 1씩 커짐','곱셈표: □단은 □씩 커짐','곱셈표 ↘ 선으로 접으면 같은 수가 만남','다음 수 예측하기']},
  pr:[P(1,'ox','곱셈표의 6단에 있는 수는 모두 짝수예요.',true,'6 × □는 언제나 짝수예요.'),P(2,'self','곱셈표의 5단에 있는 수의 일의 자리 숫자에서 찾을 수 있는 규칙을 말해 보세요.',null,'5, 10, 15, 20 … 일의 자리 숫자가 5와 0으로 번갈아 나와요.')],
  gen:['r21a','r11a']}
 );

@@ -298,7 +298,7 @@ function poly(cs,v='x'){let s='';const d=cs.length-1;cs.forEach((co,i)=>{const p
 function lin(a,b,c){let s=term(a,'x',true);s+=term(b,'y',!s);s+=term(c,'',!s);return s+' = 0'}
 function cx(re,im){if(im===0)return N(re);const ip=Math.abs(im)===1?'i':Math.abs(im)+'i';if(re===0)return (im<0?'−':'')+ip;return N(re)+(im<0?' − ':' + ')+ip}
 function numD(n,pos){const c=[n+1,n-1,n+2,n-2,-n,n*2,n+3,n-3,n+4];return c.filter(v=>v!==n&&(!pos||v>0)).map(N)}
-function mc(l,q,ans,ds,s){const seen=new Set([ans]);const c=[ans];for(const d of ds){if(!seen.has(d)){seen.add(d);c.push(d)}if(c.length===4)break}const num=String(ans).replace('−','-');if(c.length<4&&/^-?\d+$/.test(num)){for(const d of numD(+num,+num>0)){if(!seen.has(d)){seen.add(d);c.push(d)}if(c.length===4)break}}return {l,t:'mc',q,x:c,s}}
+function mc(l,q,ans,ds,s){const seen=new Set([ans]);const c=[ans];for(const d of ds){if(!seen.has(d)){seen.add(d);c.push(d)}if(c.length===4)break}const num=String(ans).replace('−','-');if(c.length<4&&/^-?\d+$/.test(num)&&!ds.some(d=>/[가-힣]/.test(String(d)))){/* '같아요' 같은 말 보기가 있으면 엉뚱한 수로 채우지 않아요 */for(const d of numD(+num,+num>0)){if(!seen.has(d)){seen.add(d);c.push(d)}if(c.length===4)break}}return {l,t:'mc',q,x:c,s}}
 function mat(m){return '⟦'+m.map(r=>r.map(N).join(',')).join(';')+'⟧'}
 const fact=n=>n<=1?1:n*fact(n-1);
 const nPr=(n,r)=>fact(n)/fact(n-r), nCr=(n,r)=>nPr(n,r)/fact(r);
