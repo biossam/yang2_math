@@ -28,7 +28,7 @@ async def main():
                 await pg.fill('#selftxt','과정을 차례대로 써 봤어요 1234');await pg.click('[data-act="reveal"]');await pg.evaluate("()=>document.querySelectorAll('.ckl input').forEach(c=>c.checked=true)");await pg.click('[data-self="1"]')
             await pg.wait_for_timeout(200)
             if i==0: await pg.screenshot(path=OUT+'04_answered.png',full_page=True)
-            await pg.click('[data-act="pnext"]');await pg.wait_for_timeout(200)
+            await pg.click('[data-act="pnext"]');await pg.wait_for_timeout(200);await pg.evaluate("()=>{if(document.getElementById('modal').classList.contains('on'))closeModal()}")
         await pg.screenshot(path=OUT+'05_done.png')
         await pg.click('[data-act="finish"]');await pg.wait_for_timeout(1500)
         await pg.screenshot(path=OUT+'06_home.png',full_page=True)
