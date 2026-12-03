@@ -545,7 +545,7 @@ function rewardSet(){const ps=RUN.steps.find(s=>s.k==='probs');if(!ps||!ps.list)
   S.fixStar=S.fixStar&&S.fixStar.d===t?S.fixStar:{d:t,n:0};const bonus=Math.min(fixOk,FIX_CAP-S.fixStar.n);S.fixStar.n+=bonus;
   let pend=0;if(RUN.mode!=='fix'&&!an&&na){const due=S.fixDue&&S.fixDue.d===t?S.fixDue.n:0;pend=RUN.mode==='session'?2:1;S.fixDue={d:t,n:Math.min(3,due+pend)}}
   if(RUN.mode==='fix'&&ratio>=.5&&S.fixDue&&S.fixDue.d===t){an=S.fixDue.n;S.fixDue=null}
-  RUN.reward={stars,bonus,an,good,n:na,self,fast,pend,wrong,capped:fixOk>bonus};setDone(an,stars+bonus)}
+  RUN.reward={stars,bonus,an,good,n:na,self,fast,pend,wrong,capped:fixOk>bonus};try{shCare(good,fixOk,RUN.mode)}catch(e){}setDone(an,stars+bonus)}
 function rewardHTML(){const w=RUN.reward;if(!w)return '';const want=w.stars+w.bonus,tot=w.got==null?want:w.got;const e=typeof starToday==='function'?starToday():{n:0};
   const why=(w.n?(RUN.mode==='fix'?`비슷한 문제 ${w.n}개 중 <b>${w.good}개</b>를 고쳤어요`:`${w.n}문제 중 <b>${w.good}개</b>를 맞혔어요`):'앱이 채점하는 문제가 없었어요')+(w.self?` <span class="small">(스스로 채점한 ${w.self}문제는 참여로만 세요)</span>`:'');
   return `<div class="card rwcard"><div class="rwstar">${tot?'⭐'.repeat(Math.min(tot,5))+` <b>+${tot}</b>`:'☆ 0'}</div><p>${why}${w.bonus?` · 틀린 문제 고치기 보너스 ⭐${w.bonus}`:''}${w.capped?' <span class="small">(고치기 보너스는 하루 ⭐'+FIX_CAP+'까지)</span>':''}</p>
