@@ -48,3 +48,8 @@
 .shtsteps i.now{opacity:1;background:#FFE3A3;box-shadow:0 0 0 3px #F0B85A}.shtsteps i.done{opacity:1;background:#D8F3E6}
 .shtbtns{text-align:center;min-height:52px}.shtbtns .cambig{width:auto;min-width:220px}.shtdone{font-family:'Jua',sans-serif;font-size:18px;color:#4A3B33;margin-bottom:8px}.shtdone b{color:#E0607E}
 @media (max-width:420px){.shtbox{padding:8px}.shtsteps i{width:28px;height:28px;font-size:14px}}
+/* 강아지 산책길: 집사가 목줄을 잡고 옆에 서요 */
+.shp-walk .shtstaff{left:34%;bottom:12%;width:15%}
+.shp-walk .shtstaff svg{transform:none}
+.shp-walk .shtcat{left:54%;bottom:14%}
+.shp-walk .shtfx{left:54%;bottom:32%}
