@@ -11,7 +11,7 @@ await p.evaluate(()=>{const ids=Object.keys(C);const L=[];for(const cid of ids){
 for(let k=0;k<3;k++){await p.waitForTimeout(3200);await p.click('[data-pick="0"]');await p.waitForTimeout(200);await p.click('[data-act="pnext"]');await p.waitForTimeout(300)}
 console.log('after set',await p.evaluate(()=>JSON.stringify(S.room.shelter.cur)));
 // fake 4 more days + hearts
-await p.evaluate(()=>{const c=S.room.shelter.cur;for(let k=1;k<3;k++)c.days[dayStr(today()-k)]=1;c.hearts=11;save();RM_TAB='room';go('room')});await p.waitForTimeout(1500);await (await p.$('#rmscene')).screenshot({path:'/tmp/sht/sh2.png'});
+console.log('ready4',await p.evaluate(()=>{const c=S.room.shelter.cur;for(let k=1;k<4;k++)c.days[dayStr(today()-k)]=1;c.hearts=11;return shReady(c)}));await p.evaluate(()=>{const c=S.room.shelter.cur;for(let k=1;k<4;k++)c.days[dayStr(today()-k)]=1;c.hearts=11;save();console.log('4days ready?',shReady(c));for(let k=4;k<5;k++)c.days[dayStr(today()-k)]=1;save();RM_TAB='room';go('room')});await p.waitForTimeout(1500);await (await p.$('#rmscene')).screenshot({path:'/tmp/sht/sh2.png'});
 await p.evaluate(()=>{RM_TAB='shel';render()});await p.waitForTimeout(300);await p.screenshot({path:'/tmp/sht/sh3.png'});
 await p.click('[data-shadopt]');await p.waitForTimeout(300);await p.click('[data-shdo]');await p.waitForTimeout(200);console.log('blocked',await p.evaluate(()=>!!S.room.shelter.cur));
 for(const cb of await p.$$('[data-shpl]'))await cb.check();await p.fill('[data-shname]','몽실이');await p.screenshot({path:'/tmp/sht/sh4.png'});await p.click('[data-shdo]');await p.waitForTimeout(300);
