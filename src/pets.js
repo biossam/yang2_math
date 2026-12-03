@@ -206,7 +206,6 @@ function dFace(B,closed){
   return `${earsB}${fluff}<path d="${HEAD}" fill="${B.b}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>${pat}${earsF}${wr}${eyes}${beard}${muzzle}${tongue}${nose}${mouth}<ellipse cx="${20-ex-3}" cy="${ey+3.6}" rx="1.8" ry="1" fill="#F29C8F" opacity=".45"/><ellipse cx="${20+ex+3}" cy="${ey+3.6}" rx="1.8" ry="1" fill="#F29C8F" opacity=".45"/>`;
 }
 const isB=c=>typeof c==='object';
-const BRX=new Proxy(BREEDS,{get(t,k){if(typeof k==='string'&&/^\d+$/.test(k)&&+k>=150)return shBreed(+k);return Reflect.get(t,k)}});
 const cb=c=>isB(c)?c:CATC[c];
 function bFace(B,closed){
   if(B.sp==='d')return dFace(B,closed);
