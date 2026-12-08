@@ -512,14 +512,16 @@ function catFall(el){const t=document.createElement('span');t.innerHTML=el.datas
 function catBig(b){const u=catImg(b);return u?`<img class="catph" src="${u}" alt="" data-fb='${`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`}
 function dexHTML(){const dx=S.dex||{};const n=Object.keys(dx).length;
   return `<div class="dex">${BREEDS.filter(b=>spOK(b)||dx[b.i]).map(b=>dx[b.i]?`<button class="dexi on" data-dexb="${b.i}">${catImg(b)?`<img class="dexph" src="${catImg(b)}" alt="" loading="lazy" data-fb='${`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`}<span>${esc(b.n)}</span></button>`:`<div class="dexi"><svg viewBox="0 -2 40 36" width="44" height="40" class="sil">${bFace(b)}</svg><span>???</span></div>`).join('')}</div><p class="small muted center">${n}/${BREEDS.filter(spOK).length}종 만났어요</p>`}
-function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 7일 연속 공부하면 한 마리를 선물로 받아요! 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요.`,[{t:'🏠 미니홈피에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
+function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 7일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.`,[{t:'🏠 미니홈피에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
 let LOST_SHOWN=false;
+// 토·일요일은 학교에서 공부하지 않으니, 문제를 안 풀어도 친구가 떠나지 않아요
+const isWeekend=n=>{const w=new Date(n*86400000).getUTCDay();return w===0||w===6};
 function dexDecay(){
   const t=today();S.dex=S.dex||{};
   if(S.dexChecked==null){S.dexChecked=t-1;save();return}
   let changed=false;
   for(let d=S.dexChecked+1;d<=t-1;d++){
-    if(!solvedOn(d)){const ks=Object.keys(S.dex);if(ks.length){const k=ks[Math.floor(Math.random()*ks.length)];delete S.dex[k];(S.lostNote=S.lostNote||[]).push(+k)}}
+    if(!solvedOn(d)&&!isWeekend(d)){const ks=Object.keys(S.dex);if(ks.length){const k=ks[Math.floor(Math.random()*ks.length)];delete S.dex[k];(S.lostNote=S.lostNote||[]).push(+k)}}
     S.dexChecked=d;changed=true}
   if(changed)save();
   if(S.lostNote&&S.lostNote.length&&!LOST_SHOWN){LOST_SHOWN=true;const L=S.lostNote.map(i=>BREEDS[i]);S.lostNote=[];save();
@@ -583,7 +585,7 @@ function renderShelf(){
   const msg=ids.length===0?'같이 책을 모아 봐요!':ids.length===CONCEPTS.length?'서재를 다 채웠어요! 🎉':`${ids.length}권 이해했어요!`;
   const el=document.getElementById('shelf');el.classList.add('sh-wall');
   el.innerHTML=`${GARLAND}<div class="sh-head">${OWL}<div class="sh-title"><h2>나의 서재</h2><span class="sh-bub">${msg}</span></div><button class="sh-close" data-act="shelfclose" aria-label="닫기">✕</button></div>
-  <p class="sh-sub">이해한 개념 <span class="sh-count">${ids.length}권</span> / 전체 ${CONCEPTS.length}개념 </p><p class="sh-cat">${catSync()?`🐾 오늘 푼 세트 <b>${S.setN}개</b> · ${PETW()} <b>${catSync()}마리</b>가 숨어 있어요 · 찾음 <b class="catn">${(S.cats||[]).length}/${catSync()}</b><br>🎁 7일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 숨은 친구는 밤이 지나면 돌아가고, 하루 쉬면 도감에서 한 마리가 떠나요.`:`🐾 문제 세트를 끝까지 풀 때마다 숨은 ${PETW()} 한 마리, 오늘의 15분을 마치면 두 마리 놀러 와요 (하루 최대 ${CAT_TOTAL}마리).<br>🎁 7일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 하루 쉬면 도감의 친구가 한 마리씩 집을 나가요!`}<button class="dexbtn" data-act="dex">📖 ${PETW()} 도감 <b class="dexn">${Object.keys(S.dex||{}).length}</b>/${BREEDS.filter(spOK).length}</button></p>
+  <p class="sh-sub">이해한 개념 <span class="sh-count">${ids.length}권</span> / 전체 ${CONCEPTS.length}개념 </p><p class="sh-cat">${catSync()?`🐾 오늘 푼 세트 <b>${S.setN}개</b> · ${PETW()} <b>${catSync()}마리</b>가 숨어 있어요 · 찾음 <b class="catn">${(S.cats||[]).length}/${catSync()}</b><br>🎁 7일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 숨은 친구는 밤이 지나면 돌아가고, 평일에 하루 쉬면 도감에서 한 마리가 떠나요. (토·일요일은 괜찮아요)`:`🐾 문제 세트를 끝까지 풀 때마다 숨은 ${PETW()} 한 마리, 오늘의 15분을 마치면 두 마리 놀러 와요 (하루 최대 ${CAT_TOTAL}마리).<br>🎁 7일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 평일에 하루 쉬면 도감의 친구가 한 마리씩 집을 나가요! (토·일요일은 괜찮아요)`}<button class="dexbtn" data-act="dex">📖 ${PETW()} 도감 <b class="dexn">${Object.keys(S.dex||{}).length}</b>/${BREEDS.filter(spOK).length}</button></p>
   <div class="sh-winwrap"><div class="sh-win"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i>${hcat('win',CAT.peek(B('win'),34),'winc')}</div>${hcat('loaf',CAT.loaf(B('loaf'),58),'winloaf')}</div>
   ${boards}
   <p class="sh-foot">🐾 숙련도가 80%를 넘으면 자동으로 꽂혀요. 개념 화면에서 ‘이해했어요’를 눌러 직접 꽂을 수도 있어요. 책을 누르면 그 개념으로 가요.</p>`;
