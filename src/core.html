@@ -372,7 +372,11 @@ function recordBlank(cid,score,probAcc){
 }
 function finishSessionDay(){const d=dayRec();d.sess++;const t=today();if(S.lastDay===t){}else if(S.lastDay===t-1)S.streak++;else S.streak=1;S.lastDay=t;save()}
 const solvedOn=t=>{const d=S.days[dayStr(t)];return !!(d&&d.probs>0)};
-function streakInfo(){const t=today();let s=solvedOn(t)?t:(solvedOn(t-1)?t-1:null);if(s==null)return {n:0,start:null};let n=0,d=s;while(solvedOn(d)){n++;d--}return {n,start:d+1}}
+// 연속 학습일: 평일만 세요. 토·일요일은 공부해도 세지 않고, 쉬어도 끊기지 않아요. 오늘(평일) 아직 안 풀었으면 어제까지로 세요
+function streakInfo(){const t=today();const wk=d=>{const w=new Date(d*86400000).getUTCDay();return w===0||w===6};
+  let d=t;if(wk(d)||!solvedOn(d)){d=t-1}let n=0,start=null;
+  for(let k=0;k<400;k++){if(wk(d)){d--;continue}if(solvedOn(d)){n++;start=d;d--}else break}
+  return {n,start}}
 function curStreak(){return streakInfo().n}
 
 // ===== 문제 고르기 =====
@@ -512,7 +516,7 @@ function catFall(el){const t=document.createElement('span');t.innerHTML=el.datas
 function catBig(b){const u=catImg(b);return u?`<img class="catph" src="${u}" alt="" data-fb='${`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`}
 function dexHTML(){const dx=S.dex||{};const n=Object.keys(dx).length;
   return `<div class="dex">${BREEDS.filter(b=>spOK(b)||dx[b.i]).map(b=>dx[b.i]?`<button class="dexi on" data-dexb="${b.i}">${catImg(b)?`<img class="dexph" src="${catImg(b)}" alt="" loading="lazy" data-fb='${`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`}<span>${esc(b.n)}</span></button>`:`<div class="dexi"><svg viewBox="0 -2 40 36" width="44" height="40" class="sil">${bFace(b)}</svg><span>???</span></div>`).join('')}</div><p class="small muted center">${n}/${BREEDS.filter(spOK).length}종 만났어요</p>`}
-function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 7일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.`,[{t:'🏠 미니홈피에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
+function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 평일 5일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.`,[{t:'🏠 미니홈피에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
 let LOST_SHOWN=false;
 // 토·일요일은 학교에서 공부하지 않으니, 문제를 안 풀어도 친구가 떠나지 않아요
 const isWeekend=n=>{const w=new Date(n*86400000).getUTCDay();return w===0||w===6};
@@ -561,8 +565,8 @@ function startFix(list){const L=list.slice(0,5);const cids=[...new Set(L.map(x=>
   const probs=L.map(m=>{const q=similarTo(m.id,m);return q?prepare(Object.assign({},q,{mid:m.id,retry:true})):null}).filter(Boolean);if(!probs.length){toast('고칠 문제를 찾지 못했어요');return}
   const steps=cids.map(cid=>({k:'learn',cid,fix:1}));steps.push({k:'probs',list:probs,j:0,ans:null,res:[]},{k:'done'});
   RUN={mode:'fix',title:'틀린 문제 고치기',steps,i:0,start:Date.now(),re:()=>startFix(list)};go('run');startTick()}
-function weekGift(){const st=streakInfo();if(st.n<7)return;const k=st.start+':'+Math.floor(st.n/7);if(S.giftKey===k)return;S.dex=S.dex||{};const left=BREEDS.filter(b=>spOK(b)&&!S.dex[b.i]);S.giftKey=k;if(!left.length){save();return}const br=left[Math.floor(Math.random()*left.length)];S.dex[br.i]=today();try{rmEarn(5)}catch(e){}save();
-  setTimeout(()=>ask(`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(br)}</svg>`,'🎁 일주일 연속 공부 선물!',`${st.n}일 연속으로 공부했어요. <b>${esc(br.n)}</b>${rmJ(br.n,'이','가').slice(br.n.length)} 선물로 도감에 들어왔어요!<br><span class="small">${esc(br.t)}</span>`,[{t:'📖 도감 보기',cls:'go',fn:openDex}],'고마워요'),1200)}
+function weekGift(){const st=streakInfo();if(st.n<5)return;const k=st.start+':'+Math.floor(st.n/5);if(S.giftKey===k)return;S.dex=S.dex||{};const left=BREEDS.filter(b=>spOK(b)&&!S.dex[b.i]);S.giftKey=k;if(!left.length){save();return}const br=left[Math.floor(Math.random()*left.length)];S.dex[br.i]=today();try{rmEarn(5)}catch(e){}save();
+  setTimeout(()=>ask(`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(br)}</svg>`,'🎁 평일 5일 연속 공부 선물!',`평일 ${st.n}일 연속으로 공부했어요. <b>${esc(br.n)}</b>${rmJ(br.n,'이','가').slice(br.n.length)} 선물로 도감에 들어왔어요!<br><span class="small">${esc(br.t)}</span>`,[{t:'📖 도감 보기',cls:'go',fn:openDex}],'고마워요'),1200)}
 function hcat(id,html,cls=''){if(catOrd().indexOf(id)>=catSync())return '';const f=(S.cats||[]).includes(id);return `<button class="hcat ${cls} ${f?'found':''}" data-cat="${id}" aria-label="숨은 친구">${html}</button>`}
 const GARLAND=(()=>{const cols=['#FF7563','#FFC23D','#2FB59E','#5B8DEF','#F7A8C4'];let t='';for(let i=0;i<9;i++){const x=6+i*30;t+=`<path d="M${x} ${8+Math.sin(i/8*Math.PI)*6} l12 0 l-6 13z" fill="${cols[i%5]}"/>`}return `<svg class="sh-garland" viewBox="0 0 282 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q141 22 282 6" stroke="#B98A63" stroke-width="1.5" fill="none"/>${t}</svg>`})();
 const DECOR=[
@@ -585,7 +589,7 @@ function renderShelf(){
   const msg=ids.length===0?'같이 책을 모아 봐요!':ids.length===CONCEPTS.length?'서재를 다 채웠어요! 🎉':`${ids.length}권 이해했어요!`;
   const el=document.getElementById('shelf');el.classList.add('sh-wall');
   el.innerHTML=`${GARLAND}<div class="sh-head">${OWL}<div class="sh-title"><h2>나의 서재</h2><span class="sh-bub">${msg}</span></div><button class="sh-close" data-act="shelfclose" aria-label="닫기">✕</button></div>
-  <p class="sh-sub">이해한 개념 <span class="sh-count">${ids.length}권</span> / 전체 ${CONCEPTS.length}개념 </p><p class="sh-cat">${catSync()?`🐾 오늘 푼 세트 <b>${S.setN}개</b> · ${PETW()} <b>${catSync()}마리</b>가 숨어 있어요 · 찾음 <b class="catn">${(S.cats||[]).length}/${catSync()}</b><br>🎁 7일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 숨은 친구는 밤이 지나면 돌아가고, 평일에 하루 쉬면 도감에서 한 마리가 떠나요. (토·일요일은 괜찮아요)`:`🐾 문제 세트를 끝까지 풀 때마다 숨은 ${PETW()} 한 마리, 오늘의 15분을 마치면 두 마리 놀러 와요 (하루 최대 ${CAT_TOTAL}마리).<br>🎁 7일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 평일에 하루 쉬면 도감의 친구가 한 마리씩 집을 나가요! (토·일요일은 괜찮아요)`}<button class="dexbtn" data-act="dex">📖 ${PETW()} 도감 <b class="dexn">${Object.keys(S.dex||{}).length}</b>/${BREEDS.filter(spOK).length}</button></p>
+  <p class="sh-sub">이해한 개념 <span class="sh-count">${ids.length}권</span> / 전체 ${CONCEPTS.length}개념 </p><p class="sh-cat">${catSync()?`🐾 오늘 푼 세트 <b>${S.setN}개</b> · ${PETW()} <b>${catSync()}마리</b>가 숨어 있어요 · 찾음 <b class="catn">${(S.cats||[]).length}/${catSync()}</b><br>🎁 평일 5일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 숨은 친구는 밤이 지나면 돌아가고, 평일에 하루 쉬면 도감에서 한 마리가 떠나요. (토·일요일은 괜찮아요)`:`🐾 문제 세트를 끝까지 풀 때마다 숨은 ${PETW()} 한 마리, 오늘의 15분을 마치면 두 마리 놀러 와요 (하루 최대 ${CAT_TOTAL}마리).<br>🎁 평일 5일 연속 공부하면 ${PETW()} 한 마리가 선물로 와요 (지금 ${curStreak()}일째).<br>💨 평일에 하루 쉬면 도감의 친구가 한 마리씩 집을 나가요! (토·일요일은 괜찮아요)`}<button class="dexbtn" data-act="dex">📖 ${PETW()} 도감 <b class="dexn">${Object.keys(S.dex||{}).length}</b>/${BREEDS.filter(spOK).length}</button></p>
   <div class="sh-winwrap"><div class="sh-win"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i>${hcat('win',CAT.peek(B('win'),34),'winc')}</div>${hcat('loaf',CAT.loaf(B('loaf'),58),'winloaf')}</div>
   ${boards}
   <p class="sh-foot">🐾 숙련도가 80%를 넘으면 자동으로 꽂혀요. 개념 화면에서 ‘이해했어요’를 눌러 직접 꽂을 수도 있어요. 책을 누르면 그 개념으로 가요.</p>`;
@@ -677,7 +681,7 @@ function homeHTML(){
   <div class="quick"><button class="qb lib" data-act="shelfopen"><span class="qi">📚</span><b>나의 서재</b><small>이해한 개념 ${CONCEPTS.filter(c=>onShelf(c.id)).length}권 · 🐾 ${catSync()}마리</small></button><button class="qb map" data-act="mapopen"><span class="qi">🗺️</span><b>개념 지도</b><small>${esc(rangeName())} · ${ids.filter(id=>{const m=mastery(id);return m!=null&&m>=.8}).length}/${ids.length} 완성</small></button></div>
   ${dailyHTML()}
   <div class="stats">
-    <div><b>${curStreak()}</b><span>연속 학습일</span></div>
+    <div><b>${curStreak()}</b><span>연속 학습일(평일)</span></div>
     <div><b>${seen}/${ids.length}</b><span>시작한 개념</span></div>
     <div><b>${d?d.probs:0}</b><span>오늘 푼 문제</span></div>
   </div>
@@ -733,7 +737,7 @@ function recordHTML(){
   const ids=rangeIds();
   const wr=S.wrong.filter(w=>inRange(w.cid));
   return `<div class="pg-row"><h1 class="pg">기록</h1><button class="mini" data-go="settings">⚙ 설정</button></div>
-  <div class="stats"><div><b>${curStreak()}</b><span>연속 학습일</span></div><div><b>${tot.s}</b><span>완료한 15분</span></div><div><b>${tot.p?Math.round(tot.o/tot.p*100):0}%</b><span>전체 정답률 (${tot.p}문제)</span></div></div>
+  <div class="stats"><div><b>${curStreak()}</b><span>연속 학습일(평일)</span></div><div><b>${tot.s}</b><span>완료한 15분</span></div><div><b>${tot.p?Math.round(tot.o/tot.p*100):0}%</b><span>전체 정답률 (${tot.p}문제)</span></div></div>
   <div class="card"><h3>최근 3주</h3><div class="cal calh">${['일','월','화','수','목','금','토'].map((w,i)=>`<div class="cw ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('')}</div><div class="cal">${days.map(({k,d,fut,now})=>`<div class="cd ${d&&d.sess?'s':d&&d.probs?'p':''} ${fut?'fut':''} ${now?'now':''}" title="${k}"><span>${+k.slice(8)}</span></div>`).join('')}</div><p class="muted small">진한 칸: 15분 완료 · 연한 칸: 일부 학습</p></div>
   <div class="card"><h3>개념별 숙련도 <small>${esc(rangeName())}</small></h3>${ids.map(id=>{const m=mastery(id);const st=S.c[id];return `<div class="bar"><span class="bl">${esc(C[id].t)}</span><span class="bt"><i class="${mColor(m)}" style="width:${m==null?0:Math.max(4,Math.round(m*100))}%"></i></span><span class="bv">${m==null?'—':Math.round(m*100)}</span><span class="bd">${st&&st.seen?(st.due<=t?'오늘':'+'+(st.due-t)+'일'):''}</span></div>`}).join('')}</div>
   <div class="card"><h3>오답노트 <small>${wr.length}문제 · 다음 날 다시 맞히면 졸업</small></h3>${wr.length?wr.slice(-30).reverse().map(w=>{const p=w.g||C[w.cid].pr[+w.id.split('-').pop()];return p?`<div class="wq"><span class="tag s">${esc(C[w.cid].t)}</span><div>${fmt(p.q)}</div></div>`:''}).join('')+`<button class="big" data-act="wrongrun">오답 다시 풀기 ▶</button>`:'<p class="muted">아직 없어요.</p>'}</div>`;

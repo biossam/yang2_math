@@ -77,7 +77,7 @@ function roomHTML(){const R=rmS();const days=Object.keys(S.days||{}).filter(k=>S
     const card=(kind,k,o)=>{const own=R.own.includes(k);const on=(kind==='wall'&&R.wall===k)||(kind==='floor'&&R.floor===k);
       const pv=kind==='item'?`<svg viewBox="0 0 60 60" width="46" height="46">${o.s}</svg>`:`<i class="rmsw" style="background:${o.css}"></i>`;
       return `<button class="rmshop ${own?'own':''} ${on?'on':''}" data-rmbuy="${kind}:${k}">${pv}<span>${o.n}</span><em>${on?'사용 중':own?(kind==='item'?'가짐 ✓':'바꾸기'):o.c?`⭐ ${o.c}`:'무료'}</em></button>`};
-    body=`${roomsBar}<p class="rmhint" style="margin:0 0 6px">벽지·바닥·가구는 <b>${esc(cur.name)}</b>에 적용돼요</p><div class="rmcoin">내 포인트 <b>⭐ ${R.coins||0}</b><span>문제 세트 1개를 끝까지 풀면 ⭐1, 오늘의 15분을 끝내면 ⭐2, 7일 연속이면 ⭐5</span></div>
+    body=`${roomsBar}<p class="rmhint" style="margin:0 0 6px">벽지·바닥·가구는 <b>${esc(cur.name)}</b>에 적용돼요</p><div class="rmcoin">내 포인트 <b>⭐ ${R.coins||0}</b><span>문제 세트 1개를 끝까지 풀면 ⭐1, 오늘의 15분을 끝내면 ⭐2, 평일 5일 연속이면 ⭐5</span></div>
     ${[['food','🍽 간식'],['toy','🧶 놀잇감']].map(([g,gt])=>`<h4 class="rmh">${gt} <small>(1번 쓰면 없어져요)</small></h4><div class="rmgrid">${Object.entries(RM_SNACK).filter(([k,o])=>o.g===g).map(([k,o])=>`<button class="rmshop" data-rmbuy="snack:${k}"><i class="rmemo">${o.e}</i><span>${o.n}</span><em>⭐ ${o.c}</em>${(R.snack||{})[k]?`<small class="rmhave">${R.snack[k]}개 있음</small>`:''}</button>`).join('')}</div>`).join('')}
     <h4 class="rmh">가구</h4><div class="rmgrid">${Object.entries(RM_ITEMS).map(([k,o])=>card('item',k,o)).join('')}</div>
     <h4 class="rmh">벽지</h4><div class="rmgrid">${Object.entries(RM_WALL).map(([k,o])=>card('wall',k,o)).join('')}</div>
