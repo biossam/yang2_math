@@ -18,4 +18,6 @@ const frBal=p=>{const m=String(p.x[0]).match(/^(\d+)?\{\{(\d+)§(\d+)\}\}$/);if(
     if(lo>r){const i=D.findIndex(d=>d.v<a);let k=1,nx=null;while(k<8&&!nx){const N=Math.round(a*q)+k;const t=fm(N);if(t&&!D.some(d=>Math.abs(d.v-N/q)<1e-9))nx={x:t,v:N/q};k++}if(!nx)break;D.splice(i,1,nx)}
     else{const i=D.findIndex(d=>d.v>a);let k=1,nx=null;while(k<8&&!nx){const N=Math.round(a*q)-k;const t=fm(N);if(t&&!D.some(d=>Math.abs(d.v-N/q)<1e-9))nx={x:t,v:N/q};k++}if(!nx)break;D.splice(i,1,nx)}}
   p.x=[p.x[0],...D.map(d=>d.x)]};
-for(const k in GEN){const f=GEN[k];GEN[k]=()=>{const p=f();if(p&&p.t==='mc'){const v=valOf(p.x[0]);if(v!=null)p.x=[p.x[0],...p.x.slice(1).filter(o=>{const w=valOf(o);return w==null||Math.abs(w-v)>1e-9})];frBal(p)}return p}}
+// 값이 정답과 같은 보기, 서로 값이 같은 보기는 빼요. 뜻을 묻는 문제(진분수·가분수·가장 큰 것 등)는 보기를 바꾸지 않아요
+const FR_KEEP=/진분수|가분수|대분수는|단위분수는|기약분수는|가장|아닌|모두|알맞은 것|같은 것/;
+for(const k in GEN){const f=GEN[k];GEN[k]=()=>{const p=f();if(p&&p.t==='mc'){const v=valOf(p.x[0]);if(v!=null){const seen=[v];p.x=[p.x[0],...p.x.slice(1).filter(o=>{const w=valOf(o);if(w==null)return true;if(seen.some(s=>Math.abs(s-w)<1e-9))return false;seen.push(w);return true})]}if(!FR_KEEP.test(String(p.q)))frBal(p)}return p}}
