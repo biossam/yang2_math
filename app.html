@@ -1,4 +1,4 @@
-<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-08 23:35"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
+<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-10 11:07"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
 .recbox .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.recbox .rbtn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;background:#FF7563;color:#fff;cursor:pointer}
 .recbox .rbtn.stop{background:#2B2B38}.recbox .rbtn.ghost{background:transparent;color:var(--sub,#8a7f72);border:1.5px solid var(--line,#E9DCC6)}
 .recbox .rt{font-variant-numeric:tabular-nums;font-weight:800}.recbox .dot{width:10px;height:10px;border-radius:50%;background:#FF4B3A;animation:rblink 1s infinite}@keyframes rblink{50%{opacity:.2}}
@@ -118,6 +118,73 @@
 .jswv{animation:jswv .32s ease-in-out infinite alternate;transform-box:view-box}@keyframes jswv{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 .jshrt{position:absolute;left:62%;top:20%;font-style:normal;font-size:15px;pointer-events:none;animation:jshrt 1.6s ease-out forwards}@keyframes jshrt{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-44px) scale(1.15)}}
 .jsmark{position:absolute;width:18px;height:8px;margin:-4px 0 0 -9px;border:2px solid #FF7563;border-radius:50%;pointer-events:none;animation:jsmark .9s ease-out forwards;z-index:200}@keyframes jsmark{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+.shcard{background:#fff;border:2px solid #E5DCCF;border-radius:16px;padding:12px 14px;margin-bottom:12px}.shcard.sharp{border-color:#FFC23D;background:#FFFBEF}
+.shhead{display:flex;gap:12px;align-items:center}.shhead b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:18px;color:#4A3B33}.shhead small{display:block;font-size:12.5px;color:#7A6A5F;line-height:1.45;margin-top:2px}
+.shbar{position:relative;height:18px;border-radius:99px;background:#F3EEE6;overflow:hidden;margin:12px 0 8px}.shbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#FFB8C6,#FF7563);border-radius:99px;transition:width .6s}.shbar span{position:relative;display:block;text-align:center;font:700 11.5px/18px sans-serif;color:#4A3B33}
+.shdays{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.shdays i{width:28px;height:28px;border-radius:50%;border:2px dashed #E5DCCF;display:flex;align-items:center;justify-content:center;font:700 12px sans-serif;color:#B5A799;font-style:normal}.shdays i.on{border:2px solid #FF7563;background:#FFF1EE}.shdays span{font-size:12.5px;color:#4A3B33;margin-left:4px}
+.shstage{font-weight:700;color:#4A3B33;margin:10px 0 4px}.shtip{background:#F4FCF9;border-radius:12px;padding:8px 10px;font-size:13px;color:#1F5E50;margin:6px 0}
+.shh{font-family:'Jua',sans-serif;font-weight:400;font-size:17px;color:#4A3B33;margin:6px 0 8px}.shh small{font-family:sans-serif;font-size:12px;color:#8A7B70;margin-left:6px}
+.shlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.shit{background:#fff;border:2px solid #E5DCCF;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.shit b{font-size:14px;color:#4A3B33}.shit small{font-size:11px;color:#7A6A5F;line-height:1.35}.shit em{font-style:normal;font-size:12px;font-weight:700;color:#FF7563}.shit em.off{color:#B5A799}.shit .rmbtn{margin-top:4px}
+.shit.now{border-color:#FF7563;background:#FFF6F3}.shit.done{border-color:#7CD7C2;background:#F4FCF9}
+.shpl{display:flex;flex-direction:column;gap:8px;margin:12px 0}.shpl label{display:flex;gap:8px;align-items:center;font-size:14.5px;color:#4A3B33}.shpl input{width:20px;height:20px;accent-color:#FF7563}
+.rmc.shshy{filter:saturate(.85)}.shbub{white-space:nowrap}
+.mhtabs{flex-wrap:wrap}.mhtabs::-webkit-scrollbar{display:none}.mhtabs button{flex:1 1 auto;white-space:nowrap;padding:6px 6px;font-size:12.5px}
+
+/* ===== CARE: 안아주기·따라다니기·나들이 ===== */
+.rmc.shfol::before{content:'🐾';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:10px;font-style:normal;opacity:.85;pointer-events:none}
+.rmc.shbow::after{content:'🎀';position:absolute;left:8%;top:2%;font-size:clamp(9px,2.2vw,15px);pointer-events:none}.rmc.shbow.rmwide::after{top:30%;left:4%}
+.rmjs.shhugging svg{animation:shsway 1.2s ease-in-out infinite alternate}@keyframes shsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.rmjs.shhugging.rmflip svg{animation:shswayf 1.2s ease-in-out infinite alternate}@keyframes shswayf{from{transform:scaleX(-1) rotate(-3deg)}to{transform:scaleX(-1) rotate(3deg)}}
+.shev{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FFF6E0;border:2px dashed #F0B85A;border-radius:16px;padding:10px 12px;margin:0 0 10px;font-size:14px;color:#4A3B33;animation:rmpop .3s ease-out}
+.shev>span:nth-child(2){flex:1;min-width:160px}.shevi{font-size:26px;animation:shring 1.6s ease-in-out infinite}@keyframes shring{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg)}85%{transform:rotate(14deg)}}
+.shev .cambig{margin:0;padding:8px 14px;font-size:14px;width:auto}
+.shlog{background:#fff;border:2px solid #E5DCCF;border-radius:14px;padding:8px 12px;margin-bottom:10px}.shlog p{margin:4px 0;font-size:13px;color:#4A3B33}.shlog i{font-style:normal;display:inline-block;min-width:44px;color:#B08A6A;font-weight:700}
+.shtrip{position:fixed;inset:0;z-index:900;background:rgba(74,59,51,.45);display:flex;align-items:center;justify-content:center;padding:12px;opacity:0;transition:opacity .2s}.shtrip.on{opacity:1}
+.shtbox{width:min(560px,100%);max-height:100%;overflow:auto;background:#FFFDF8;border-radius:22px;border:3px solid #4A3B33;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px}
+.shthead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.shthead b{font-family:'Jua',sans-serif;font-size:19px;color:#4A3B33}.shthead b{flex:none}.shthead span{flex:1;font-size:12.5px;color:#8A7466;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.shtx{flex:none}
+.shtx{border:0;background:#F3E9DD;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#4A3B33}
+.shtscene{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:2px solid #E5DCCF}.shtbg{position:absolute;inset:0;width:100%;height:100%}
+.shtscene.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:shflash .6s ease-out forwards;pointer-events:none}@keyframes shflash{from{opacity:1}to{opacity:0}}
+.shtstaff{position:absolute;left:79%;bottom:11%;width:17%;transform:translateX(-50%)}.shtstaff svg{display:block;width:100%;height:auto;transform:scaleX(-1)}
+.shtcat{position:absolute;left:54%;bottom:34.7%;width:16%;transform:translateX(-50%);transition:transform .3s}.shtcat>svg{display:block;width:100%;height:auto;transition:opacity .3s}
+.shp-salon .shtstaff{left:82%}.shp-cafe .shtstaff{left:37%;bottom:9%;width:15%}.shp-cafe .shtstaff svg{transform:none}.shp-cafe .shtcat{left:51%;bottom:16%}
+.shtcat.incarrier>svg{opacity:0}.shtcarrier{position:absolute;left:-14%;right:-14%;bottom:-2%;transition:transform .5s,opacity .5s}.shtcarrier svg{width:100%;display:block}
+.shtcat:not(.incarrier) .shtcarrier{transform:translateX(-120%);opacity:0;pointer-events:none}
+.shtcat.bowon::after{content:'🎀';position:absolute;left:6%;top:0;font-size:clamp(14px,3.6vw,22px);animation:rmpop .3s}
+.shtcat.fx-shake>svg{animation:shshake .45s ease-in-out 2}@keyframes shshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6%)}75%{transform:translateX(6%)}}
+.shtcat.fx-hop>svg,.shtoc.fx-hop svg{animation:shhop .5s ease-out 2}@keyframes shhop{0%,100%{transform:translateY(0)}45%{transform:translateY(-22%)}}
+.shtcat.fx-wet>svg{filter:saturate(.7) brightness(1.06);transform:scale(.92,.96)}.shtcat.fx-glow>svg{filter:drop-shadow(0 0 6px #FFE58A)}
+.shtoc{position:absolute;width:12%;transform:translateX(-50%);transition:left 1s,bottom 1s}.shtoc svg{display:block;width:100%;height:auto}
+.shtoc0{left:85%;bottom:78%}.shtoc1{left:82%;bottom:52%}.shtoc2{left:70%;bottom:12%}.shtoc2 svg{transform:scaleX(-1)}
+.shtoc0.near{left:80%}.shtoc1.near{left:76%}.shtoc2.near{left:63%}
+.shtfx{position:absolute;left:54%;bottom:52%;width:0;height:0}.shp-cafe .shtfx{left:51%;bottom:34%}
+.shfx{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-style:normal;font-size:clamp(20px,5vw,30px);white-space:nowrap;pointer-events:none}
+.shfx.up{animation:shup 2s ease-out forwards}@keyframes shup{0%{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:1;transform:translate(-50%,-40%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%)}}
+.shkg{display:inline-block;background:#fff;border:2px solid #4A3B33;border-radius:12px;padding:2px 10px;font-size:16px;color:#4A3B33}
+.shfx.beat{animation:shbeat .45s ease-in-out 4}@keyframes shbeat{0%,100%{transform:translate(60%,-20%) scale(1)}50%{transform:translate(60%,-20%) scale(1.35)}}
+.shfx.note{animation:shnote 1.8s ease-out forwards}@keyframes shnote{from{opacity:1;transform:translate(-160%,0)}to{opacity:0;transform:translate(-200%,-180%)}}
+.shfx.look{animation:shlook 1.8s ease-in-out}@keyframes shlook{0%{transform:translate(120%,-60%)}50%{transform:translate(-60%,-80%)}100%{transform:translate(120%,-60%)}}
+.shfx.poke{animation:shpoke 1.4s ease-in-out forwards}@keyframes shpoke{0%{opacity:0;transform:translate(160%,-20%) rotate(-30deg)}30%{opacity:1}55%{transform:translate(40%,0) rotate(-30deg)}100%{opacity:0;transform:translate(160%,-20%) rotate(-30deg)}}
+.shfx.drop{animation:shdrop 1.6s ease-out forwards}@keyframes shdrop{0%{opacity:0;transform:translate(-50%,-260%)}40%{opacity:1;transform:translate(-50%,40%)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,40%) scale(.4)}}
+.shfx.brush{animation:shbrush .45s ease-in-out 4}@keyframes shbrush{0%,100%{transform:translate(-90%,-10%) rotate(-20deg)}50%{transform:translate(30%,-10%) rotate(10deg)}}
+.shfx.spark{animation:shspark 1.8s ease-out forwards;font-size:20px}@keyframes shspark{0%,100%{opacity:0;transform:translate(-50%,-160%) scale(.5)}50%{opacity:1;transform:translate(-50%,-180%) scale(1.2)}}
+.shfx.snip{animation:shsnip .3s ease-in-out 5}@keyframes shsnip{0%,100%{transform:translate(-120%,60%) rotate(0)}50%{transform:translate(-120%,60%) rotate(-28deg)}}
+.shfx.bub{animation:shbub 1.8s ease-out forwards;font-size:20px}@keyframes shbub{0%{opacity:0;transform:translate(calc(-50% + var(--dx)),40%) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.6),-260%) scale(1.1)}}
+.shfx.wind{animation:shwind 1.8s ease-in-out forwards}@keyframes shwind{0%{opacity:0;transform:translate(220%,-30%)}30%{opacity:1;transform:translate(120%,-30%)}70%{opacity:1;transform:translate(110%,-10%)}100%{opacity:0;transform:translate(220%,-30%)}}
+.shfx.pop{animation:shpopx 1.4s ease-out forwards}@keyframes shpopx{0%{transform:translate(-50%,-50%) scale(0)}30%{transform:translate(-50%,-90%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
+.shfx.wand{animation:shwand .5s ease-in-out 3}@keyframes shwand{0%,100%{transform:translate(-40%,-180%) rotate(-25deg)}50%{transform:translate(40%,-200%) rotate(25deg)}}
+.shtmsg{min-height:52px;margin:10px 2px 6px;font-size:14.5px;color:#4A3B33;line-height:1.5}.shtmsg small{display:block;margin-top:4px;color:#7A6658;font-size:12.5px;background:#F4FBF8;border-radius:10px;padding:5px 9px}
+.shtmsg small.shreal{background:#FFF3E6}
+.shtsteps{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}.shtsteps i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F3E9DD;opacity:.5;font-size:16px}
+.shtsteps i.now{opacity:1;background:#FFE3A3;box-shadow:0 0 0 3px #F0B85A}.shtsteps i.done{opacity:1;background:#D8F3E6}
+.shtbtns{text-align:center;min-height:52px}.shtbtns .cambig{width:auto;min-width:220px}.shtdone{font-family:'Jua',sans-serif;font-size:18px;color:#4A3B33;margin-bottom:8px}.shtdone b{color:#E0607E}
+@media (max-width:420px){.shtbox{padding:8px}.shtsteps i{width:28px;height:28px;font-size:14px}}
+/* 강아지 산책길: 집사가 목줄을 잡고 옆에 서요 */
+.shp-walk .shtstaff{left:34%;bottom:12%;width:15%}
+.shp-walk .shtstaff svg{transform:none}
+.shp-walk .shtcat{left:54%;bottom:14%}
+.shp-walk .shtfx{left:54%;bottom:32%}
 .grades.g6{grid-template-columns:repeat(6,1fr);gap:6px}.grades.g6 .gbtn{padding:9px 2px}.grades.g6 .gbtn b{font-size:16px}
 @media(max-width:460px){.grades.g6{grid-template-columns:repeat(3,1fr)}}
 .qfig,.cpic{display:flex;justify-content:center;align-items:center;margin:10px 0 14px;padding:10px;background:#FFFDF7;border:2px solid var(--line);border-radius:16px;overflow-x:auto}
@@ -1614,6 +1681,7 @@ function dFace(B,closed){
   return `${earsB}${fluff}<path d="${HEAD}" fill="${B.b}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>${pat}${earsF}${wr}${eyes}${beard}${muzzle}${tongue}${nose}${mouth}<ellipse cx="${20-ex-3}" cy="${ey+3.6}" rx="1.8" ry="1" fill="#F29C8F" opacity=".45"/><ellipse cx="${20+ex+3}" cy="${ey+3.6}" rx="1.8" ry="1" fill="#F29C8F" opacity=".45"/>`;
 }
 const isB=c=>typeof c==='object';
+const BRX=new Proxy(BREEDS,{get(t,k){if(typeof k==='string'&&/^\d+$/.test(k)&&+k>=150)return shBreed(+k);return Reflect.get(t,k)}});
 const cb=c=>isB(c)?c:CATC[c];
 function bFace(B,closed){
   if(B.sp==='d')return dFace(B,closed);
@@ -1701,7 +1769,7 @@ function rewardSet(){const ps=RUN.steps.find(s=>s.k==='probs');if(!ps||!ps.list)
   S.fixStar=S.fixStar&&S.fixStar.d===t?S.fixStar:{d:t,n:0};const bonus=Math.min(fixOk,FIX_CAP-S.fixStar.n);S.fixStar.n+=bonus;
   let pend=0;if(RUN.mode!=='fix'&&!an&&na){const due=S.fixDue&&S.fixDue.d===t?S.fixDue.n:0;pend=RUN.mode==='session'?2:1;S.fixDue={d:t,n:Math.min(3,due+pend)}}
   if(RUN.mode==='fix'&&ratio>=.5&&S.fixDue&&S.fixDue.d===t){an=S.fixDue.n;S.fixDue=null}
-  RUN.reward={stars,bonus,an,good,n:na,self,fast,pend,wrong,capped:fixOk>bonus};setDone(an,stars+bonus)}
+  RUN.reward={stars,bonus,an,good,n:na,self,fast,pend,wrong,capped:fixOk>bonus};try{shCare(good,fixOk,RUN.mode)}catch(e){}setDone(an,stars+bonus)}
 function rewardHTML(){const w=RUN.reward;if(!w)return '';const want=w.stars+w.bonus,tot=w.got==null?want:w.got;const e=typeof starToday==='function'?starToday():{n:0};
   const why=(w.n?(RUN.mode==='fix'?`비슷한 문제 ${w.n}개 중 <b>${w.good}개</b>를 고쳤어요`:`${w.n}문제 중 <b>${w.good}개</b>를 맞혔어요`):'앱이 채점하는 문제가 없었어요')+(w.self?` <span class="small">(스스로 채점한 ${w.self}문제는 참여로만 세요)</span>`:'');
   return `<div class="card rwcard"><div class="rwstar">${tot?'⭐'.repeat(Math.min(tot,5))+` <b>+${tot}</b>`:'☆ 0'}</div><p>${why}${w.bonus?` · 틀린 문제 고치기 보너스 ⭐${w.bonus}`:''}${w.capped?' <span class="small">(고치기 보너스는 하루 ⭐'+FIX_CAP+'까지)</span>':''}</p>
@@ -2232,7 +2300,7 @@ function rmJ(w,a,b){const c=w.charCodeAt(w.length-1)-0xAC00;const bat=c>=0&&c<11
 function rmCur(R){return R.rooms.find(r=>r.id===R.cur)||R.rooms[0]}
 function rmMig(R){if(!R.rooms){R.rooms=[{id:1,t:'room',name:'내 방',wall:R.wall||'cream',floor:R.floor||'wood',items:R.items||[]}];R.cur=1;R.rid=2;R.home=R.home||{};delete R.wall;delete R.floor;delete R.items}
   if(!R.home)R.home={};const d=Object.getOwnPropertyDescriptor(R,'items');if(!d||!d.get)['wall','floor','items'].forEach(k=>{delete R[k];Object.defineProperty(R,k,{get(){return rmCur(R)[k]},set(v){rmCur(R)[k]=v},enumerable:false,configurable:true})});return R}
-function rmAll(){const ks=Object.keys(S.dex||{}).map(Number).filter(i=>BREEDS[i]);ks.sort((a,b)=>(S.dex[b]||0)-(S.dex[a]||0));return ks}
+function rmAll(){const ks=Object.keys(S.dex||{}).map(Number).filter(i=>BRX[i]);ks.sort((a,b)=>(S.dex[b]||0)-(S.dex[a]||0));try{return shIds().concat(ks)}catch(e){return ks}}
 function rmHomeOf(i){const R=S.room;const h=R.home[i];return R.rooms.some(r=>r.id===h)?h:R.rooms[0].id}
 function rmMkRoom(t){const R=rmS();const T=RM_RT[t];const same=R.rooms.filter(r=>r.t===t).length;const r={id:R.rid++,t,name:T.n+(same?' '+(same+1):''),wall:T.wall,floor:T.floor,items:[]};
   T.it.forEach(([k,x,y])=>{r.items.push({id:R.nid++,k,x,y,f:0});if(!R.own.includes(k))R.own.push(k)});[T.wall,T.floor].forEach(k=>{if(!R.own.includes(k))R.own.push(k)});R.rooms.push(r);R.cur=r.id;save();return r}
@@ -2246,7 +2314,7 @@ let RM_NEW=false,RM_TAB='room',RM_EDIT=false,RM_SEL=null,RM_T=null;
 function rmItemHTML(it){const I=RM_ITEMS[it.k];if(!I)return '';const sel=RM_EDIT&&RM_SEL===it.id;
   return `<div class="rmi ${RM_EDIT?'ed':''} ${sel?'sel':''}" data-rmi="${it.id}" style="left:${it.x}%;top:${it.y}%;width:${I.w}%;z-index:${I.z===-1?1:(I.p==='wall'?2:Math.round(it.y))};transform:translate(-50%,-100%) scaleX(${it.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${I.s}</svg></div>`}
 function roomSceneHTML(){const R=rmS();const live=rmLive();
-  const cats=live.map((i,n)=>{const x=10+((i*37+n*23)%80),y=70+((i*13+n*7)%24);return `<div class="rmc" data-rmc="${i}" style="left:${x}%;top:${y}%;z-index:${y+1}">${rmCat(BREEDS[i])}</div>`}).join('');
+  const cats=live.map((i,n)=>{const x=10+((i*37+n*23)%80),y=70+((i*13+n*7)%24);return `<div class="rmc" data-rmc="${i}" style="left:${x}%;top:${y}%;z-index:${y+1}">${rmCat(BRX[i])}</div>`}).join('');
   return `<div class="rmscene" id="rmscene"><div class="rmwall" style="background:${RM_WALL[R.wall].css}"></div><div class="rmfloor" style="background:${RM_FLOOR[R.floor].css}"></div>${R.items.map(rmItemHTML).join('')}${cats}<div class="rmjs" style="left:${R.jx||50}%;top:${R.jy||90}%;z-index:${Math.round(R.jy||90)+1}">${jsSvg(rmLook())}</div>${!live.length?'<div class="rmempty">아직 함께 사는 친구가 없어요.<br>문제 세트를 풀고 숨은 친구를 찾아 보세요!</div>':''}</div>`}
 function roomHTML(){const R=rmS();const days=Object.keys(S.days||{}).filter(k=>S.days[k]&&(S.days[k].sess||S.days[k].solved||S.days[k].n)).length||Object.keys(S.days||{}).length;
   const td=(S.daily&&S.daily.log&&S.daily.log[dayStr(today())])||0;const live=rmLive();
@@ -2272,8 +2340,8 @@ function roomHTML(){const R=rmS();const days=Object.keys(S.days||{}).filter(k=>S
     <h4 class="rmh">가구</h4><div class="rmgrid">${Object.entries(RM_ITEMS).map(([k,o])=>card('item',k,o)).join('')}</div>
     <h4 class="rmh">벽지</h4><div class="rmgrid">${Object.entries(RM_WALL).map(([k,o])=>card('wall',k,o)).join('')}</div>
     <h4 class="rmh">바닥</h4><div class="rmgrid">${Object.entries(RM_FLOOR).map(([k,o])=>card('floor',k,o)).join('')}</div>`;
-  }else if(RM_TAB==='me'){body=jsTabHTML()}else{
-    const first=R.rooms[0].id;body=`${roomsBar}<p class="rmhint" style="margin:0 0 8px"><b>${RM_RT[cur.t].e} ${esc(cur.name)}</b>에서 살 친구를 눌러서 골라요. (한 방에 최대 16마리${R.cur===first?'':' · 다시 누르면 '+esc(rmJ(R.rooms[0].name,'으로'))+' 돌아가요'})</p><div class="rmgrid">${all.map(i=>{const b=BREEDS[i];const h=rmHomeOf(i);const here=h===R.cur;const hr=R.rooms.find(r=>r.id===h);return `<button class="rmshop ${here?'own on':''}" data-rmhome="${i}">${catImg(b)?`<img src="${catImg(b)}" alt="" class="rmph" onerror="this.remove()">`:`<svg viewBox="0 -2 40 36" width="46" height="42">${bFace(b)}</svg>`}<span>${esc(b.n)}</span><em>${here?'✓ 이 방':RM_RT[hr.t].e+' '+esc(hr.name)}</em></button>`}).join('')||'<p class="rmhint">아직 없어요. 문제 세트를 풀고 숨은 친구를 찾아 보세요!</p>'}</div><button class="rmbtn" style="margin-top:10px" data-act="dexopen2">📖 ${PETW()} 도감 보기</button>`;
+  }else if(RM_TAB==='me'){body=jsTabHTML()}else if(RM_TAB==='shel'){body=shTabHTML()}else{
+    const first=R.rooms[0].id;body=`${roomsBar}<p class="rmhint" style="margin:0 0 8px"><b>${RM_RT[cur.t].e} ${esc(cur.name)}</b>에서 살 친구를 눌러서 골라요. (한 방에 최대 16마리${R.cur===first?'':' · 다시 누르면 '+esc(rmJ(R.rooms[0].name,'으로'))+' 돌아가요'})</p><div class="rmgrid">${all.map(i=>{const b=BRX[i];const h=rmHomeOf(i);const here=h===R.cur;const hr=R.rooms.find(r=>r.id===h);return `<button class="rmshop ${here?'own on':''}" data-rmhome="${i}">${catImg(b)?`<img src="${catImg(b)}" alt="" class="rmph" onerror="this.remove()">`:`<svg viewBox="0 -2 40 36" width="46" height="42">${bFace(b)}</svg>`}<span>${esc(b.n)}</span><em>${here?'✓ 이 방':RM_RT[hr.t].e+' '+esc(hr.name)}</em></button>`}).join('')||'<p class="rmhint">아직 없어요. 문제 세트를 풀고 숨은 친구를 찾아 보세요!</p>'}</div><button class="rmbtn" style="margin-top:10px" data-act="dexopen2">📖 ${PETW()} 도감 보기</button>`;
   }
   return `<div class="mh"><div class="mhtop"><span>TODAY <b>${td}</b></span><span>TOTAL <b>${days}</b></span><span class="mhurl">yang2수학 미니홈피</span></div>
   <div class="mhbook"><aside class="mhside"><div class="mhava" data-rmtab="me" title="내 집사 꾸미기">${jsSvg(rmLook())}</div>
@@ -2281,7 +2349,7 @@ function roomHTML(){const R=rmS();const days=Object.keys(S.days||{}).filter(k=>S
     <textarea class="mhmsg" data-rmmsg maxlength="60" rows="3" placeholder="오늘의 한마디">${esc(R.msg)}</textarea>
     <div class="mhst"><span>🐱 ${all.length}마리</span><span>⭐ ${R.coins||0}</span></div></aside>
   <section class="mhmain"><h2 class="mhtitle">${esc(nm)}의 ${RM_NEW?'새 방':esc(cur.name)}</h2>
-    <div class="mhtabs">${[['room','🏠 미니룸'],['me','🧑 내 집사'],['shop','🛍 상점'],['cats','🐱 식구들']].map(([k,t])=>`<button class="${RM_TAB===k?'on':''}" data-rmtab="${k}">${t}</button>`).join('')}</div>${body}</section></div></div>`}
+    <div class="mhtabs">${[['room','🏠 미니룸'],['me','🧑 내 집사'],['shop','🛍 상점'],...(shShow()?[['shel','🐾 보호소']]:[]),['cats','🐱 식구들']].map(([k,t])=>`<button class="${RM_TAB===k?'on':''}" data-rmtab="${k}">${t}</button>`).join('')}</div>${body}</section></div></div>`}
 function rmWander(){clearInterval(RM_T);RM_T=setInterval(()=>{if(VIEW!=='room'||RM_TAB!=='room'){clearInterval(RM_T);return}
   document.querySelectorAll('#rmscene .rmc').forEach(el=>{if(Math.random()<.45)return;const x0=parseFloat(el.style.left),x=6+Math.random()*86,y=64+Math.random()*31;
     el.classList.toggle('rmflip',x<x0);el.classList.add('rmwalk');el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=Math.round(y)+1;clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('rmwalk'),2400)})},3200)}
@@ -2303,8 +2371,8 @@ document.addEventListener('click',e=>{if(RM_SEEK&&e.target.closest('#rmscene')){
   if(t.dataset.rmnew!=null){RM_NEW=!RM_NEW;RM_EDIT=false;if(RM_TAB==='shop')RM_TAB='room';return rmRender()}
   if(t.dataset.rmmk){const cost=R.rooms.length<2?0:3;if(R.rooms.length>=RM_MAXROOM)return;if((R.coins||0)<cost){toast(`포인트가 ${cost-(R.coins||0)} 더 필요해요 ⭐`);return}R.coins-=cost;const r=rmMkRoom(t.dataset.rmmk);RM_NEW=false;RM_TAB='cats';toast(`${RM_RT[r.t].e} ${rmJ(r.name,'을','를')} 만들었어요! 이 방에서 살 친구를 골라 주세요`);return rmRender()}
   if(t.dataset.rmhome){const i=+t.dataset.rmhome,first=R.rooms[0].id;const here=rmHomeOf(i)===R.cur;
-    if(here){if(R.cur===first){toast(`다른 방을 골라서 데려가 보세요. 갈 곳 없는 친구는 ${R.rooms[0].name}에서 살아요`);return}delete R.home[i];toast(`${rmJ(BREEDS[i].n,'이','가')} ${rmJ(R.rooms[0].name,'으로')} 돌아갔어요`)}
-    else{if(rmAll().filter(x=>rmHomeOf(x)===R.cur).length>=16){toast('이 방은 꽉 찼어요 (최대 16마리)');return}if(R.cur===first)delete R.home[i];else R.home[i]=R.cur;toast(`${rmJ(BREEDS[i].n,'이','가')} ${rmJ(rmCur(R).name,'으로')} 이사 왔어요 🐾`)}
+    if(here){if(R.cur===first){toast(`다른 방을 골라서 데려가 보세요. 갈 곳 없는 친구는 ${R.rooms[0].name}에서 살아요`);return}delete R.home[i];toast(`${rmJ(BRX[i].n,'이','가')} ${rmJ(R.rooms[0].name,'으로')} 돌아갔어요`)}
+    else{if(rmAll().filter(x=>rmHomeOf(x)===R.cur).length>=16){toast('이 방은 꽉 찼어요 (최대 16마리)');return}if(R.cur===first)delete R.home[i];else R.home[i]=R.cur;toast(`${rmJ(BRX[i].n,'이','가')} ${rmJ(rmCur(R).name,'으로')} 이사 왔어요 🐾`)}
     save();return rmRender()}
   if(t.dataset.rmdelroom!=null){if(R.rooms.length<2)return;const c=rmCur(R);ask('🗑',`${esc(rmJ(c.name,'을','를'))} 없앨까요?`,'이 방의 친구들은 첫 번째 방으로 돌아가요. 가구는 가진 가구에 남아 있어 다른 방에 놓을 수 있어요.',[{t:'없애기',cls:'go',fn:()=>{const R2=rmS();Object.keys(R2.home).forEach(k=>{if(R2.home[k]===c.id)delete R2.home[k]});R2.rooms=R2.rooms.filter(r=>r.id!==c.id);R2.cur=R2.rooms[0].id;RM_EDIT=false;RM_SEL=null;save();rmRender()}}]);return}
   if(t.dataset.rmtab){RM_TAB=t.dataset.rmtab;RM_NEW=false;RM_EDIT=false;RM_SEL=null;return rmRender()}
@@ -2317,7 +2385,7 @@ document.addEventListener('click',e=>{if(RM_SEEK&&e.target.closest('#rmscene')){
     if(!R.own.includes(k)){if((R.coins||0)<o.c){toast(`포인트가 ${o.c-(R.coins||0)} 더 필요해요 ⭐`);return}R.coins-=o.c;R.own.push(k);toast(`${o.n}을(를) 샀어요!`)}
     if(kind==='wall')R.wall=k;else if(kind==='floor')R.floor=k;else{RM_TAB='room';RM_EDIT=true;const id=R.nid++;R.items.push({id,k,x:50,y:o.p==='wall'?40:84,f:0});RM_SEL=id}
     save();return rmRender()}
-  if(t.dataset.rmc!=null){if(RM_EDIT)return;if(RM_SEEK&&t.classList.contains('rmc')){rmFound(t);return}const b=BREEDS[+t.dataset.rmc];if(!b)return;const lv=(R.love&&R.love[b.i])||0;ask(catBig(b),esc(b.n),esc(b.t)+`<br><b>💗 친밀도 ${lv}</b>`+catCredit(b),[],'닫기');return}
+  if(t.dataset.rmc!=null){if(RM_EDIT)return;if(RM_SEEK&&t.classList.contains('rmc')){rmFound(t);return}const b=BRX[+t.dataset.rmc];if(!b)return;const lv=(R.love&&R.love[b.i])||0;ask(catBig(b),esc(b.n),esc(b.t)+`<br><b>💗 친밀도 ${lv}</b>`+catCredit(b),[],'닫기');return}
   if(t.dataset.rmsnack){const k=t.dataset.rmsnack,o=RM_SNACK[k];R.snack=R.snack||{};if(!(R.snack[k]>0))return;R.snack[k]--;R.love=R.love||{};const live=rmLive();live.forEach(i=>R.love[i]=(R.love[i]||0)+o.love);save();(o.g==='toy'?rmPlay:rmFeed)(o.e);return}
 },true);
 document.addEventListener('input',e=>{const t=e.target;if(t.matches('[data-rmname]')){rmS().name=t.value.slice(0,12);save();const h=document.querySelector('.mhtitle');if(h)h.textContent=(t.value||'나')+'의 '+rmCur(rmS()).name}else if(t.matches('[data-rmrname]')){rmCur(rmS()).name=t.value.slice(0,10)||'방';save();const h=document.querySelector('.mhtitle');if(h)h.textContent=(rmS().name||'나')+'의 '+rmCur(rmS()).name}else if(t.matches('[data-rmmsg]')){rmS().msg=t.value.slice(0,60);save()}});
@@ -2343,7 +2411,7 @@ function rmPose(b,pose){
   if(pose==='lie')return `<svg viewBox="-2 -2 44 54">${tail('M38 44c6 0 7-6 3-8')}<ellipse cx="24" cy="44" rx="15" ry="6.5" fill="${b.b}" stroke="${RM_OL}" stroke-width="1.6"/><path d="M6 49h8M12 49h8" stroke="${RM_OL}" stroke-width="2.6" stroke-linecap="round"/><g transform="translate(-3,13) scale(.78)">${bFace(b)}</g></svg>`;
   if(pose==='stretch')return `<svg viewBox="-2 -2 44 54">${tail('M34 30c6-6 8-12 4-16')}<path d="M6 44c4-6 22-14 30-12 3 1 2 6-1 8-6 3-20 6-29 6z" fill="${b.b}" stroke="${RM_OL}" stroke-width="1.6"/><path d="M4 48h9M30 46v4" stroke="${RM_OL}" stroke-width="2.6" stroke-linecap="round"/><g transform="translate(-6,20) scale(.68)">${bFace(b)}</g></svg>`;
   return rmCat(b)}
-function rmSetPose(el,pose){if(el._pose===pose)return;el._pose=pose;const b=BREEDS[+el.dataset.rmc];if(!b)return;const h=el.querySelector('.rmheart');el.innerHTML=rmPose(b,pose);if(h)el.appendChild(h);el.classList.toggle('rmwide',pose==='sleep'||pose==='lie'||pose==='stretch')}
+function rmSetPose(el,pose){if(el._pose===pose)return;el._pose=pose;const b=BRX[+el.dataset.rmc];if(!b)return;const h=el.querySelector('.rmheart');el.innerHTML=rmPose(b,pose);if(h)el.appendChild(h);el.classList.toggle('rmwide',pose==='sleep'||pose==='lie'||pose==='stretch')}
 // 가구 위 앉을 자리: [svg x, svg y(바닥선), 포즈, 앞/뒤]
 const RM_SPOTS={tower:[[18,8,'sleep',1],[42,28,'sit',1],[30,52,'sit',1]],sofa:[[24,34,'lie',1],[40,34,'sit',1]],bed:[[30,44,'sleep',1]],cushion:[[30,42,'sleep',1]],rug:[[22,42,'lie',1],[40,44,'sit',1]],
   box:[[30,46,'sit',-1]],plant:[[34,56,'sit',-1]],shelf:[[30,4,'sleep',1],[30,22,'sit',1]],window:[[30,52,'sit',1]],sofa2:[],fish:[[30,40,'sit',-1]],lamp:[[34,56,'sit',-1]],desk:[[46,20,'sleep',1],[20,56,'sit',1]],bathtub:[[24,32,'sit',-1],[40,32,'sit',-1]],bmat:[[30,48,'lie',1]],washer:[[30,6,'sleep',1]],basket:[[30,34,'sit',-1]],wshelf:[[46,40,'sit',1]]};
@@ -2351,14 +2419,14 @@ function rmSpotPos(it,sp){const I=RM_ITEMS[it.k];const sc=document.getElementByI
   return {x:it.x+(fx-.5)*I.w,y:it.y-(1-sp[1]/60)*I.w*ar,z:(I.p==='wall'?2:Math.round(it.y))+sp[3]}}
 // 강아지는 높은 곳(벽 가구, 캣타워·선반·세탁기 꼭대기)에 못 올라가요
 function rmHighSpot(s){return RM_ITEMS[s.it.k].p==='wall'||s.sp[1]<30}
-const rmIsDog=el=>{const b=BREEDS[+el.dataset.rmc];return !!(b&&b.sp==='d')};
+const rmIsDog=el=>{const b=BRX[+el.dataset.rmc];return !!(b&&b.sp==='d')};
 function rmAllSpots(){const R=rmS();const o=[];R.items.forEach(it=>(RM_SPOTS[it.k]||[]).forEach((sp,j)=>o.push({key:it.id+':'+j,it,sp})));return o}
 function rmMove(el,x,y,z,pose,walk=true){const x0=parseFloat(el.style.left);el.classList.toggle('rmflip',x<x0);if(walk){rmSetPose(el,'sit');el.classList.add('rmwalk')}
   el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=z;clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('rmwalk');rmSetPose(el,pose)},walk?2400:0)}
-function rmWander(){clearInterval(RM_T);const used={};
+function rmWander(){clearInterval(RM_T);const used={};try{shPlaceAll()}catch(e){}
   RM_T=setInterval(()=>{if(VIEW!=='room'||RM_TAB!=='room'){clearInterval(RM_T);return}if(RM_SEEK||RM_EDIT)return;try{jsWalk()}catch(e){}
     const spots=rmAllSpots();
-    document.querySelectorAll('#rmscene .rmc').forEach(el=>{if(el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.8:.5))return;
+    document.querySelectorAll('#rmscene .rmc').forEach(el=>{if(typeof shCtl==='function'&&shCtl(el))return;if(el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.8:.5))return;
       if(el._spot){delete used[el._spot];el._spot=null}
       const r=Math.random();const dog=rmIsDog(el);const free=spots.filter(s=>!used[s.key]&&!(dog&&rmHighSpot(s)));
       if(r<.4&&free.length){const s=free[Math.floor(Math.random()*free.length)];const p=rmSpotPos(s.it,s.sp);used[s.key]=1;el._spot=s.key;rmMove(el,p.x,p.y,p.z,s.sp[2])}
@@ -2376,7 +2444,7 @@ function rmSeek(){const sc=document.getElementById('rmscene');if(!sc)return;cons
 // 강아지 방 탈출: 미니룸 밖(아래 버튼 줄 근처)에 숨고, 방 가장자리에 발자국을 남겨요
 function rmEscape(sc,el){el.classList.add('rmhid','rmgone');el.style.display='none';const side=Math.random()<.5?'l':'r';
   const pw=document.createElement('div');pw.className='rmpaws rmpaws-'+side;pw.innerHTML='🐾<i>🐾</i>🐾';sc.appendChild(pw);
-  const b=BREEDS[+el.dataset.rmc];const out=document.createElement('button');out.className='rmesc rmesc-'+side;out.setAttribute('aria-label','방을 탈출한 친구');out.innerHTML=typeof CAT!=='undefined'&&CAT.peek?CAT.peek(b,34):rmCat(b);
+  const b=BRX[+el.dataset.rmc];const out=document.createElement('button');out.className='rmesc rmesc-'+side;out.setAttribute('aria-label','방을 탈출한 친구');out.innerHTML=typeof CAT!=='undefined'&&CAT.peek?CAT.peek(b,34):rmCat(b);
   out.onclick=e=>{e.stopPropagation();out.remove();pw.remove();el.style.display='';el.classList.remove('rmgone');rmFound(el);toast('방을 탈출한 친구를 찾았어요! 🐶')};
   const host=sc.nextElementSibling||sc.parentElement;host.style.position=host.style.position||'relative';host.appendChild(out)}
 function rmFound(el){if(!el.classList.contains('rmhid'))return;el.classList.remove('rmhid');el.style.transition='';RM_SEEK.f++;
@@ -2403,11 +2471,11 @@ async function camStart(){camStop();const v=document.getElementById('camv');cons
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing,width:{ideal:1280},height:{ideal:960}},audio:false});if(!CAM){st.getTracks().forEach(t=>t.stop());return}
     CAM.stream=st;CAM.bg=null;const v2=document.getElementById('camv');if(v2){v2.srcObject=st;v2.play().catch(()=>{})}if(msg)msg.style.display='none';camDraw(true)}
   catch(e){if(msg){msg.style.display='';msg.innerHTML='카메라를 켤 수 없어요. (권한을 허락했는지 확인해 주세요)<br><b>📷 사진 고르기</b>나 <b>🎨 배경만</b>으로도 찍을 수 있어요.'}}}
-function camCatHTML(c,n){return `<div class="camcat ${n===CAM.sel?'sel':''}" data-camcat="${n}" style="left:${c.x}%;top:${c.y}%;width:${c.s}%">${c.i<0?camJs(c.f):camSvg(BREEDS[c.i],c.pose,c.f)}</div>`}
+function camCatHTML(c,n){return `<div class="camcat ${n===CAM.sel?'sel':''}" data-camcat="${n}" style="left:${c.x}%;top:${c.y}%;width:${c.s}%">${c.i<0?camJs(c.f):camSvg(BRX[c.i],c.pose,c.f)}</div>`}
 function camJs(flip){let v=jsSvg(rmLook(),true);if(flip)v=v.replace(/(<svg[^>]*>)/,'$1<g transform="translate(60,0) scale(-1,1)">').replace(/<\/svg>$/,'</g></svg>');return v}
-function camName(i){return i<0?'내 집사':BREEDS[i].n}
+function camName(i){return i<0?'내 집사':BRX[i].n}
 function camDraw(keepVideo){const el=document.getElementById('rmcam');if(!el||!CAM)return;const R=rmS();const all=rmAll();const live=rmLive();const fr=CAM_FRAMES[CAM.frame];
-  const names=CAM.cats.filter(c=>c.i>=0).map(c=>BREEDS[c.i].n).join(', ');const sc=CAM.cats[CAM.sel];
+  const names=CAM.cats.filter(c=>c.i>=0).map(c=>BRX[c.i].n).join(', ');const sc=CAM.cats[CAM.sel];
   if(CAM.shot){el.innerHTML=`<div class="camwrap"><div class="camtop"><b>📸 찰칵!</b><button class="camx" data-cam="close">✕</button></div>
     <img class="camshot" src="${CAM.shot}" alt="친구랑 셀카"><p class="camhint">저장이 안 되면 사진을 길게 눌러 저장하세요</p>
     <div class="cambtns"><button class="cambig" data-cam="save">💾 저장하기</button>${navigator.canShare?'<button class="cambtn" data-cam="share">📤 보내기</button>':''}<button class="cambtn" data-cam="again">↩ 다시 찍기</button></div></div>`;return}
@@ -2418,7 +2486,7 @@ function camDraw(keepVideo){const el=document.getElementById('rmcam');if(!el||!C
       <div class="camfoot"><span>🐾 ${esc(R.name||'나')} & ${esc(names||'친구')}</span><small>${new Date().toLocaleDateString('ko-KR')} · yang2수학 미니홈피</small></div></div>
     <div class="campanel">
       <div class="camrow"><b>함께 찍을 친구</b> <small>(최대 3마리 · 끌어서 옮기고, 눌러서 고르세요)</small></div>
-      <div class="camcats"><button class="camc ${CAM.cats.some(c=>c.i<0)?'on':''}" data-campick="-1"><svg viewBox="8 6 44 44" width="34" height="30">${jsSvg(rmLook()).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>내 집사</span></button>${(live.length?live.concat(all.filter(i=>!live.includes(i))):all).map(i=>{const on=CAM.cats.findIndex(c=>c.i===i);return `<button class="camc ${on>=0?'on':''}" data-campick="${i}"><svg viewBox="0 -2 40 36" width="34" height="30">${bFace(BREEDS[i])}</svg><span>${esc(BREEDS[i].n)}</span></button>`}).join('')}</div>
+      <div class="camcats"><button class="camc ${CAM.cats.some(c=>c.i<0)?'on':''}" data-campick="-1"><svg viewBox="8 6 44 44" width="34" height="30">${jsSvg(rmLook()).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>내 집사</span></button>${(live.length?live.concat(all.filter(i=>!live.includes(i))):all).map(i=>{const on=CAM.cats.findIndex(c=>c.i===i);return `<button class="camc ${on>=0?'on':''}" data-campick="${i}"><svg viewBox="0 -2 40 36" width="34" height="30">${bFace(BRX[i])}</svg><span>${esc(BRX[i].n)}</span></button>`}).join('')}</div>
       ${sc?`<div class="camrow"><b>${esc(camName(sc.i))}</b> ${sc.i<0?'':'포즈'}</div><div class="camopts">${sc.i<0?'':CAM_POSES.map(([k,t])=>`<button class="${sc.pose===k?'on':''}" data-campose="${k}">${t}</button>`).join('')}<button data-cam="flip">↔ 방향</button></div>
       <div class="camrow"><b>크기</b><input type="range" min="14" max="70" value="${sc.s}" data-camsize></div>`:''}
       <div class="camrow"><b>테두리</b>${CAM_FRAMES.map((f,n)=>`<button class="camfr ${CAM.frame===n?'on':''}" data-camfr="${n}" style="background:${f[0]};border-color:${f[1]}"></button>`).join('')}</div>
@@ -2445,9 +2513,9 @@ async function camShoot(){const cd=document.getElementById('camcd');for(const n 
   else if(CAM.bgc){x.fillStyle=CAM.bgc.match(/#[0-9A-Fa-f]{6}/)[0];x.fillRect(P,P,W,H)}
   else if(v&&v.videoWidth){const [a,b,c,d]=cover(v.videoWidth,v.videoHeight);if(CAM.facing==='user'){x.translate(2*P+W,0);x.scale(-1,1)}x.drawImage(v,a,b,c,d);x.setTransform(1,0,0,1,0,0)}
   else{x.fillStyle='#FFF6E6';x.fillRect(P,P,W,H)}
-  for(const c of CAM.cats){const im=await camLoadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.i<0?camJs(c.f):camSvg(BREEDS[c.i],c.pose,c.f)));const w=W*c.s/100,h=w*(c.i<0?84/60:c.pose==='wave'?54/48:54/44);x.drawImage(im,P+W*c.x/100-w/2,P+H*c.y/100-h,w,h)}
+  for(const c of CAM.cats){const im=await camLoadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.i<0?camJs(c.f):camSvg(BRX[c.i],c.pose,c.f)));const w=W*c.s/100,h=w*(c.i<0?84/60:c.pose==='wave'?54/48:54/44);x.drawImage(im,P+W*c.x/100-w/2,P+H*c.y/100-h,w,h)}
   x.restore();x.fillStyle=fr[1];x.textBaseline='middle';x.font="44px Jua, 'IBM Plex Sans KR', sans-serif";const R=rmS();
-  x.fillText('🐾 '+(R.name||'나')+' & '+(CAM.cats.filter(c=>c.i>=0).map(c=>BREEDS[c.i].n).join(', ')||'친구'),P+6,H+P+FT*.42,W-12);x.font="26px 'IBM Plex Sans KR', sans-serif";x.globalAlpha=.75;x.fillText(new Date().toLocaleDateString('ko-KR')+' · yang2수학 미니홈피',P+6,H+P+FT*.78);x.globalAlpha=1;
+  x.fillText('🐾 '+(R.name||'나')+' & '+(CAM.cats.filter(c=>c.i>=0).map(c=>BRX[c.i].n).join(', ')||'친구'),P+6,H+P+FT*.42,W-12);x.font="26px 'IBM Plex Sans KR', sans-serif";x.globalAlpha=.75;x.fillText(new Date().toLocaleDateString('ko-KR')+' · yang2수학 미니홈피',P+6,H+P+FT*.78);x.globalAlpha=1;
   CAM.shot=cv.toDataURL('image/png');camStop();R.love=R.love||{};CAM.cats.forEach(c=>{if(c.i>=0)R.love[c.i]=(R.love[c.i]||0)+1});save();camDraw()}
 function camFileName(){const d=new Date();return `yang2셀카_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.png`}
 document.addEventListener('click',async e=>{const t=e.target.closest('#rmcam [data-cam],#rmcam [data-campick],#rmcam [data-campose],#rmcam [data-camfr]');if(!t||!CAM)return;e.preventDefault();e.stopPropagation();const a=t.dataset.cam;
@@ -2466,6 +2534,102 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#rmcam [da
 },true);
 document.addEventListener('input',e=>{if(!CAM)return;const t=e.target;if(t.matches('#rmcam [data-camsize]')){const c=CAM.cats[CAM.sel];if(!c)return;c.s=+t.value;const el=document.querySelector(`#rmcam .camcat[data-camcat="${CAM.sel}"]`);if(el)el.style.width=c.s+'%'}});
 document.addEventListener('change',e=>{if(!CAM)return;const t=e.target;if(t.matches('#rmcam [data-camfile]')&&t.files&&t.files[0]){const rd=new FileReader();rd.onload=()=>{camStop();CAM.bgc=null;CAM.bg=rd.result;camDraw()};rd.readAsDataURL(t.files[0])}});
+
+
+// ===== SHELTER: 유기묘·유기견 보호소 · 임시보호 5일 · 입양 =====
+// 보호소는 도감의 친구를 모두 만난 학생에게 열려요(학년 상관없음). 한 번 열리면 계속 열려 있어요.
+// 고양이를 고르면 고양이 6마리, 강아지를 고르면 강아지 6마리, 둘 다 고르면 3마리씩.
+function shDexFull(){try{const L=BREEDS.filter(spOK);return L.length>0&&L.every(b=>S.dex&&S.dex[b.i])}catch(e){return false}}
+function shShow(){try{const H=shS();if(S.shOpen||H.cur||Object.keys(H.adopted).length)return true;
+  if(shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
+function shIntro(){ask('🏡','친구들을 모두 만났어요!',`도감을 가득 채웠어요. 이제 미니홈피에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
+const shWk=d=>{const w=new Date(d*86400000).getUTCDay();return w===0||w===6};
+const shIsDog=i=>i>=156;
+const shW=i=>shIsDog(i)?'강아지':'고양이';
+const SH_CATS=[
+ {i:150,n:'구름이',b:'#9A9488',d:'#4E4A44',e:'g',p:'t',ear:'n',f:'',t:'비 오는 날 아파트 앞 상자 안에서 발견됐어요. 천둥소리를 무서워해요.'},
+ {i:151,n:'치즈',b:'#F0A85A',d:'#B8692A',e:'y',p:'t',ear:'n',f:'',t:'시장 골목에서 혼자 울고 있던 아기 고양이예요. 밥 먹을 때 꾹꾹이를 해요.'},
+ {i:152,n:'까미',b:'#2E2D38',d:'#1E1D26',e:'y',p:'s',ear:'n',f:'',t:'검은 고양이는 무섭다는 편견 때문에 보호소에서 오래 기다렸어요.'},
+ {i:153,n:'삼순이',b:'#F5EFE6',d:'#E08A3C',e:'g',p:'k',ear:'n',f:'',t:'다리를 다쳐 구조됐어요. 지금은 다 나아서 잘 뛰어다녀요.'},
+ {i:154,n:'젖소',b:'#FFFFFF',d:'#2E2D38',e:'y',p:'w',ear:'n',f:'',t:'이사 가는 집에 혼자 남겨졌어요. 사람 무릎을 제일 좋아해요.'},
+ {i:155,n:'콩떡',b:'#2E2D38',d:'#2E2D38',e:'g',p:'m',ear:'n',f:'',t:'공원 벤치 밑에서 발견된 턱시도예요. 겁이 많지만 장난감을 보면 신나요.'}];
+// 강아지(156~): sp:'d' 그림 규칙(ear·p·f)은 pets.js DOGS와 같아요. w = 병원 몸무게(kg)
+const SH_DOGS=[
+ {i:156,sp:'d',n:'누리',b:'#D9A35E',d:'#FFF4E0',ear:'d',p:'b',f:'T',e:'',w:9,t:'목줄 없이 큰길을 헤매다 구조됐어요. 공놀이를 제일 좋아해요.'},
+ {i:157,sp:'d',n:'하양이',b:'#FFF8EE',d:'#EADFCF',ear:'u',p:'s',f:'T',e:'',w:17,t:'몸집이 큰 개는 입양이 잘 안 돼서 보호소에서 오래 기다렸어요. 사람을 정말 잘 따라요.'},
+ {i:158,sp:'d',n:'점박이',b:'#FFFFFF',d:'#3E3A46',ear:'d',p:'d',f:'W',ec:'#3E3A46',e:'',w:7,t:'공사장 옆에서 발견됐어요. 큰 소리를 들으면 깜짝 놀라 숨어요.'},
+ {i:159,sp:'d',n:'할미',b:'#B8AFA2',d:'#8E857A',ear:'d',p:'s',f:'',e:'',w:8,t:'주인이 이사 가며 두고 간 열 살 할머니 개예요. 천천히 걷는 산책을 좋아해요.'},
+ {i:160,sp:'d',n:'깜순이',b:'#3A3640',d:'#2B2830',ear:'d',p:'s',f:'',e:'',w:11,t:'까만 털 때문에 무섭다는 오해를 받았어요. 사실은 겁 많고 다정한 강아지예요.'},
+ {i:161,sp:'d',n:'콩이',b:'#C98E62',d:'#B07448',ear:'d',p:'s',f:'C',e:'',w:4,t:'보호소에서 태어난 아기 강아지예요. 무엇이든 물어뜯으며 세상을 배우는 중이에요.'}];
+// 보호소에 보일 친구들: 고양이 6 / 강아지 6 / 둘 다 3+3 (돌보거나 입양한 친구는 항상 포함)
+function shList(){const H=shS();const L=S.sp==='dog'?SH_DOGS:S.sp==='cat'?SH_CATS:SH_CATS.slice(0,3).concat(SH_DOGS.slice(0,3));
+  const extra=shIds().filter(i=>!L.some(b=>b.i===i)).map(shBase).filter(Boolean);return L.concat(extra)}
+const SH_DAYS=5;
+const SH_TIPS=['고양이는 15년 넘게 살기도 해요. 입양은 그 긴 시간을 함께하겠다는 약속이에요.','고양이도 동물등록을 할 수 있어요. 잃어버렸을 때 집을 찾는 데 도움이 돼요.','중성화 수술은 돌봐 줄 사람 없는 아기 고양이가 늘어나는 것을 막아 줘요.','길에서 아기 고양이를 보면 바로 데려오지 말고, 엄마 고양이가 오는지 멀리서 지켜봐요.','"사지 말고 입양하세요" — 보호소에는 가족을 기다리는 동물이 많아요.','입양한 뒤에도 매일 조금씩 놀아 주면 고양이가 더 행복해져요.'];
+const SH_TIPS_D=['강아지는 15년 가까이 살기도 해요. 입양은 그 긴 시간을 함께하겠다는 약속이에요.','집에서 기르는 2개월 이상 된 강아지는 동물등록을 꼭 해야 해요.','산책할 때는 목줄을 하고, 이름과 연락처가 적힌 인식표를 달아요.','중성화 수술은 돌봐 줄 사람 없는 강아지가 늘어나는 것을 막아 줘요.','길에서 주인 없는 개를 보면 함부로 다가가지 말고 어른께 알려요.','"사지 말고 입양하세요" — 보호소에는 가족을 기다리는 동물이 많아요.'];
+const shTips=i=>shIsDog(i)?SH_TIPS_D:SH_TIPS;
+const SH_PLEDGE=['매일 밥과 물을 챙겨 줄게요','아프면 병원에 데려갈게요','이사 가도 끝까지 함께할게요','매일 놀아 주고 이야기해 줄게요','화가 나도 때리거나 버리지 않을게요'];
+const shPledge=i=>shIsDog(i)?SH_PLEDGE.map((t,n)=>n===3?'매일 산책하고 놀아 줄게요':t):SH_PLEDGE;
+let SH_ADOPT=false;
+function shS(){const R=rmS();R.shelter=R.shelter||{cur:null,adopted:{}};R.shelter.adopted=R.shelter.adopted||{};return R.shelter}
+function shBase(i){return SH_CATS.find(c=>c.i===i)||SH_DOGS.find(c=>c.i===i)}
+function shBreed(i){const b=shBase(i);if(!b)return undefined;const A=(S.room&&S.room.shelter&&S.room.shelter.adopted||{})[i];return A&&A.n?Object.assign({},b,{n:A.n}):b}
+function shIds(){const H=shS();const o=Object.keys(H.adopted).map(Number);if(H.cur&&!o.includes(H.cur.i))o.push(H.cur.i);return o}
+function shDaysN(c){return Object.keys(c.days||{}).filter(s=>!shWk(Math.round(Date.parse(s)/86400000))).length}
+function shTrust(c){return Math.min(100,shDaysN(c)*20+(c.hearts||0)*2)}
+function shReady(c){return shDaysN(c)>=SH_DAYS&&shTrust(c)>=100}
+// 마지막으로 공부한 뒤 지난 평일 수 (토·일요일은 세지 않아요)
+function shLastStudy(){let t=today(),n=0;for(let k=0;k<40;k++){const d=S.days&&S.days[dayStr(t-k)];if(d&&d.probs>0)return n;if(!shWk(t-k))n++}return 99}
+// 고양이별 마음 단계: 0 숨기, 1 멀리서, 2 보통
+function shStage(i){const H=shS();if(H.cur&&H.cur.i===i){const t=shTrust(H.cur);return t<30?0:t<60?1:2}if(H.adopted[i])return shLastStudy()>=3?1:2;return 2}
+function shStageTxt(t){return t<30?'아직 무서워서 가구 뒤에 숨어 있어요':t<60?'멀리서 집사를 지켜보고 있어요':t<100?'조금씩 다가와요. 쓰다듬어도 괜찮대요':'마음을 활짝 열었어요! 이제 가족이 될 수 있어요'}
+// 미니룸에서 낯선 고양이 움직임: true를 돌려주면 평소 돌아다니기를 하지 않아요
+function shCtl(el){const i=+el.dataset.rmc;if(i<150)return false;const st=shStage(i);if(st>=2)return false;
+  const sc=document.getElementById('rmscene');if(!sc)return true;const R=rmS();
+  if(st===0){const it=R.items.find(x=>{const I=RM_ITEMS[x.k];return I&&I.p!=='wall'&&(shIsDog(i)?['sofa','box','plant','bed','desk','basket']:['sofa','box','plant','shelf','tower','bed','desk','basket','washer','bathtub','lamp']).includes(x.k)});
+    if(it){const I=RM_ITEMS[it.k];const ar=sc.clientWidth/sc.clientHeight||4/3;el.style.left=(it.x+I.w*.25)+'%';el.style.top=(it.y-I.w*ar*.12)+'%';el.style.zIndex=Math.round(it.y)-1}
+    else{el.style.left='4%';el.style.top='99%';el.style.zIndex=2}
+    rmSetPose(el,'sit');el.classList.add('shshy');return true}
+  if(!el._shc||Math.random()<.15){const L=Math.random()<.5;el._shc=1;el.classList.toggle('rmflip',!L);el.style.left=(L?5+Math.random()*5:88+Math.random()*6)+'%';el.style.top=(66+Math.random()*5)+'%';el.style.zIndex=67;rmSetPose(el,Math.random()<.5?'sit':'lie')}
+  el.classList.add('shshy');return true}
+function shPlaceAll(){document.querySelectorAll('#rmscene .rmc').forEach(el=>{if(+el.dataset.rmc>=150){el.style.transition='none';shCtl(el);setTimeout(()=>el.style.transition='',60)}})}
+// 공부하면 돌봄: 그날 공부한 날 +1, 맞힌 문제 💗1, 고친 문제 💗2
+function shCare(good,fixOk,mode){const H=shS();const c=H.cur;if(!c||!good)return;const ds=dayStr(today());c.days=c.days||{};const nd=!c.days[ds]&&!shWk(today());if(nd)c.days[ds]=1;
+  const h=mode==='fix'?fixOk*2:good;c.hearts=(c.hearts||0)+h;save();const b=shBreed(c.i);
+  setTimeout(()=>toast(`💗 ${rmJ(b.n,'이','가')} 마음 +${h}${nd?` · 돌봄 ${shDaysN(c)}일째`:''}${shReady(c)?' · 이제 입양할 수 있어요!':''}`),900)}
+function shFace(b,w){return `<svg viewBox="0 -2 40 36" width="${w}" height="${Math.round(w*.9)}">${bFace(b)}</svg>`}
+function shTabHTML(){const H=shS();const R=rmS();const c=H.cur;const cb=c&&shBreed(c.i);
+  if(SH_ADOPT&&c&&shReady(c))return `<div class="shcard sharp"><div class="shhead">${shFace(cb,70)}<div><b>${esc(cb.n)} 입양 서약서</b><small>${esc(R.name||'나')} 집사가 약속해요</small></div></div>
+    <div class="shpl">${shPledge(c.i).map((t,n)=>`<label><input type="checkbox" data-shpl="${n}"> <span>${t}</span></label>`).join('')}</div>
+    <div class="camrow"><b>이름</b><input class="ptnick" data-shname maxlength="8" value="${esc(cb.n)}" placeholder="새 이름 (그대로 둬도 돼요)"></div>
+    <div class="cambtns"><button class="cambig" data-shdo>🏡 약속하고 가족이 되기</button><button class="cambtn" data-shback>조금 더 생각할래요</button></div></div>`;
+  let cur='';
+  if(c){const t=shTrust(c),n=shDaysN(c);cur=`<div class="shcard"><div class="shhead">${shFace(cb,70)}<div><b>임시보호 중 · ${esc(cb.n)}</b><small>${esc(cb.t)}</small></div></div>
+    <div class="shbar"><i style="width:${t}%"></i><span>마음 ${t}%</span></div>
+    <div class="shdays">${Array.from({length:SH_DAYS},(_,k)=>`<i class="${k<n?'on':''}">${k<n?'🐾':k+1}</i>`).join('')}<span>돌봄 ${Math.min(n,SH_DAYS)}/${SH_DAYS}일 · 💗 ${c.hearts||0}</span></div>
+    <p class="shstage">${shStageTxt(t)}</p>
+    <p class="shtip">💡 ${shTips(c.i)[Math.min(n,shTips(c.i).length-1)]}</p>
+    <p class="rmhint">평일에 공부한 날마다 돌봄 1일, 맞힌 문제마다 💗1, 틀린 문제를 고치면 💗2를 받아요. 평일 ${SH_DAYS}일 동안 돌보고 마음이 100%가 되면 입양할 수 있어요.</p>
+    ${shReady(c)?'<button class="cambig" data-shadopt>🏡 입양하기</button>':''}<button class="cambtn" data-rmtab="room" style="margin-top:8px">🏠 미니룸에서 보기</button></div>`}
+  const SL=shList();const list=SL.map(b0=>{const A=H.adopted[b0.i];const b=shBreed(b0.i);const now=c&&c.i===b0.i;
+    return `<div class="shit ${A?'done':''} ${now?'now':''}">${shFace(b,54)}<b>${esc(b.n)}</b><small>${A?`🏡 ${esc(R.name||'나')}네 가족 · ${A.d}`:esc(b0.t)}</small>${A?'':now?'<em>임시보호 중</em>':c?'<em class="off">다음 차례</em>':`<button class="rmbtn" data-shfoster="${b0.i}">임시보호 하기</button>`}</div>`}).join('');
+  const nA=Object.keys(H.adopted).length;
+  return `${cur}<h3 class="shh">🐾 보호소의 ${S.sp==='dog'?'강아지들':S.sp==='cat'?'고양이들':'친구들'} <small>${SL.every(b=>H.adopted[b.i])?'모두 가족을 찾았어요! 고마워요 💗':'한 번에 한 마리씩 임시보호할 수 있어요'}</small></h3><div class="shlist">${list}</div>
+   <p class="rmhint" style="margin-top:10px">보호소 친구들은 별(⭐)로 살 수 없어요. 매일 공부하며 돌봐야 마음을 열어요.</p>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-shfoster],[data-shadopt],[data-shdo],[data-shback]');if(!t)return;e.preventDefault();e.stopPropagation();const H=shS();
+  if(t.dataset.shfoster){if(H.cur)return;const i=+t.dataset.shfoster;H.cur={i,start:today(),days:{},hearts:0};save();const b=shBreed(i);
+    ask(shFace(b,90),`${esc(b.n)}의 임시보호를 시작해요`,`${esc(b.t)}<br><br>처음에는 무서워서 숨어 있을 거예요. 평일 ${SH_DAYS}일 동안 공부하며 돌봐 주면 조금씩 마음을 열어요.`,[{t:'🏠 미니룸에 데려가기',cls:'go',fn:()=>{RM_TAB='room';rmRender()}}],'닫기');rmRender();return}
+  if(t.dataset.shadopt!=null){SH_ADOPT=true;return rmRender()}
+  if(t.dataset.shback!=null){SH_ADOPT=false;return rmRender()}
+  if(t.dataset.shdo!=null){const cbx=[...document.querySelectorAll('[data-shpl]')];if(cbx.some(x=>!x.checked)){toast('약속을 모두 읽고 체크해 주세요');return}
+    const c=H.cur;if(!c||!shReady(c))return;const nm=((document.querySelector('[data-shname]')||{}).value||'').replace(/[<>&"'`]/g,'').trim().slice(0,8)||shBase(c.i).n;
+    H.adopted[c.i]={n:nm,d:new Date().toLocaleDateString('ko-KR'),pl:shPledge(c.i).length};H.cur=null;SH_ADOPT=false;save();
+    ask(shFace(shBreed(c.i),96),`${esc(nm)}, 우리 가족이 됐어요! 🏡`,'이제 미니홈피의 식구예요. 며칠 공부를 쉬면 조금 서먹해지지만, 다시 공부하면 금방 다가와요.',[{t:'🏠 미니룸에서 보기',cls:'go',fn:()=>{RM_TAB='room';rmRender()}}],'닫기');rmRender();return}},true);
+window.addEventListener('click',e=>{const el=e.target.closest('#rmscene .rmc.shshy');if(!el||RM_SEEK||RM_EDIT)return;const st=shStage(+el.dataset.rmc);if(st>=2)return;e.preventDefault();e.stopImmediatePropagation();
+  const b=BRX[+el.dataset.rmc];const H=shS();const adopted=!!H.adopted[+el.dataset.rmc];
+  const h=document.createElement('i');h.className='jsbub shbub';h.textContent=adopted?'요즘 조금 서먹해… 같이 공부하자':st===0?'…(무서워서 숨었어요)':'…(멀리서 지켜봐요)';el.appendChild(h);setTimeout(()=>h.remove(),2200);
+  toast(adopted?`${rmJ(b.n,'이','가')} 조금 서먹해해요. 오늘 공부하면 다시 다가와요`:`${rmJ(b.n,'은','는')} 아직 낯설어해요. 공부하면 마음이 열려요`)},true);
+
 
 // ===== JIBSA: 집사 캐릭터 =====
 const JS_SKIN=['#FFE3CF','#F7CFAE','#E8B48B','#C98B62','#9A6444'];
@@ -2584,6 +2748,213 @@ document.addEventListener('click',e=>{if(typeof VIEW==='undefined'||VIEW!=='room
     let [x,y]=pc(r.left+r.width/2,r.bottom+(act[0]==='sit'||act[0]==='sleep'?-r.height*.25:6));if(r.width/sr.width>.2&&act[0]!=='sit'&&act[0]!=='sleep')x=cl(x+(x>50?-12:12),6,94);
     jsGo(el,x,y,()=>{if(act[0]==='sit'||act[0]==='sleep')el.style.zIndex=(parseInt(getComputedStyle(it).zIndex)||Math.round(y))+2;jsPose(el,act[0],act[0]==='sleep'?6000:act[0]==='read'?5000:3200,act[1])},1);return}
   e.preventDefault();e.stopPropagation();const [x,y]=pc(e.clientX,e.clientY);jsMark(sc,x,y);jsGo(el,x,y,()=>{if(Math.random()<.35)jsPose(el,pick(['wave','stretch','clap']),2200,'')},1)},true);
+
+
+// ===== CARE: 보호소 친구 안아주기 · 따라다니기 · 돌봄 이벤트 · 병원/미용실/고양이 카페(고양이)/산책길(강아지) 나들이 =====
+JS_POSE.hug={L:[24,58],R:[36,58],face:'happy',noHold:1};
+const SH_PLACE={
+  vet:{e:'🏥',n:'튼튼 동물병원',v:'병원에'},
+  salon:{e:'✂️',n:'보송보송 미용실',v:'미용실에'},
+  cafe:{e:'☕',n:'고양이 카페 냥이네',v:'고양이 카페에',sp:'c'},
+  walk:{e:'🌳',n:'초록 공원 산책길',v:'산책하러',sp:'d'}};
+const shPlaces=i=>Object.keys(SH_PLACE).filter(p=>!SH_PLACE[p].sp||SH_PLACE[p].sp===(shIsDog(i)?'d':'c'));
+const SH_EV={
+  checkup:{p:'vet',e:'🩺',t:'보호소에서 왔으니 건강검진부터 받아요'},
+  vaccine:{p:'vet',e:'💉',t:'오늘은 예방접종 날이에요'},
+  sneeze:{p:'vet',e:'🤧',t:'재채기를 자꾸 해요. 병원에 가 볼까요?'},
+  chip:{p:'vet',e:'🏷️',t:'잃어버리지 않게 동물등록을 하러 가요'},
+  tangle:{p:'salon',e:'🧶',t:'털이 엉켜서 불편해해요'},
+  nail:{p:'salon',e:'🐾',t:'발톱이 길어서 바닥에서 딸깍딸깍 소리가 나요'},
+  hairball:{p:'salon',e:'💦',t:'털 뭉치를 토했어요. 빗질을 해 줘야겠어요',sp:'c'},
+  muddy:{p:'salon',e:'🟤',t:'산책하다 흙탕물에 뛰어들어 온몸이 지저분해요',sp:'d'},
+  bored:{p:'cafe',e:'🪟',t:'창밖만 바라보며 심심해해요',sp:'c'},
+  energy:{p:'walk',e:'🎾',t:'기운이 넘쳐서 집 안을 뱅글뱅글 돌아요',sp:'d'}};
+// 나들이 단계: [버튼, 말풍선, 효과, 알아 두기]
+const SH_STEP={
+  carrier:['🧺 이동장에서 꺼내기','짠! 진료대에 올라왔어요','out','병원에 갈 때는 이동장에 넣어 가야 안전해요.'],
+  weigh:['⚖️ 몸무게 재기','','weigh','몸무게가 갑자기 늘거나 줄면 아프다는 신호일 수 있어요.'],
+  steth:['🩺 청진기로 진찰','콩닥콩닥… 건강한 소리예요','steth','수의사 선생님은 청진기로 심장 소리와 숨소리를 들어요.'],
+  look:['👀 눈·귀·이빨 보기','눈도 맑고 귀도 깨끗해요','look','눈, 귀, 이빨도 꼼꼼히 살펴봐요. 입 냄새가 심하면 이빨이 아플 수 있어요.'],
+  shot:['💉 예방주사 맞기','따끔! 잘 참았어요','shot','예방접종은 무서운 전염병을 막아 줘요. 아기 고양이는 몇 번에 나눠 맞아요.'],
+  med:['💊 약 받아 오기','하루 두 번, 밥 먹고 먹여요','med','사람 약은 고양이에게 위험할 수 있어요. 꼭 수의사 선생님이 주신 약만 먹여요.'],
+  chip:['🏷️ 동물등록 하기','등록 번호가 생겼어요','shot','고양이도 동물등록을 할 수 있어요. 잃어버렸을 때 집을 찾는 데 도움이 돼요.'],
+  treat:['🍗 칭찬 간식 주기','냠냠! 오늘 정말 용감했어요','treat','무서운 일을 잘 참으면 칭찬과 간식으로 마음을 달래 줘요.'],
+  brush:['🪮 빗질하기','슥슥, 기분 좋아서 눈을 감아요','brush','빗질을 자주 해 주면 털 뭉치(헤어볼)를 덜 토해요. 그래도 자주 토하면 병원에 가요.'],
+  untangle:['✂️ 엉킨 털 다듬기','살살… 하나도 안 아파요','trim','엉킨 털은 억지로 당기지 말고 살살 풀거나 조심해서 다듬어요.'],
+  nail:['✂️ 발톱 끝만 깎기','딸깍! 이제 조용히 걸어요','trim','발톱 안쪽 분홍색 부분에는 혈관이 있어요. 하얀 끝만 살짝 잘라요.'],
+  bath:['🛁 거품 목욕','보글보글~ 조금 놀랐지만 잘 참아요','bath','고양이는 혀로 스스로 털을 골라요. 목욕은 아주 가끔만 해도 돼요.'],
+  dry:['🌬️ 드라이로 말리기','따뜻한 바람으로 보송보송','dry','젖은 털은 몸을 차갑게 해서 다 마를 때까지 잘 말려 줘요.'],
+  bow:['🎀 리본 달기','오늘 하루 리본을 달고 지내요','bow',''],
+  hello:['👃 친구들과 인사','코를 맞대고 킁킁 냄새로 인사해요','hello','고양이끼리는 코를 맞대고 냄새를 맡으며 인사해요.'],
+  play:['🪶 낚싯대 놀이','폴짝! 사냥 놀이에 신났어요','play','낚싯대 장난감으로 사냥 놀이를 하면 스트레스가 풀려요.'],
+  snack:['🍰 간식 시간','나는 고양이 간식, 집사는 딸기 우유','treat','초콜릿, 양파, 마늘 같은 사람 음식은 고양이에게 위험해요.'],
+  photo:['📸 기념사진','찰칵! 오늘의 추억','photo',''],
+  leash:['🦮 목줄 매기','꼬리를 붕붕! 산책 간다고 신났어요','leash','산책할 때는 목줄을 하고, 이름과 연락처가 적힌 인식표를 달아요.'],
+  sniff:['👃 냄새 맡기','킁킁, 풀숲에서 친구들 냄새가 나요','sniff','강아지는 냄새를 맡으며 세상을 알아가요. 천천히 기다려 줘요.'],
+  poop:['🛍️ 배변 봉투로 치우기','깨끗하게 치웠어요','poop','강아지 똥은 꼭 봉투에 담아 가져가요. 모두가 함께 쓰는 길이니까요.'],
+  ball:['🎾 공 던지기','휙! 신나게 물어 왔어요','play','충분히 뛰어놀면 스트레스가 풀리고 집에서도 편안히 쉬어요.'],
+  water:['💧 물 마시기','꿀꺽꿀꺽, 시원해요','water','산책할 때는 물을 챙겨요. 더운 날에는 뜨거운 바닥에 발바닥이 데지 않게 조심해요.']};
+// 강아지일 때 바꿔 쓰는 단계 (사실 확인한 문구)
+const SH_STEP_D={
+  carrier:['🧺 이동장에서 꺼내기','짠! 진료대에 올라왔어요','out','병원에 갈 때는 이동장에 넣거나 목줄을 꼭 매요.'],
+  shot:['💉 예방주사 맞기','따끔! 잘 참았어요','shot','예방접종은 무서운 전염병을 막아 줘요. 아기 강아지는 몇 번에 나눠 맞아요.'],
+  med:['💊 약 받아 오기','하루 두 번, 밥 먹고 먹여요','med','사람 약은 강아지에게 위험할 수 있어요. 꼭 수의사 선생님이 주신 약만 먹여요.'],
+  chip:['🏷️ 동물등록 하기','등록 번호가 생겼어요','shot','집에서 기르는 2개월 이상 된 강아지는 동물등록을 꼭 해야 해요. 잃어버렸을 때 집을 찾는 데 도움이 돼요.'],
+  brush:['🪮 빗질하기','슥슥, 기분 좋아서 눈을 감아요','brush','빗질을 자주 해 주면 빠진 털과 엉킨 털이 줄어요.'],
+  bath:['🛁 거품 목욕','보글보글~ 조금 놀랐지만 잘 참아요','bath','강아지 전용 샴푸로 씻겨요. 너무 자주 씻기면 피부가 건조해질 수 있어요.'],
+  snack:['🍖 간식 시간','냠냠! 꼬리가 멈추지 않아요','treat','초콜릿, 포도, 양파는 강아지에게 위험해요.']};
+const shStep=(k,i)=>shIsDog(i)&&SH_STEP_D[k]||SH_STEP[k];
+const SH_PLAN={vet:{base:['carrier','weigh','steth'],checkup:['look'],vaccine:['shot'],sneeze:['med'],chip:['chip'],end:['treat']},
+  salon:{base:['brush'],tangle:['untangle'],nail:['nail'],hairball:[],free:['bath'],end:['dry','bow']},
+  cafe:{base:['hello','play','snack'],bored:[],end:['photo']},
+  walk:{base:['leash','sniff','poop'],energy:['ball'],free:['ball'],end:['water','photo']}};
+let SH_TRIP=null;
+function shH(){const H=shS();H.log=H.log||[];H.out=H.out||{};H.bow=H.bow||{};H.hug=H.hug||{};H.chip=H.chip||{};return H}
+function shStudied(){const d=S.days&&S.days[dayStr(today())];return !!(d&&d.probs>0)}
+function shLog(t){const H=shH();H.log.unshift({d:new Date().toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'}),t});H.log=H.log.slice(0,12)}
+// 공부한 날 하루 한 번: 미니홈피에 오면 돌봄 이벤트가 생겨요
+function shEvRoll(){const H=shH();const ds=dayStr(today());if(!H.ev&&H.cur&&!H.cur.chk){H.cur.chk=1;H.ev={k:'checkup',i:H.cur.i,d:ds};save();return}if(H.ev||H.evDay===ds||!shStudied())return;
+  const ids=shIds().filter(i=>H.cur&&H.cur.i===i||shStage(i)>=2);if(!ids.length)return;H.evDay=ds;if(Math.random()<.25){save();return}
+  const i=H.cur&&ids.includes(H.cur.i)&&Math.random()<.7?H.cur.i:ids[Math.floor(Math.random()*ids.length)];
+  const ks=Object.keys(SH_EV).filter(k=>k!=='checkup'&&k!==H.lastEv&&!(k==='chip'&&H.chip[i])&&(!SH_EV[k].sp||SH_EV[k].sp===(shIsDog(i)?'d':'c')));const k=ks[Math.floor(Math.random()*ks.length)];
+  H.ev={k,i,d:ds};H.lastEv=k;save()}
+function shEvHTML(){const H=shH();const v=H.ev;if(!v)return'';const b=BRX[v.i];if(!b||!shIds().includes(v.i)){H.ev=null;return''}const E=SH_EV[v.k],P=SH_PLACE[E.p];
+  return `<div class="shev"><span class="shevi">${E.e}</span><span><b>${esc(b.n)}</b> ${E.t}</span><button class="cambig" data-shtrip="${E.p}:${v.i}:ev">${P.e} ${P.v} 데려가기</button></div>`}
+// 마음 💗 주기 (임시보호 중이면 마음, 가족이면 친밀도)
+function shGive(i,n,why){const H=shH();const R=rmS();if(H.cur&&H.cur.i===i){H.cur.hearts=(H.cur.hearts||0)+n;return `💗 마음 +${n}`}R.love=R.love||{};R.love[i]=(R.love[i]||0)+n;return `💗 친밀도 +${n}`}
+// ---------- 안아주기 ----------
+function shHugSvg(b){const sl=JS_TC[jsClean(rmLook()).tc],sk=JS_SKIN[jsClean(rmLook()).skin],OL=RM_OL;const st=`stroke="${OL}" stroke-width="1.6"`;
+  const arm=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}Q${(x1+x2)/2+(x1<30?-4:4)} ${y2-2} ${x2} ${y2}" stroke="${OL}" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M${x1} ${y1}Q${(x1+x2)/2+(x1<30?-4:4)} ${y2-2} ${x2} ${y2}" stroke="${sl}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="2.8" fill="${sk}" ${st}/>`;
+  const cat=rmCat(b).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  return `<g transform="translate(15.5 39) scale(.66)">${cat}</g>${arm(20,50,33,64)}${arm(40,50,27,63)}`}
+function shHug(cat){const sc=document.getElementById('rmscene');const js=sc&&sc.querySelector('.rmjs');const i=+cat.dataset.rmc;const b=BRX[i];if(!js){toast('집사가 있어야 안아 줄 수 있어요');return}
+  const H=shH();const cx=parseFloat(cat.style.left),cy=Math.max(70,parseFloat(cat.style.top));const side=cx>50?-6:6;
+  js._manual=Date.now()+12000;cat._hug=1;
+  jsGo(js,Math.min(92,Math.max(8,cx+side)),Math.min(96,cy+1),()=>{cat.style.transition='opacity .25s';cat.style.opacity='0';
+    jsPose(js,'hug',3600,'');const sv=js.querySelector('svg');if(sv)sv.insertAdjacentHTML('beforeend',shHugSvg(b));js.classList.add('shhugging');
+    jsSay(js,pick(['따뜻하다~ 💗','사랑해 '+b.n+'!','꼬옥~',shIsDog(i)?'꼬리가 붕붕~ 🐾':'골골골… 🎵']));
+    [0,500,1000,1600].forEach(t=>setTimeout(()=>{const h=document.createElement('i');h.className='jshrt';h.textContent=pick(['💗','💕','🧡']);h.style.left=(30+Math.random()*40)+'%';js.appendChild(h);setTimeout(()=>h.remove(),1700)},t));
+    const ds=dayStr(today());let msg='';if(H.hug[i]!==ds&&shStudied()){H.hug[i]=ds;msg=' · '+shGive(i,1);save()}
+    setTimeout(()=>toast(`🤗 ${rmJ(b.n,'을','를')} 꼬옥 안아 줬어요${msg}${!shStudied()&&H.hug[i]!==ds?' · 오늘 공부하면 💗도 받아요':''}`),600);
+    setTimeout(()=>{js.classList.remove('shhugging');const jx=parseFloat(js.style.left),jy=parseFloat(js.style.top);cat.style.transition='none';cat.style.left=(jx-side)+'%';cat.style.top=jy+'%';cat.style.zIndex=Math.round(jy)+2;void cat.offsetWidth;cat.style.transition='';cat.style.opacity='';rmSetPose(cat,'sit');cat._hug=0},3600)},1)}
+// ---------- 따라다니기 ----------
+function shFolEl(){const H=shH();return H.follow?document.querySelector(`#rmscene .rmc[data-rmc="${H.follow}"]`):null}
+function shFollowTo(x,y,flipLeft,instant){const el=shFolEl();if(!el||el._hug)return;const tx=Math.min(95,Math.max(5,x+(flipLeft?7:-7))),ty=Math.min(97,y+.5);
+  if(instant){el.style.transition='none';el.style.left=tx+'%';el.style.top=ty+'%';el.style.zIndex=Math.round(ty);void el.offsetWidth;el.style.transition='';rmSetPose(el,'sit');return}
+  setTimeout(()=>{if(el._hug)return;rmMove(el,tx,ty,Math.round(ty),Math.random()<.3?'lie':'sit')},350)}
+const _shCtl0=shCtl;
+shCtl=function(el){const i=+el.dataset.rmc;if(i<150)return false;const H=shH();el.classList.toggle('shbow',H.bow[i]===dayStr(today()));
+  if(el._hug)return true;
+  if(H.follow===i&&shStage(i)>=2){el.classList.add('shfol');const js=document.querySelector('#rmscene .rmjs');if(js&&!el.classList.contains('rmwalk')&&!el._placed){el._placed=1;shFollowTo(parseFloat(js.style.left),parseFloat(js.style.top),js.classList.contains('rmflip'),true)}return true}
+  el.classList.remove('shfol');return _shCtl0(el)};
+const _jsGo0=jsGo;
+jsGo=function(el,x,y,then,keep){_jsGo0(el,x,y,then,keep);try{if(el&&el.classList&&el.classList.contains('rmjs')&&el.closest('#rmscene'))shFollowTo(x,y,el.classList.contains('rmflip'))}catch(e){}};
+// ---------- 보호소 친구를 누르면 돌봄 메뉴 ----------
+function shMenu(cat){const i=+cat.dataset.rmc;const b=BRX[i];const H=shH();const ds=dayStr(today());const cur=H.cur&&H.cur.i===i;
+  const info=cur?`임시보호 중 · 마음 ${shTrust(H.cur)}%`:`🏡 우리 가족 · 💗 친밀도 ${(rmS().love||{})[i]||0}`;
+  const left=shPlaces(i).filter(p=>H.out[p+':'+i]!==ds);
+  const btn=[{t:'🤗 안아 주기',cls:'go',fn:()=>shHug(cat)},
+    {t:H.follow===i?'🛑 그만 따라오기':'🐾 나를 따라와!',fn:()=>{const was=H.follow===i;H.follow=was?null:i;save();const el=shFolEl();
+      document.querySelectorAll('#rmscene .rmc.shfol').forEach(c=>{c.classList.remove('shfol');c._placed=0});
+      if(was){toast(`${rmJ(b.n,'이','가')} 이제 자유롭게 놀아요`)}else{toast(`🐾 ${rmJ(b.n,'이','가')} 집사를 졸졸 따라다녀요. 바닥을 눌러 산책해 보세요`);const js=document.querySelector('#rmscene .rmjs');if(js&&el){el._placed=1;shFollowTo(parseFloat(js.style.left),parseFloat(js.style.top),js.classList.contains('rmflip'))}}}}];
+  if(H.ev&&H.ev.i===i){const E=SH_EV[H.ev.k];btn.push({t:`${SH_PLACE[E.p].e} ${E.e} ${SH_PLACE[E.p].v} 가기 (할 일)`,cls:'go',fn:()=>shTripOpen(E.p,i,true)})}
+  left.filter(p=>!(H.ev&&H.ev.i===i&&SH_EV[H.ev.k].p===p)).forEach(p=>btn.push({t:`${SH_PLACE[p].e} ${SH_PLACE[p].n} 나들이`,fn:()=>shTripOpen(p,i,false)}));
+  ask(catBig(b),esc(b.n),`${info}<br><small>${esc(b.t)}</small>${left.length<shPlaces(i).length?'<br><small>나들이는 장소마다 하루 한 번씩 갈 수 있어요.</small>':''}`,btn,'닫기')}
+window.addEventListener('click',e=>{if(typeof VIEW==='undefined'||VIEW!=='room'||RM_TAB!=='room'||RM_SEEK||RM_EDIT)return;const el=e.target.closest('#rmscene .rmc');if(!el||el.classList.contains('rmhid'))return;
+  const i=+el.dataset.rmc;if(i<150||el.classList.contains('shshy')||shStage(i)<2||el._hug)return;e.preventDefault();e.stopImmediatePropagation();shMenu(el)},true);
+// ---------- 나들이 장면 ----------
+function shStaff(p){if(p==='walk'){let L={};try{L=jsClean(rmLook())}catch(e){}return jsSvg(L,0,'stand')}const L={vet:{skin:1,hair:'side',hc:0,top:'tee',tc:6,pc:0,acc:'glasses',face:'smile',hold:'none'},salon:{skin:0,hair:'pony',hc:5,top:'apron',tc:5,pc:4,acc:'ribbon',face:'smile',hold:'none'},cafe:{skin:2,hair:'bun',hc:1,top:'apron',tc:7,pc:2,acc:'none',face:'happy',hold:'none'}}[p];
+  let s=jsSvg(L,0,'stand');if(p==='vet')s=s.replace('</svg>',`<path d="M24 46c0 8 3 13 6 13s6-5 6-13" stroke="#6B7280" stroke-width="1.6" fill="none"/><circle cx="30" cy="60" r="2.6" fill="#B8C2CC" stroke="#4A3B33" stroke-width="1"/><path d="M38 52h4v2h-4z" fill="#FF7563"/><path d="M39 51h2v4h-2z" fill="#FF7563"/></svg>`);return s}
+function shBg(p){const W=`<svg viewBox="0 0 400 300" preserveAspectRatio="none" class="shtbg">`;
+  if(p==='vet')return W+`<rect width="400" height="300" fill="#E4F5EF"/><path d="M0 60h400" stroke="#CFEDE3" stroke-width="2"/><rect y="205" width="400" height="95" fill="#F3ECE1"/><g stroke="#E4D8C6" stroke-width="1.2">${[0,1,2,3,4,5,6,7,8].map(k=>`<path d="M${k*50} 205v95"/>`).join('')}<path d="M0 240h400M0 272h400"/></g>
+   <rect x="128" y="18" width="144" height="34" rx="12" fill="#fff" stroke="#4A3B33" stroke-width="2.4"/><rect x="141" y="27" width="16" height="16" rx="3" fill="#4CC38A"/><path d="M149 30v10M144 35h10" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><text x="214" y="41" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#4A3B33">튼튼 동물병원</text>
+   <rect x="300" y="64" width="78" height="62" rx="6" fill="#CFEFFF" stroke="#4A3B33" stroke-width="2.4"/><path d="M300 82h78M300 100h78M300 118h78" stroke="#fff" stroke-width="3"/>
+   <rect x="22" y="70" width="56" height="70" rx="6" fill="#fff" stroke="#4A3B33" stroke-width="2"/><text x="50" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#4A3B33">예방접종</text><g fill="#7CD7C2">${[0,1,2,3,4,5].map(k=>`<circle cx="${34+(k%3)*16}" cy="${100+Math.floor(k/3)*18}" r="5"/>`).join('')}</g>
+   <rect x="8" y="160" width="96" height="62" rx="8" fill="#FFD9A8" stroke="#4A3B33" stroke-width="2.4"/><rect x="8" y="152" width="100" height="12" rx="5" fill="#fff" stroke="#4A3B33" stroke-width="2.4"/><rect x="62" y="124" width="34" height="26" rx="4" fill="#5B6B8C" stroke="#4A3B33" stroke-width="2"/><path d="M79 150v4" stroke="#4A3B33" stroke-width="3"/><text x="40" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#4A3B33">접수</text>
+   <rect x="140" y="196" width="150" height="12" rx="4" fill="#DDE5EC" stroke="#4A3B33" stroke-width="2.4"/><path d="M154 208v60M276 208v60" stroke="#4A3B33" stroke-width="4"/><path d="M154 268h-10M276 268h10" stroke="#4A3B33" stroke-width="4" stroke-linecap="round"/></svg>`;
+  if(p==='salon')return W+`<rect width="400" height="300" fill="#FFE9F0"/><g fill="#FFD3E1">${Array.from({length:24},(_,k)=>`<circle cx="${20+(k%8)*52}" cy="${24+Math.floor(k/8)*46}" r="4"/>`).join('')}</g><rect y="210" width="400" height="90" fill="#F7E6D6"/><path d="M0 210h400" stroke="#E9CDB5" stroke-width="3"/>
+   <rect x="128" y="14" width="144" height="34" rx="12" fill="#fff" stroke="#4A3B33" stroke-width="2.4"/><text x="200" y="37" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#4A3B33">✂️ 보송보송 미용실</text>
+   <ellipse cx="215" cy="112" rx="44" ry="50" fill="#D7F1FF" stroke="#E8B04A" stroke-width="6"/><path d="M195 90l18-16M200 110l30-26" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+   <rect x="296" y="70" width="84" height="8" rx="3" fill="#C99A74" stroke="#4A3B33" stroke-width="2"/><rect x="304" y="48" width="12" height="22" rx="3" fill="#8FB0F5" stroke="#4A3B33" stroke-width="1.6"/><rect x="324" y="40" width="12" height="30" rx="3" fill="#FFB8C6" stroke="#4A3B33" stroke-width="1.6"/><rect x="344" y="52" width="12" height="18" rx="3" fill="#7CD7C2" stroke="#4A3B33" stroke-width="1.6"/><rect x="362" y="46" width="12" height="24" rx="3" fill="#FFD66B" stroke="#4A3B33" stroke-width="1.6"/>
+   <path d="M18 178h96v34c0 18-14 26-30 26H48c-16 0-30-8-30-26z" fill="#fff" stroke="#4A3B33" stroke-width="2.6"/><path d="M14 176h104" stroke="#4A3B33" stroke-width="5" stroke-linecap="round"/><path d="M36 238v12M96 238v12" stroke="#4A3B33" stroke-width="4" stroke-linecap="round"/><path d="M104 176v-26h-14" stroke="#9AA3AD" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="150" y="196" width="130" height="12" rx="4" fill="#FFB8C6" stroke="#4A3B33" stroke-width="2.4"/><path d="M215 208v54M190 262h50" stroke="#4A3B33" stroke-width="5" stroke-linecap="round"/></svg>`;
+  if(p==='walk')return W+`<rect width="400" height="300" fill="#DDF2FF"/><circle cx="345" cy="48" r="22" fill="#FFD66B"/><g fill="#fff"><ellipse cx="80" cy="50" rx="30" ry="12"/><ellipse cx="105" cy="44" rx="20" ry="11"/><ellipse cx="230" cy="70" rx="26" ry="10"/></g>
+   <path d="M0 150Q100 128 200 146T400 138V300H0z" fill="#A8DE8C"/><path d="M0 190Q120 172 230 186T400 180V300H0z" fill="#8CCF72"/>
+   <path d="M130 300Q170 230 260 205T400 196V214Q300 222 250 245T190 300z" fill="#F3E3C3" stroke="#E2CDA4" stroke-width="2"/>
+   <g><rect x="34" y="96" width="12" height="70" fill="#B07A4A" stroke="#4A3B33" stroke-width="2"/><circle cx="40" cy="86" r="30" fill="#6CC36A" stroke="#4A3B33" stroke-width="2.4"/><circle cx="24" cy="98" r="16" fill="#7CD07A"/></g>
+   <g><rect x="352" y="110" width="10" height="58" fill="#B07A4A" stroke="#4A3B33" stroke-width="2"/><circle cx="357" cy="100" r="24" fill="#6CC36A" stroke="#4A3B33" stroke-width="2.4"/></g>
+   <rect x="128" y="14" width="144" height="34" rx="12" fill="#fff" stroke="#4A3B33" stroke-width="2.4"/><text x="200" y="37" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#4A3B33">🌳 초록 공원 산책길</text>
+   <rect x="66" y="176" width="70" height="8" rx="3" fill="#C99A74" stroke="#4A3B33" stroke-width="2"/><rect x="66" y="164" width="70" height="7" rx="3" fill="#C99A74" stroke="#4A3B33" stroke-width="2"/><path d="M74 184v18M128 184v18" stroke="#4A3B33" stroke-width="3"/>
+   <rect x="300" y="170" width="26" height="34" rx="4" fill="#7CA7E0" stroke="#4A3B33" stroke-width="2"/><text x="313" y="192" text-anchor="middle" font-size="12">🗑️</text>
+   <g fill="#FFB8C6">${[0,1,2,3,4,5].map(k=>`<circle cx="${20+k*62}" cy="${230+(k%2)*30}" r="4"/>`).join('')}</g><g fill="#FFD66B">${[0,1,2,3,4].map(k=>`<circle cx="${50+k*70}" cy="${250+(k%2)*24}" r="3.5"/>`).join('')}</g></svg>`;
+  return W+`<rect width="400" height="300" fill="#FFF1DC"/><g stroke="#F6DDBA" stroke-width="2">${[0,1,2,3,4].map(k=>`<path d="M0 ${20+k*36}h400"/>`).join('')}</g><rect y="210" width="400" height="90" fill="#D9A97A"/><g stroke="#C38E5E" stroke-width="2">${[0,1,2,3,4,5,6,7].map(k=>`<path d="M${k*56} 210v90"/>`).join('')}</g>
+   <rect x="128" y="14" width="144" height="34" rx="12" fill="#fff" stroke="#4A3B33" stroke-width="2.4"/><text x="200" y="37" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#4A3B33">☕ 고양이 카페 냥이네</text>
+   <rect x="16" y="62" width="70" height="54" rx="6" fill="#3B3F4F" stroke="#4A3B33" stroke-width="2.4"/><text x="51" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">오늘의 메뉴</text><text x="51" y="95" text-anchor="middle" font-size="8" fill="#FFD66B">딸기 우유</text><text x="51" y="107" text-anchor="middle" font-size="8" fill="#7CD7C2">고양이 간식</text>
+   <rect x="6" y="150" width="120" height="66" rx="8" fill="#B07A4A" stroke="#4A3B33" stroke-width="2.4"/><rect x="2" y="142" width="128" height="12" rx="5" fill="#E8C9A0" stroke="#4A3B33" stroke-width="2.4"/><path d="M30 142v-12h14v12M66 142v-16h12v16" fill="#fff" stroke="#4A3B33" stroke-width="1.8"/><circle cx="100" cy="134" r="8" fill="#FFB8C6" stroke="#4A3B33" stroke-width="1.8"/>
+   <rect x="320" y="70" width="12" height="160" fill="#C99A74" stroke="#4A3B33" stroke-width="2"/><rect x="300" y="66" width="70" height="12" rx="5" fill="#E8C9A0" stroke="#4A3B33" stroke-width="2.4"/><rect x="306" y="144" width="62" height="12" rx="5" fill="#E8C9A0" stroke="#4A3B33" stroke-width="2.4"/><rect x="296" y="226" width="80" height="12" rx="5" fill="#E8C9A0" stroke="#4A3B33" stroke-width="2.4"/>
+   <ellipse cx="200" cy="250" rx="60" ry="14" fill="#FFB8C6" stroke="#4A3B33" stroke-width="2.4"/><ellipse cx="200" cy="247" rx="46" ry="8" fill="#FFD3E1"/></svg>`}
+function shTripOpen(p,i,isEv){const H=shH();const ds=dayStr(today());if(!isEv&&H.out[p+':'+i]===ds){toast('오늘은 이미 다녀왔어요. 내일 또 가요!');return}
+  const ev=isEv&&H.ev&&H.ev.i===i?H.ev.k:null;const P=SH_PLAN[p];const steps=[...P.base,...((ev&&P[ev])||P.free||[]),...P.end];
+  SH_TRIP={p,i,ev,steps,n:0,tips:[]};const b=BRX[i];const box=document.createElement('div');box.id='shtrip';box.className='shtrip';
+  const others=p==='cafe'?BREEDS.filter(x=>x&&x.i<150&&(!x.sp||x.sp!=='d')).sort(()=>Math.random()-.5).slice(0,3):[];
+  box.innerHTML=`<div class="shtbox"><div class="shthead"><b>${SH_PLACE[p].e} ${SH_PLACE[p].n}</b><span>${esc(b.n)}${ev?' · '+SH_EV[ev].e+' '+esc(SH_EV[ev].t):''}</span><button class="shtx" data-shtx aria-label="닫기">✕</button></div>
+   <div class="shtscene shp-${p}">${shBg(p)}
+    ${others.map((o,k)=>`<div class="shtoc shtoc${k}">${rmCat(o)}</div>`).join('')}
+    <div class="shtstaff">${shStaff(p)}</div>
+    <div class="shtcat ${p==='vet'?'incarrier':''}" id="shtcat">${rmCat(b)}${p==='vet'?'<div class="shtcarrier"><svg viewBox="0 0 60 50"><rect x="3" y="10" width="54" height="38" rx="8" fill="#8FB0F5" stroke="#4A3B33" stroke-width="2.4"/><path d="M20 10c0-10 20-10 20 0" stroke="#4A3B33" stroke-width="3" fill="none"/><rect x="14" y="20" width="32" height="22" rx="4" fill="#DDEBFF" stroke="#4A3B33" stroke-width="2"/><path d="M22 20v22M30 20v22M38 20v22" stroke="#4A3B33" stroke-width="1.6"/></svg></div>':''}</div>
+    <div class="shtfx" id="shtfx"></div></div>
+   <div class="shtmsg" id="shtmsg">${p==='vet'?'이동장 안에서 조금 긴장했어요. 천천히 꺼내 볼까요?':p==='salon'?'미용 테이블에 올라왔어요. 무엇부터 해 볼까요?':p==='walk'?'공원에 도착했어요! 꼬리가 벌써 신났어요.':'카페 친구들이 궁금한지 쳐다봐요!'}</div>
+   <div class="shtsteps">${steps.map((k,n)=>`<i class="${n?'':'now'}">${shStep(k,i)[0].split(' ')[0]}</i>`).join('')}</div>
+   <div class="shtbtns"><button class="cambig" data-shtstep>${shStep(steps[0],i)[0]}</button></div></div>`;
+  document.body.appendChild(box);requestAnimationFrame(()=>box.classList.add('on'))}
+function shFx(t,cls,ms){const fx=document.getElementById('shtfx');if(!fx)return;const s=document.createElement('i');s.className='shfx '+(cls||'');s.innerHTML=t;s.style.setProperty('--dx',(Math.random()*60-30)+'px');fx.appendChild(s);setTimeout(()=>s.remove(),ms||1800)}
+function shTripStep(){const T=SH_TRIP;if(!T||T._busy)return;const k=T.steps[T.n];const st=shStep(k,T.i);const cat=document.getElementById('shtcat');const msg=document.getElementById('shtmsg');T._busy=1;
+  const b=BRX[T.i];let say=st[1];cat.classList.remove('fx-shake','fx-hop','fx-wet','fx-glow');void cat.offsetWidth;
+  const fx=st[2];
+  if(fx==='out'){cat.classList.remove('incarrier')}
+  if(fx==='weigh'){const B0=shBase(T.i);const kg=(B0&&B0.w?B0.w+((T.i*7+new Date().getDate())%10)/10:3.2+((T.i*7+new Date().getDate())%18)/10).toFixed(1);say=`몸무게는 ${kg}kg! 수첩에 적어 둘게요`;shFx(`<b class="shkg">⚖️ ${kg}kg</b>`,'up',2200)}
+  if(fx==='steth'){shFx('💓','beat',1800);shFx('🎵','note',1800)}
+  if(fx==='look'){shFx('🔦','look',1800);cat.classList.add('fx-glow')}
+  if(fx==='shot'){shFx(k==='chip'?'🏷️':'💉','poke',1400);setTimeout(()=>cat.classList.add('fx-shake'),300);if(k==='chip')shH().chip[T.i]=1}
+  if(fx==='med'){shFx('💊','up',1800)}
+  if(fx==='treat'){shFx('🍗','drop',1600);setTimeout(()=>{cat.classList.add('fx-hop');shFx('💗','up',1600)},500)}
+  if(fx==='brush'){shFx('🪮','brush',1800);shFx('✨','spark',1800)}
+  if(fx==='trim'){shFx('✂️','snip',1600)}
+  if(fx==='bath'){cat.classList.add('fx-wet');for(let n=0;n<8;n++)setTimeout(()=>shFx('🫧','bub',1800),n*140)}
+  if(fx==='dry'){cat.classList.remove('fx-wet');shFx('🌬️','wind',1800);shFx('✨','spark',1800)}
+  if(fx==='bow'){cat.classList.add('bowon');shFx('🎀','pop',1500);shH().bow[T.i]=dayStr(today())}
+  if(fx==='hello'){document.querySelectorAll('.shtoc').forEach((o,n)=>setTimeout(()=>o.classList.add('near'),n*250));shFx('👃 💗','up',1800)}
+  if(fx==='play'&&T.p!=='walk'){shFx('🪶','wand',1800);setTimeout(()=>cat.classList.add('fx-hop'),300);document.querySelectorAll('.shtoc').forEach(o=>{o.classList.remove('fx-hop');void o.offsetWidth;o.classList.add('fx-hop')})}
+  if(fx==='leash'){shFx('🦮','pop',1500);setTimeout(()=>cat.classList.add('fx-hop'),300)}
+  if(fx==='sniff'){shFx('👃','look',1800);shFx('🌼','spark',1800)}
+  if(fx==='poop'){shFx('🛍️','up',1800);shFx('✨','spark',1600)}
+  if(fx==='water'){shFx('💧','drop',1600);setTimeout(()=>shFx('💦','bub',1400),400)}
+  if(fx==='play'&&T.p==='walk'){shFx('🎾','wand',1800);setTimeout(()=>cat.classList.add('fx-hop'),400)}
+  if(fx==='photo'){const sc=document.querySelector('.shtscene');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash');shFx('📸','pop',1200)}
+  msg.innerHTML=`<b>${st[0].replace(/^\S+\s/,'')}</b> · ${esc(say)}${st[3]?`<small>💡 ${st[3]}</small>`:''}`;if(st[3])T.tips.push(st[3]);
+  T.n++;document.querySelectorAll('.shtsteps i').forEach((x,n)=>{x.className=n<T.n?'done':n===T.n?'now':''});
+  const bt=document.querySelector('.shtbtns');bt.innerHTML='';
+  setTimeout(()=>{T._busy=0;if(T.n<T.steps.length){bt.innerHTML=`<button class="cambig" data-shtstep>${shStep(T.steps[T.n],T.i)[0]}</button>`}else shTripDone()},1300)}
+function shTripDone(){const T=SH_TRIP;const H=shH();const ds=dayStr(today());const b=BRX[T.i];let gain='';
+  if(T.ev&&H.ev&&H.ev.i===T.i){H.ev=null;gain=shGive(T.i,3);shLog(`${SH_PLACE[T.p].e} ${b.n} · ${SH_EV[T.ev].t.replace(/[.?!]$/,'')} → 다녀왔어요`)}
+  else{H.out[T.p+':'+T.i]=ds;if(shStudied())gain=shGive(T.i,1);shLog(`${SH_PLACE[T.p].e} ${rmJ(b.n,'이랑','랑')} ${SH_PLACE[T.p].n} 나들이`)}
+  Object.keys(H.out).forEach(k=>{if(H.out[k]!==ds)delete H.out[k]});save();
+  const bt=document.querySelector('.shtbtns');bt.innerHTML=`<div class="shtdone">🏡 잘 다녀왔어요!${gain?' <b>'+gain+'</b>':!shStudied()?' <small>오늘 공부하면 💗도 받아요</small>':''}</div><button class="cambig" data-shtx>집으로 돌아가기</button>`;
+  if(T.p==='cafe'){const m=document.getElementById('shtmsg');m.innerHTML+=`<small class="shreal">🐾 진짜 고양이는 낯선 곳을 무서워할 수 있어요. 고양이 카페는 보통 사람이 고양이를 만나러 가는 곳이고, 우리 고양이는 집에서 놀아 주는 게 가장 좋아요.</small>`}}
+function shTripClose(){const b=document.getElementById('shtrip');if(b){b.classList.remove('on');setTimeout(()=>b.remove(),200)}SH_TRIP=null;if(typeof VIEW!=='undefined'&&VIEW==='room')rmRender()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-shtrip],[data-shtstep],[data-shtx]');if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.shtrip){const [p,i,ev]=t.dataset.shtrip.split(':');shTripOpen(p,+i,ev==='ev');return}
+  if(t.dataset.shtstep!=null){shTripStep();return}
+  if(t.dataset.shtx!=null){if(SH_TRIP&&SH_TRIP.n>0&&SH_TRIP.n<SH_TRIP.steps.length){ask('🐾','나들이를 그만할까요?','지금 돌아가면 오늘 나들이는 끝나지 않아요. 나중에 다시 갈 수 있어요.',[{t:'돌아가기',cls:'go',fn:shTripClose}],'계속하기');return}shTripClose();return}},true);
+// ---------- 미니룸·보호소 화면에 붙이기 ----------
+const _roomHTML0=roomHTML;
+roomHTML=function(){try{shEvRoll()}catch(e){}let s=_roomHTML0.apply(this,arguments);try{if(RM_TAB==='room'){const h=shEvHTML();if(h)s=s.replace('<div class="rmscene" id="rmscene"',h+'<div class="rmscene" id="rmscene"')}}catch(e){console.warn(e)}return s};
+const _shTab0=shTabHTML;
+shTabHTML=function(){const H=shH();let s=_shTab0();if(SH_ADOPT)return s;const ev=shEvHTML();
+  const log=H.log.length?`<h3 class="shh">📔 돌봄 일기</h3><div class="shlog">${H.log.map(l=>`<p><i>${l.d}</i>${esc(l.t)}</p>`).join('')}</div>`:'';
+  const how=shIds().length?`<p class="rmhint">🏠 미니룸에서 보호소 친구를 누르면 <b>안아 주기</b>, <b>따라오게 하기</b>, <b>${shIds().some(shIsDog)&&!shIds().every(shIsDog)?'병원·미용실·고양이 카페·산책길':shIds().some(shIsDog)?'병원·미용실·산책길':'병원·미용실·고양이 카페'} 나들이</b>를 할 수 있어요. 공부한 날에는 돌봄 이벤트가 생기기도 해요.</p>`:'';
+  return ev+s.replace('<h3 class="shh">',how+'<h3 class="shh">')+log};
+
 // 오프라인 QR 만들기 (QRCode for JavaScript, Kazuhiko Arase, MIT · qrcode-terminal 판)
 const QRLIB=(()=>{const M={};const req=n=>M[n.replace('./','')];
 M['QRMode']=(()=>{let __e;__e = {
@@ -3855,7 +4226,7 @@ function ptErr(e){const m={gone:'그 코드의 방이 없어요. 코드를 다�
 function ptOpen(code){if(PT&&PT.es)return ptPlay();PT={scr:code?'join':'menu',code:code||'',nick:ptDefNick(),bring:[]};ptDraw()}
 function ptClose(){if(PT&&PT.es&&PT.pid){ptApi('/api/act',{code:PT.code,pid:PT.pid,tok:PT.tok,t:'leave'}).catch(()=>{})}ptStop();PT=null;const el=document.getElementById('rmparty');if(el){el.className='rmcam';el.innerHTML=''}if(VIEW==='room')render()}
 function ptStop(){if(!PT)return;if(PT.es){PT.es.close();PT.es=null}PT.polling=false;clearInterval(PT.loop);clearTimeout(PT.rt);clearTimeout(PT.ht)}
-function ptCatPick(max){const all=rmAll();return `<div class="camcats">${all.map(i=>`<button class="camc ${PT.bring.includes(i)?'on':''}" data-ptbring="${i}"><svg viewBox="0 -2 40 36" width="34" height="30">${bFace(BREEDS[i])}</svg><span>${esc(BREEDS[i].n)}</span></button>`).join('')||'<p class="camhint" style="text-align:left">아직 모은 친구가 없어요. 그래도 놀러 갈 수 있어요!</p>'}</div>`}
+function ptCatPick(max){const all=rmAll();return `<div class="camcats">${all.map(i=>`<button class="camc ${PT.bring.includes(i)?'on':''}" data-ptbring="${i}"><svg viewBox="0 -2 40 36" width="34" height="30">${bFace(BRX[i])}</svg><span>${esc(BRX[i].n)}</span></button>`).join('')||'<p class="camhint" style="text-align:left">아직 모은 친구가 없어요. 그래도 놀러 갈 수 있어요!</p>'}</div>`}
 function ptDraw(){const el=ptEl();const R=rmS();const cur=rmCur(R);
   const nickIn=`<div class="camrow"><b>내 별명</b><input class="ptnick" data-ptnick maxlength="8" value="${esc(PT.nick)}" placeholder="별명을 꼭 써 주세요 (8자까지)"></div><p class="camhint" style="text-align:left;margin-top:0">진짜 이름 대신 별명을 써도 좋아요. 친구들에게 이 별명이 보여요.</p>`;
   if(PT.scr==='join'){el.innerHTML=`<div class="camwrap"><div class="camtop"><b>👫 친구 방에 놀러 가기</b><button class="camx" data-pt="close">✕</button></div>
@@ -3886,7 +4257,7 @@ async function ptPollLoop(){let fails=0;while(PT&&PT.polling){try{const j=await 
     if(j.hello){PT.gotHello=true;ptOn(j.hello)}(j.evs||[]).forEach(d=>{if(PT)ptOn(d)});if(PT)PT.since=j.seq}
   catch(e){if(!PT||!PT.polling)return;if(e.code==='gone'||e.code==='auth'){ptStop();ptMsg('👋 놀이가 끝났어요','방이 닫혔거나 연결이 끊겼어요.','<button class="cambig" data-pt="menu">처음으로</button>');return}fails++;const b=document.getElementById('ptnet');if(b)b.style.display=''}
   await new Promise(r=>setTimeout(r,fails?2500:1200))}}
-function ptKeys(){const o=[];if(!PT)return o;(PT.people||[]).forEach(p=>(p.cats||[]).forEach(c=>{if(BREEDS[c.i])o.push({k:p.pid+'-'+c.i,i:c.i,own:p.nick,pid:p.pid,host:p.host})}));return o}
+function ptKeys(){const o=[];if(!PT)return o;(PT.people||[]).forEach(p=>(p.cats||[]).forEach(c=>{if(BRX[c.i])o.push({k:p.pid+'-'+c.i,i:c.i,own:p.nick,pid:p.pid,host:p.host})}));return o}
 function ptOn(d){if(d.t==='hello'){PT.snap=d.snap;PT.people=d.people;(d.pos||[]).forEach(p=>PT.st[p.k]=p);ptPlay();ptReward();if(d.seek)ptSeekStart(d.seek.hides,d.seek.found,null,true);return}
   if(d.t==='people'){const before=ptKeys().map(c=>c.k).join();PT.people=d.people;if(d.join){ptBubble(null,`🐾 ${esc(d.join)} 친구가 놀러 왔어요!`);if(PT.host){const R=rmS();R.guests=(R.guests||[]).concat({n:d.join,d:new Date().toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}).slice(-30);save()}}
     if(d.left)ptBubble(null,`👋 ${esc(d.left)} 친구가 돌아갔어요`);const jb=[...document.querySelectorAll('#ptscene .ptjs')].map(x=>x.dataset.ptj).join();if(ptKeys().map(c=>c.k).join()!==before||jb!==(PT.people||[]).map(p=>p.pid).join())ptPlay();else{ptPeople();(PT.people||[]).forEach(p=>{const j=document.querySelector(`#ptscene [data-ptj="${p.pid}"]`);if(j)j.classList.toggle('off',!p.on)})}ptReward();return}
@@ -3898,19 +4269,19 @@ function ptOn(d){if(d.t==='hello'){PT.snap=d.snap;PT.people=d.people;(d.pos||[])
   if(d.t==='snack')return ptSnack(d.e,d.x,d.y,d.by);
   if(d.t==='say')return ptBubble(d.by,PT_SAYS[d.m]);
   if(d.t==='pet'){const el=document.querySelector(`#ptscene [data-ptc="${d.k}"]`);const p=(PT.people||[]).find(x=>x.pid===d.by);if(el){const h=document.createElement('i');h.className='rmheart';h.textContent='💗';el.appendChild(h);setTimeout(()=>h.remove(),1600)}
-    const [pid,i]=d.k.split('-');if(pid===PT.pid&&d.by!==PT.pid&&BREEDS[+i]){const R=rmS();R.love=R.love||{};R.love[+i]=(R.love[+i]||0)+1;save();ptBubble(null,`💗 ${esc(p?p.nick:'친구')}이(가) 내 ${esc(BREEDS[+i].n)}을(를) 쓰다듬었어요`)}return}
+    const [pid,i]=d.k.split('-');if(pid===PT.pid&&d.by!==PT.pid&&BRX[+i]){const R=rmS();R.love=R.love||{};R.love[+i]=(R.love[+i]||0)+1;save();ptBubble(null,`💗 ${esc(p?p.nick:'친구')}이(가) 내 ${esc(BRX[+i].n)}을(를) 쓰다듬었어요`)}return}
   if(d.t==='closed'){ptStop();ptMsg('👋 놀이가 끝났어요',d.why==='host'?'방 주인이 방을 닫았어요. 또 놀자!':'오래 쉬어서 방이 닫혔어요.','<button class="cambig" data-pt="menu">처음으로</button>')}}
 function ptReward(){const on=(PT.people||[]).filter(p=>p.on).length;if(on<2)return;const R=rmS();const d=today();if(R.ptDay===d)return;R.ptDay=d;if(rmEarn(1))toast('👫 친구랑 놀기 보너스 ⭐1 (하루 한 번)')}
 function ptApply(el,p,walk){const x0=parseFloat(el.style.left);if(Math.abs(p.x-x0)>.5)el.classList.toggle('rmflip',p.x<x0);if(walk){ptPose(el,'sit');el.classList.add('rmwalk')}
   el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.zIndex=p.z;clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('rmwalk');ptPose(el,p.pose)},walk?2400:0)}
-function ptPose(el,pose){if(el._pose===pose)return;el._pose=pose;const keep=[...el.querySelectorAll('.ptown,.rmheart')];el.innerHTML=rmPose(BREEDS[+el.dataset.i],pose);keep.forEach(k=>el.appendChild(k));el.classList.toggle('rmwide',pose==='sleep'||pose==='lie'||pose==='stretch')}
+function ptPose(el,pose){if(el._pose===pose)return;el._pose=pose;const keep=[...el.querySelectorAll('.ptown,.rmheart')];el.innerHTML=rmPose(BRX[+el.dataset.i],pose);keep.forEach(k=>el.appendChild(k));el.classList.toggle('rmwide',pose==='sleep'||pose==='lie'||pose==='stretch')}
 function ptPeople(){const b=document.getElementById('ptpeople');if(!b)return;b.innerHTML=(PT.people||[]).map(p=>`<span class="ptp ${p.on?'':'off'} ${p.pid===PT.pid?'me':''}" data-ptp="${p.pid}" style="--pc:${ptColor(p.pid)}">${p.host?'🏠':'🐾'} ${esc(p.nick)}${p.pid===PT.pid?' (나)':''}${p.on?'':' · 잠깐 나감'}</span>`).join('')}
 function ptBubble(by,txt){const sc=document.getElementById('ptscene');if(!sc||!PT)return;const p=by&&(PT.people||[]).find(x=>x.pid===by);const b=document.createElement('div');b.className='ptbub';b.innerHTML=(p?`<b>${esc(p.nick)}</b> `:'')+txt;
   const box=document.getElementById('ptbubs');(box||sc).appendChild(b);setTimeout(()=>b.classList.add('out'),2600);setTimeout(()=>b.remove(),3200);
   if(p){const j=document.querySelector(`#ptscene [data-ptj="${by}"]`);if(j){j.classList.remove('jsjump');void j.offsetWidth;j.classList.add('jsjump');const h=document.createElement('i');h.className='jsbub';h.textContent=txt.replace(/<[^>]*>/g,'');j.appendChild(h);setTimeout(()=>h.remove(),2400)}const chip=document.querySelector(`#ptpeople [data-ptp="${by}"]`);if(chip){chip.classList.remove('talk');void chip.offsetWidth;chip.classList.add('talk')}}}
 function ptPlay(){if(!PT||!PT.snap)return;const el=ptEl();const s=PT.snap;const W=RM_WALL[s.wall]||RM_WALL.cream,F=RM_FLOOR[s.floor]||RM_FLOOR.wood;const host=(PT.people||[]).find(p=>p.host);
   const keys=ptKeys();const url=location.origin+location.pathname+'?party='+PT.code;
-  const cats=keys.map((c,n)=>{const p=PT.st[c.k]||{x:10+((c.i*37+n*23)%80),y:70+((c.i*13+n*7)%24),pose:'sit'};p.z=p.z||Math.round(p.y)+1;PT.st[c.k]=Object.assign({k:c.k},p);return `<div class="rmc" data-ptc="${c.k}" data-i="${c.i}" style="left:${p.x}%;top:${p.y}%;z-index:${p.z}">${rmPose(BREEDS[c.i],'sit')}<span class="ptown" style="background:${ptColor(c.pid)}">${c.pid===PT.pid?'나':(c.host?'🏠':'')+esc(c.own)}</span></div>`}).join('');
+  const cats=keys.map((c,n)=>{const p=PT.st[c.k]||{x:10+((c.i*37+n*23)%80),y:70+((c.i*13+n*7)%24),pose:'sit'};p.z=p.z||Math.round(p.y)+1;PT.st[c.k]=Object.assign({k:c.k},p);return `<div class="rmc" data-ptc="${c.k}" data-i="${c.i}" style="left:${p.x}%;top:${p.y}%;z-index:${p.z}">${rmPose(BRX[c.i],'sit')}<span class="ptown" style="background:${ptColor(c.pid)}">${c.pid===PT.pid?'나':(c.host?'🏠':'')+esc(c.own)}</span></div>`}).join('');
   const keep=RM_EDIT;RM_EDIT=false;const items=(s.items||[]).filter(it=>RM_ITEMS[it.k]).map(rmItemHTML).join('');RM_EDIT=keep;
   el.innerHTML=`<div class="camwrap"><div class="camtop"><b>👫 ${esc(host?host.nick:'친구')}의 ${esc(s.name)}</b><button class="camx" data-pt="close">✕</button></div>
     <div class="ptcodebar"><span>방 코드 <b>${PT.code}</b></span><button class="cambtn" data-pt="qr">📱 초대 QR ${PT.qr?'접기':'보기'}</button></div>
@@ -3946,7 +4317,7 @@ function ptToy(e,path,by){const sc=document.getElementById('ptscene');if(!sc||!p
   const hop=()=>{if(!PT)return;if(PT.seek){toy.remove();return}const [x,y]=path[n];toy.style.left=x+'%';toy.style.top=y+'%';last=ptGather(x,y);ptRun(last,1.1);if(++n<path.length)setTimeout(hop,1300);else setTimeout(()=>{toy.remove();ptRest(last)},1300)};hop()}
 function ptSnack(e,x,y,by){const sc=document.getElementById('ptscene');if(!sc)return;PT.busy=Date.now()+5000;ptBubble(by,`${e} 간식을 줬어요!`);const bowl=document.createElement('div');bowl.className='rmbowl';bowl.textContent=e;bowl.style.left=x+'%';bowl.style.top=y+'%';sc.appendChild(bowl);
   const list=ptGather(x,y-4);ptRun(list,1.6);setTimeout(()=>ptRest(list),1900);setTimeout(()=>bowl.remove(),4200)}
-function ptCatCard(k){const c=ptKeys().find(x=>x.k===k);if(!c)return;const b=BREEDS[c.i];ask(catBig(b),esc(b.n),`<b>${esc(c.own)}</b>의 ${spName(b)}예요<br><span class="small">${esc(b.t)}</span>`+catCredit(b),[{t:'💗 쓰다듬기',cls:'go',fn:()=>{if(PT)ptApi('/api/act',{code:PT.code,pid:PT.pid,tok:PT.tok,t:'pet',k}).catch(()=>{})}}],'닫기')}
+function ptCatCard(k){const c=ptKeys().find(x=>x.k===k);if(!c)return;const b=BRX[c.i];ask(catBig(b),esc(b.n),`<b>${esc(c.own)}</b>의 ${spName(b)}예요<br><span class="small">${esc(b.t)}</span>`+catCredit(b),[{t:'💗 쓰다듬기',cls:'go',fn:()=>{if(PT)ptApi('/api/act',{code:PT.code,pid:PT.pid,tok:PT.tok,t:'pet',k}).catch(()=>{})}}],'닫기')}
 document.addEventListener('click',e=>{const t=e.target.closest('#rmparty [data-pt],#rmparty [data-ptbring],#rmparty [data-pttoy],#rmparty [data-ptsnack],#rmparty [data-ptsay],#rmparty [data-ptc],[data-rmparty]');if(!t)return;e.preventDefault();e.stopPropagation();
   if(t.dataset.rmparty!=null)return ptOpen();
   if(PT&&PT.seek&&t.dataset.ptc)return;
