@@ -1,6 +1,6 @@
 const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));await p.route(/fonts\.|wikimedia|jsdelivr/,r=>r.abort());
-await p.goto('http://localhost:8765/app.html');await p.evaluate(()=>{S.sp='cat';S.shOpen=today();save()});await p.waitForTimeout(1200);await p.click('[data-mb="x"]').catch(()=>{});
+await p.goto('http://localhost:8765/app.html');await p.evaluate(()=>{S.sp='cat';S.shOpen=today();rmS().hsView=false;save()});await p.waitForTimeout(1200);await p.click('[data-mb="x"]').catch(()=>{});
 await p.evaluate(()=>{S.dex={};[0,1,3].forEach((i,n)=>S.dex[i]=today()-n);const R=rmS();R.name='민지';R.own.push('sofa');R.items.push({id:11,k:'sofa',x:30,y:82,f:0});R.nid=20;
   S.days=S.days||{};S.days[dayStr(today())]=Object.assign(S.days[dayStr(today())]||{},{probs:3});save();RM_TAB='shel';go('room')});await p.waitForTimeout(400);
 await p.click('[data-shfoster="151"]');await p.waitForTimeout(300);await p.click('[data-mb="x"]');await p.waitForTimeout(300);

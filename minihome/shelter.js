@@ -5,7 +5,7 @@
 function shDexFull(){try{const L=BREEDS.filter(spOK);return L.length>0&&L.every(b=>S.dex&&S.dex[b.i])}catch(e){return false}}
 function shShow(){try{const H=shS();if(S.shOpen||H.cur||Object.keys(H.adopted).length)return true;
   if(shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
-function shIntro(){ask('🏡','친구들을 모두 만났어요!',`도감을 가득 채웠어요. 이제 미니홈피에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
+function shIntro(){ask('🏡','친구들을 모두 만났어요!',`도감을 가득 채웠어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
 const shWk=d=>{const w=new Date(d*86400000).getUTCDay();return w===0||w===6};
 const shIsDog=i=>i>=156;
 const shW=i=>shIsDog(i)?'강아지':'고양이';
@@ -87,7 +87,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-shfoster],
   if(t.dataset.shdo!=null){const cbx=[...document.querySelectorAll('[data-shpl]')];if(cbx.some(x=>!x.checked)){toast('약속을 모두 읽고 체크해 주세요');return}
     const c=H.cur;if(!c||!shReady(c))return;const nm=((document.querySelector('[data-shname]')||{}).value||'').replace(/[<>&"'`]/g,'').trim().slice(0,8)||shBase(c.i).n;
     H.adopted[c.i]={n:nm,d:new Date().toLocaleDateString('ko-KR'),pl:shPledge(c.i).length};H.cur=null;SH_ADOPT=false;save();
-    ask(shFace(shBreed(c.i),96),`${esc(nm)}, 우리 가족이 됐어요! 🏡`,'이제 미니홈피의 식구예요. 며칠 공부를 쉬면 조금 서먹해지지만, 다시 공부하면 금방 다가와요.',[{t:'🏠 미니룸에서 보기',cls:'go',fn:()=>{RM_TAB='room';rmRender()}}],'닫기');rmRender();return}},true);
+    ask(shFace(shBreed(c.i),96),`${esc(nm)}, 우리 가족이 됐어요! 🏡`,'이제 양이하우스의 식구예요. 며칠 공부를 쉬면 조금 서먹해지지만, 다시 공부하면 금방 다가와요.',[{t:'🏠 미니룸에서 보기',cls:'go',fn:()=>{RM_TAB='room';rmRender()}}],'닫기');rmRender();return}},true);
 window.addEventListener('click',e=>{const el=e.target.closest('#rmscene .rmc.shshy');if(!el||RM_SEEK||RM_EDIT)return;const st=shStage(+el.dataset.rmc);if(st>=2)return;e.preventDefault();e.stopImmediatePropagation();
   const b=BRX[+el.dataset.rmc];const H=shS();const adopted=!!H.adopted[+el.dataset.rmc];
   const h=document.createElement('i');h.className='jsbub shbub';h.textContent=adopted?'요즘 조금 서먹해… 같이 공부하자':st===0?'…(무서워서 숨었어요)':'…(멀리서 지켜봐요)';el.appendChild(h);setTimeout(()=>h.remove(),2200);

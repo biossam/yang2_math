@@ -516,7 +516,7 @@ function catFall(el){const t=document.createElement('span');t.innerHTML=el.datas
 function catBig(b){const u=catImg(b);return u?`<img class="catph" src="${u}" alt="" data-fb='${`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`}
 function dexHTML(){const dx=S.dex||{};const n=Object.keys(dx).length;
   return `<div class="dex">${BREEDS.filter(b=>spOK(b)||dx[b.i]).map(b=>dx[b.i]?`<button class="dexi on" data-dexb="${b.i}">${catImg(b)?`<img class="dexph" src="${catImg(b)}" alt="" loading="lazy" data-fb='${`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`}<span>${esc(b.n)}</span></button>`:`<div class="dexi"><svg viewBox="0 -2 40 36" width="44" height="40" class="sil">${bFace(b)}</svg><span>???</span></div>`).join('')}</div><p class="small muted center">${n}/${BREEDS.filter(spOK).length}종 만났어요</p>`}
-function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 평일 5일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.`,[{t:'🏠 미니홈피에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
+function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 평일 5일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.`,[{t:'🏠 양이하우스에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
 let LOST_SHOWN=false;
 // 토·일요일은 학교에서 공부하지 않으니, 문제를 안 풀어도 친구가 떠나지 않아요
 const isWeekend=n=>{const w=new Date(n*86400000).getUTCDay();return w===0||w===6};
@@ -677,7 +677,7 @@ function homeHTML(){
     </div>
     <button class="big" data-act="start">${done?'한 번 더 시작':'시작하기'} ▶</button><button class="pickc" data-lp="pick">📘 개념 골라서 15분</button>
   </section>
-  ${(()=>{const R=rmS();const n=rmLive().length;return `<button class="mhcard" data-act="room"><span class="mhci">🏠</span><span><b>${esc(R.name||'나')}의 미니홈피</b><small>${PETW()} ${n}마리가 살고 있어요 · ⭐ ${R.coins||0} (오늘 ${starToday().n}/${STAR_DAY})</small></span><span class="mhgo">›</span></button>`})()}
+  ${(()=>{const R=rmS();const n=rmLive().length;return `<button class="mhcard" data-act="room"><span class="mhci">🏠</span><span><b>${esc(R.name||'나')}의 양이하우스</b><small>${PETW()} ${n}마리가 살고 있어요 · ⭐ ${R.coins||0} (오늘 ${starToday().n}/${STAR_DAY})</small></span><span class="mhgo">›</span></button>`})()}
   <div class="quick"><button class="qb lib" data-act="shelfopen"><span class="qi">📚</span><b>나의 서재</b><small>이해한 개념 ${CONCEPTS.filter(c=>onShelf(c.id)).length}권 · 🐾 ${catSync()}마리</small></button><button class="qb map" data-act="mapopen"><span class="qi">🗺️</span><b>개념 지도</b><small>${esc(rangeName())} · ${ids.filter(id=>{const m=mastery(id);return m!=null&&m>=.8}).length}/${ids.length} 완성</small></button></div>
   ${dailyHTML()}
   <div class="stats">
@@ -1015,7 +1015,7 @@ document.addEventListener('change',e=>{const i=e.target.closest('[data-recfile]'
 
 // ===== ONBOARD: 처음 들어오면 학년과 함께 모을 친구 고르기 =====
 let OB={g:0,sp:''};
-function obOpen(){ask('🐾','yang2수학에 온 걸 환영해요!','몇 학년 수학을 복습할까요? 공부하면 숨어 있는 친구를 모아 미니홈피에서 함께 살 수 있어요.',[],'나중에 고를게요',
+function obOpen(){ask('🐾','yang2수학에 온 걸 환영해요!','몇 학년 수학을 복습할까요? 공부하면 숨어 있는 친구를 모아 양이하우스에서 함께 살 수 있어요.',[],'나중에 고를게요',
  `<div class="obg">${[1,2,3,4,5,6].map(n=>`<button class="${OB.g===n?'on':''}" data-obg="${n}">${n}학년</button>`).join('')}</div>
   <p class="obh">함께 모을 친구</p><div class="obs">${[['cat','🐱','고양이'],['dog','🐶','강아지'],['both','🐱🐶','둘 다']].map(([k,e,t])=>`<button class="${OB.sp===k?'on':''}" data-obs="${k}"><span>${e}</span>${t}</button>`).join('')}</div>
   <button class="lpbig s" data-obgo="1" ${OB.g&&OB.sp?'':'disabled'}>시작하기 ▶</button>`)}

@@ -2,7 +2,7 @@ const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const err=[];p.on('pageerror',x=>err.push(x.message));await p.route(/fonts\.|wikimedia|jsdelivr/,r=>r.abort());
 await p.goto('http://localhost:8765/app.html');await p.waitForTimeout(1000);
 // 보이는 친구 목록
-for(const sp of ['cat','dog','both']){const r=await p.evaluate(sp=>{S.sp=sp;S.shOpen=today();save();return shList().map(b=>b.n).join(',')},sp);console.log(sp,r)}
+for(const sp of ['cat','dog','both']){const r=await p.evaluate(sp=>{S.sp=sp;S.shOpen=today();rmS().hsView=false;save();return shList().map(b=>b.n).join(',')},sp);console.log(sp,r)}
 await p.evaluate(()=>{document.getElementById('modal').classList.remove('on');S.sp='dog';save();RM_TAB='shel';go('room')});await p.waitForTimeout(400);
 await p.click('[data-shfoster="157"]');await p.waitForTimeout(400);await p.click('[data-mb="x"]').catch(()=>{});
 await p.evaluate(()=>{RM_TAB='room';rmRender()});await p.waitForTimeout(1500);
