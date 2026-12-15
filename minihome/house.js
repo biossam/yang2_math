@@ -49,18 +49,33 @@ function hsCellHTML(g,c){const R=rmS();const r=c.r;const st=`left:${c.x0}%;top:$
   if(!r)return R.rooms.length<RM_MAXROOM?`<button class="hscell hsadd" style="${st}" data-rmnew><b>＋</b><span>방 만들기</span></button>`:`<div class="hscell hsempty" style="${st}"></div>`;
   const all=rmAll();const n=all.filter(i=>rmHomeOf(i)===r.id).length;
   return `<div class="hscell" style="${st}" data-hsroom="${r.id}"><div class="hswall" style="background:${RM_WALL[r.wall].css}"></div><div class="hsfloor" style="background:${RM_FLOOR[r.floor].css}"></div></div><span class="hslab" style="left:${c.x0+1.2}%;top:${hsPct(g,c.y0+1.2)}%">${RM_RT[r.t].e} ${esc(r.name)}${n?` · ${n}`:''}</span>`}
-function hsAtticItems(){return HS_ATTIC.map(([k,x,f])=>{const I=RM_ITEMS[k];if(!I)return null;const w=12;return {k,I,x,y:HG.ROOF,w,f,z:Math.round(HG.ROOF*4)}}).filter(Boolean)}
-function hsItemsHTML(g){let s=hsAtticItems().map(q=>`<div class="hsi" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${q.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`).join('');g.cells.forEach(c=>{if(!c.r)return;c.r.items.forEach(it=>{const q=hsItemGeo(c,it);if(!q)return;
+// 다락방·마당: 방처럼 꾸민 가구를 집 그림의 지붕 밑과 잔디 위에 옮겨 그려요 (벽에 거는 물건은 빼요)
+const hsYardTop=g=>g.yb(0)+HG.SL;
+function hsSpecItems(t){const R=rmS();const r=rmSpec(R)[t];const g=HS.g||hsGeo();return r.items.map(it=>{const I=RM_ITEMS[it.k];if(!I||I.p==='wall')return null;const w=I.w*.38;
+  if(t==='attic'){const x=24+it.x*.52,y=HG.ROOF-Math.max(0,96-it.y)*.12;return {k:it.k,I,x,y,w,f:it.f,z:Math.round(y*4)}}
+  const y0=hsYardTop(g),x=4+it.x*.92,y=Math.min(g.T-.6,y0+2.5+Math.max(0,it.y-70)/30*(HG.GR-3.5));return {k:it.k,I,x,y,w,f:it.f,z:Math.round(y*4)}}).filter(Boolean)}
+function hsAtticItems(){return hsSpecItems('attic')}
+function hsYardPt(g){const y0=hsYardTop(g);let x=6+Math.random()*88;if(x>40&&x<60)x+=x<50?-20:20;return {x,y:y0+4+Math.random()*(HG.GR-5.5)}}
+function hsAtticPt(){return {x:34+Math.random()*32,y:HG.ROOF,z:5}}
+function hsYardHides(g){return hsSpecItems('yard').filter(q=>HS_HIDE.includes(q.k)).map(q=>({x:q.x+(Math.random()-.5)*q.w*.3,y:q.y-q.w*(q.k==='box'?.18:.12),z:q.z-1}))}
+function hsItemsHTML(g){let s=hsSpecItems('attic').concat(hsSpecItems('yard').map(q=>Object.assign(q,{yd:1}))).map(q=>`<div class="hsi" data-hsroom="${q.yd?-2:-1}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${q.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`).join('');g.cells.forEach(c=>{if(!c.r)return;c.r.items.forEach(it=>{const q=hsItemGeo(c,it);if(!q)return;
   s+=`<div class="hsi" data-hsroom="${c.r.id}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${it.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`})});return s}
+function hsZonesHTML(g){const R=rmS();const all=rmAll();const n=id=>all.filter(i=>rmHomeOf(i)===id).length;const y0=hsYardTop(g);
+  return `<div class="hszone" data-hsroom="-1" style="left:16%;top:${hsPct(g,10)}%;width:68%;height:${hsPct(g,HG.ROOF-10)}%"></div>`+
+   `<div class="hszone" data-hsroom="-2" style="left:0;top:${hsPct(g,y0)}%;width:100%;height:${hsPct(g,g.T-y0)}%"></div>`+
+   `<span class="hslab hslabsp" data-hsroom="-1" style="left:69%;top:${hsPct(g,HG.ROOF-6.2)}%">🪜 다락방${n(-1)?` · ${n(-1)}`:''}</span>`+
+   `<span class="hslab hslabsp" data-hsroom="-2" style="left:41.5%;top:${hsPct(g,y0+1)}%">🌳 마당${n(-2)?` · ${n(-2)}`:''}</span>`}
 function hsSceneHTML(){const g=hsGeo();const R=rmS();const cats=rmAll().slice(0,30);
-  const catH=cats.map((i,n)=>{const b=BRX[i];if(!b)return '';const ci=Math.max(0,R.rooms.findIndex(r=>r.id===rmHomeOf(i)));const c=g.cells[ci];const x=c.x0+c.w*(.15+((i*37+n*23)%70)/100),y=c.y0+c.h*(.88+((i*13+n*7)%9)/100);
+  const catH=cats.map((i,n)=>{const b=BRX[i];if(!b)return '';const h=rmHomeOf(i);let ci,x,y;
+    if(h===-1){ci='attic';x=34+((i*37+n*23)%32);y=HG.ROOF}else if(h===-2){ci='yard';x=8+((i*37+n*23)%30)+(n%2?52:0);y=hsYardTop(g)+4+((i*13+n*7)%7)}
+    else{ci=Math.max(0,R.rooms.findIndex(r=>r.id===h));const c=g.cells[ci];x=c.x0+c.w*(.15+((i*37+n*23)%70)/100);y=c.y0+c.h*(.88+((i*13+n*7)%9)/100)}
     return `<div class="hsc rmc" data-rmc="${i}" data-hscell="${ci}" style="left:${x}%;top:${hsPct(g,y)}%;z-index:${Math.round(y*4)+1}">${rmCat(b)}</div>`}).join('');
-  return `<div class="hshouse" id="hsscene" style="aspect-ratio:100/${g.T.toFixed(2)}"><div class="hssky"></div><i class="hssmoke"></i><i class="hssmoke s2"></i>${g.cells.map(c=>hsCellHTML(g,c)).join('')}${hsSvg(g)}${hsItemsHTML(g)}${catH}${!cats.length?'<div class="rmempty">아직 함께 사는 고양이가 없어요.<br>문제 세트를 풀고 숨은 고양이를 찾아 보세요!</div>':''}</div>`}
+  return `<div class="hshouse" id="hsscene" style="aspect-ratio:100/${g.T.toFixed(2)}"><div class="hssky"></div><i class="hssmoke"></i><i class="hssmoke s2"></i>${g.cells.map(c=>hsCellHTML(g,c)).join('')}${hsSvg(g)}${hsZonesHTML(g)}${hsItemsHTML(g)}${catH}${!cats.length?'<div class="rmempty">아직 함께 사는 고양이가 없어요.<br>문제 세트를 풀고 숨은 고양이를 찾아 보세요!</div>':''}</div>`}
 function hsToggleHTML(on){return `<div class="hstog"><button class="${on?'on':''}" data-hsv="1">🏠 우리 집 전체</button><button class="${on?'':'on'}" data-hsv="0">🚪 방 하나씩</button></div>`}
 function hsBodyHTML(){const R=rmS();const n=rmAll().length;let ev='';try{ev=shEvHTML()}catch(e){}let lt='';try{lt=aoLetterHTML()}catch(e){}
   return `${hsToggleHTML(true)}${lt}${ev}${hsSceneHTML()}
   <div class="rmbar">${n?`<button class="rmbtn" data-hsseek>🔍 집 전체 숨바꼭질</button>`:''}${R.rooms.length<RM_MAXROOM?`<button class="rmbtn" data-rmnew>＋ 방 만들기</button>`:''}</div>
-  <p class="rmhint">🐾 친구들이 가운데 계단을 오르내리며 방을 옮겨 다니고, 가구 뒤에 숨기도 해요.${S.sp==='dog'?'':' 고양이는 다락방까지 올라가요.'} 방을 누르면 그 방에 들어가 꾸미고, 안아 주고, 셀카를 찍을 수 있어요.</p>`}
+  <p class="rmhint">🐾 친구들이 가운데 계단을 오르내리며 방을 옮겨 다니고, 가구 뒤에 숨기도 해요.${S.sp==='dog'?'':' 고양이는 다락방까지 올라가요.'} 방이나 다락방, 마당을 누르면 들어가서 꾸미고, 안아 주고, 셀카를 찍을 수 있어요.</p>`}
 // ---------- 움직임 ----------
 function hsCellOf(el){return HS.g&&HS.g.cells[+el.dataset.hscell]}
 function hsSpots(c,dog){if(!c||!c.r)return [];const o=[];const ar=4/3;c.r.items.forEach(it=>{const I=RM_ITEMS[it.k];if(!I)return;(RM_SPOTS[it.k]||[]).forEach(sp=>{const fx=it.f?(60-sp[0])/60:sp[0]/60;const cx=it.x+(fx-.5)*I.w,cy=it.y-(1-sp[1]/60)*I.w*ar;const q=hsItemGeo(c,it);
@@ -81,28 +96,33 @@ function hsAttic(el){const g=HS.g;const top=g.cells.reduce((m,c)=>c.f>m.f?c:m,g.
   pts.push({x,y:g.yb(top.f)-.4});pts.push({x,y:HG.ROOF});const ax=34+Math.random()*32;pts.push({x:ax,y:HG.ROOF,z:5});
   hsGo(el,pts,()=>{el.dataset.hscell='attic';rmSetPose(el,Math.random()<.6?'sleep':'lie')})}
 function hsShy(el){const i=+el.dataset.rmc;if(i<150)return false;let st=2;try{st=shStage(i)}catch(e){}if(st>=2)return false;const c=hsCellOf(el)||HS.g.cells[0];
-  if(!el._shy){el._shy=1;const h=hsHides(c,hsDog(el));const p=h[0]||{x:c.x0+2.5,y:c.y0+c.h*.98,z:Math.round(c.y0*4)+3};if(st===1&&!h.length){p.x=c.x0+c.w*.08}hsPlace(el,p,0);rmSetPose(el,'sit');el.classList.add('shshy')}return true}
+  if(!el._shy){el._shy=1;const sp=el.dataset.hscell;const h=sp==='yard'?hsYardHides(HS.g):sp==='attic'?hsAtticItems().map(q=>({x:q.x,y:HG.ROOF-q.w*.15,z:q.z-1})):hsHides(c,hsDog(el));const p=h[0]||{x:c.x0+2.5,y:c.y0+c.h*.98,z:Math.round(c.y0*4)+3};if(st===1&&!h.length){p.x=c.x0+c.w*.08}hsPlace(el,p,0);rmSetPose(el,'sit');el.classList.add('shshy')}return true}
 function hsStart(){clearInterval(HS.T);const sc=document.getElementById('hsscene');if(!sc)return;hsGeo();sc.querySelectorAll('.hsc').forEach(hsShy);
   HS.T=setInterval(()=>{const sc=document.getElementById('hsscene');if(!sc||VIEW!=='room'||!hsOn()){clearInterval(HS.T);return}if(HS.seek)return;const g=HS.g;
     sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.75:.45))return;el.classList.remove('hshide');
       const r=Math.random();const real=g.cells.filter(c=>c.r);const cur=hsCellOf(el);
+      if(el.dataset.hscell==='yard'){const dog=hsDog(el);
+        if(r<.82){const p=hsYardPt(g);hsGo(el,[p],()=>rmSetPose(el,Math.random()<.35?(dog?'lie':'stretch'):Math.random()<.5?'sleep':'sit'));return}
+        const to=real[Math.floor(Math.random()*real.length)];const c0=g.cells.find(c=>c.f===0&&c.r)||real[0];const tmp={dataset:{hscell:String(c0.k)}};
+        const pts=[{x:50,y:hsYardTop(g)+1.2},{x:50,y:g.yb(0)-.6},...hsRoute(tmp,to),hsFloorPt(to)];hsGo(el,pts,()=>{el.dataset.hscell=to.k;rmSetPose(el,'sit')});return}
       if(cur==null||el.dataset.hscell==='attic'){if(r<.5)return;const to=real[Math.floor(Math.random()*real.length)];const x=HG.L+HG.CW+HG.SW/2;const topF=Math.max(...real.map(c=>c.f));
         const pts=[{x:x,y:HG.ROOF},{x,y:g.yb(topF)-.4}];const tmp={dataset:{hscell:String(g.cells.findIndex(c=>c.f===topF))}};pts.push(...hsRoute(tmp,to));const p=hsFloorPt(to);pts.push(p);
         hsGo(el,pts,()=>{el.dataset.hscell=to.k;rmSetPose(el,'sit')});return}
       if(r<.16&&real.length>1){const others=real.filter(c=>c!==cur);const to=others[Math.floor(Math.random()*others.length)];const pts=hsRoute(el,to);pts.push(hsFloorPt(to));hsGo(el,pts,()=>{el.dataset.hscell=to.k;rmSetPose(el,'sit')});return}
       if(r<.21){if(!hsDog(el))hsAttic(el);return}
+      if(r<.27){const c0=g.cells.find(c=>c.f===0&&c.r)||cur;const pts=hsRoute(el,c0);pts.push({x:50,y:g.yb(0)-.6},{x:50,y:hsYardTop(g)+1.2},hsYardPt(g));hsGo(el,pts,()=>{el.dataset.hscell='yard';rmSetPose(el,'sit')});return}
       if(r<.45){const s=hsSpots(cur,hsDog(el));if(s.length){const p=s[Math.floor(Math.random()*s.length)];hsGo(el,[p],()=>rmSetPose(el,p.pose));return}}
       if(r<.58){const h=hsHides(cur,hsDog(el));if(h.length){const p=h[Math.floor(Math.random()*h.length)];hsGo(el,[p],()=>{el.classList.add('hshide');rmSetPose(el,'sit')});return}}
       if(r<.68){rmSetPose(el,'sleep');return}if(r<.75){rmSetPose(el,'lie');return}
       hsGo(el,[hsFloorPt(cur)],()=>rmSetPose(el,Math.random()<.3?'stretch':'sit'))})},2600)}
 // ---------- 집 전체 숨바꼭질 ----------
 function hsSeek(){const sc=document.getElementById('hsscene');if(!sc)return;const cats=[...sc.querySelectorAll('.hsc')];if(!cats.length)return;const g=HS.g;
-  let pool=[];g.cells.forEach(c=>pool.push(...hsHides(c)));let poolD=[];g.cells.forEach(c=>poolD.push(...hsHides(c,true)));hsAtticItems().forEach(q=>pool.push({x:q.x+(Math.random()-.5)*q.w*.3,y:HG.ROOF-q.w*(q.k==='box'?.18:.12),z:q.z-1,attic:1}));
+  let pool=[];g.cells.forEach(c=>pool.push(...hsHides(c)));let poolD=[];g.cells.forEach(c=>poolD.push(...hsHides(c,true)));hsYardHides(g).forEach(p=>{pool.push(p);poolD.push(Object.assign({},p))});hsAtticItems().forEach(q=>pool.push({x:q.x+(Math.random()-.5)*q.w*.3,y:HG.ROOF-q.w*(q.k==='box'?.18:.12),z:q.z-1,attic:1}));
   for(let f=0;f<g.N-1;f++){const a=hsStairStart(g,f),b=hsStairEnd(g,f);const st={x:a.x+(b.x-a.x)*.15,y:a.y,z:0};pool.push(st);poolD.push(st)}pool=pool.sort(()=>Math.random()-.5);poolD=poolD.sort(()=>Math.random()-.5);if(!poolD.length)poolD=pool.filter(p=>!p.attic);
   HS.seek={n:cats.length,f:0};sc.classList.add('rmseeking');const cover=document.createElement('div');cover.className='rmcover';cover.innerHTML='<b>🙈 눈 감아요!</b><span>하나, 둘, 셋…</span>';sc.appendChild(cover);
   cats.forEach(el=>{clearTimeout(el._t);el.classList.remove('rmwalk','hshide','shshy')});
   setTimeout(()=>{let nc=0,nd=0;cats.forEach((el)=>{const dog=hsDog(el);const P=dog?poolD:pool;const i=dog?nd++:nc++;const p=P[i%P.length];const q=i<P.length?p:{x:p.x+((i/P.length)|0)*3,y:p.y,z:p.z};hsPlace(el,q,0);rmSetPose(el,'sit');el.classList.add('rmhid');if(p.attic)el.classList.add('hsatt')});
-    cover.innerHTML=`<b>🔍 집 안에 숨은 친구 ${cats.length}마리를 찾아 보세요!</b><span>가구 뒤, 계단 밑, 다락방까지 살펴봐요</span>`;hsBadge();setTimeout(()=>cover.classList.add('rmfade'),1700);setTimeout(()=>cover.remove(),2400)},1500)}
+    cover.innerHTML=`<b>🔍 집 안에 숨은 친구 ${cats.length}마리를 찾아 보세요!</b><span>가구 뒤, 계단 밑, 다락방과 마당까지 살펴봐요</span>`;hsBadge();setTimeout(()=>cover.classList.add('rmfade'),1700);setTimeout(()=>cover.remove(),2400)},1500)}
 function hsBadge(){const sc=document.getElementById('hsscene');if(!sc||!HS.seek)return;let b=sc.querySelector('.rmsbadge');if(!b){b=document.createElement('div');b.className='rmsbadge';sc.appendChild(b)}b.textContent=`🔍 ${HS.seek.f} / ${HS.seek.n}`}
 function hsFound(el){if(!el.classList.contains('rmhid'))return;el.classList.remove('rmhid');HS.seek.f++;const h=document.createElement('i');h.className='rmheart';h.textContent='💗';el.appendChild(h);
   el.classList.add('rmfoundpop');setTimeout(()=>el.classList.add('gone'),700);
@@ -111,7 +131,7 @@ function hsFound(el){if(!el.classList.contains('rmhid'))return;el.classList.remo
 // ---------- 이벤트 ----------
 window.addEventListener('click',e=>{const sc=e.target.closest('#hsscene');if(!sc||!HS.seek)return;e.preventDefault();e.stopImmediatePropagation();
   const hit=[...sc.querySelectorAll('.hsc.rmhid')].find(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8});if(hit)hsFound(hit)},true);
-window.addEventListener('click',e=>{const t=e.target.closest('[data-hsv],[data-hsseek],#hsscene .hscell[data-hsroom],#hsscene .hsi[data-hsroom],#hsscene .hsc.shshy');if(!t)return;
+window.addEventListener('click',e=>{const t=e.target.closest('[data-hsv],[data-hsseek],#hsscene .hscell[data-hsroom],#hsscene .hsi[data-hsroom],#hsscene .hszone[data-hsroom],#hsscene .hslabsp[data-hsroom],#hsscene .hsc.shshy');if(!t)return;
   if(t.dataset.hsv!=null){e.preventDefault();e.stopImmediatePropagation();const R=rmS();R.hsView=t.dataset.hsv==='1';save();RM_NEW=false;render();return}
   if(t.dataset.hsseek!=null){e.preventDefault();e.stopImmediatePropagation();hsSeek();return}
   if(t.classList.contains('hsc')){e.preventDefault();e.stopImmediatePropagation();const i=+t.dataset.rmc;const b=BRX[i];const H=(()=>{try{return shS()}catch(x){return {adopted:{}}}})();

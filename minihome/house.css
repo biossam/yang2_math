@@ -54,3 +54,7 @@
 .aoalbum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .aopol{width:104px;background:#fff;border:2px solid #E2D3C2;border-radius:6px;padding:8px 6px 10px;box-shadow:2px 3px 0 rgba(74,59,51,.12);cursor:pointer;font:inherit;color:#4A3B33;display:flex;flex-direction:column;align-items:center;gap:2px;transform:rotate(-1.5deg)}
 .aopol:nth-child(2n){transform:rotate(1.5deg)}.aopol b{font:700 14px 'Jua',sans-serif}.aopol small{font-size:11px;color:#7A6658;text-align:center}.aopol em{font-style:normal;font-size:10.5px;color:#B08A6A}
+/* 다락방·마당: 누르면 들어가는 자리 */
+.hszone{position:absolute;z-index:2;cursor:pointer;border-radius:10px}
+.hszone:hover{background:rgba(255,255,255,.18)}
+.hslab.hslabsp{cursor:pointer;background:#FFFDF6;z-index:900}
