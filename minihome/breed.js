@@ -53,3 +53,46 @@ rmWander=function(){clearInterval(RM_T);const used={};try{shPlaceAll()}catch(e){
       const pSleep=T.sleep?.3:T.act===3?.08:.15;
       if(r<pSpot+pSleep){rmSetPose(el,'sleep')}else if(r<pSpot+pSleep+.1){rmSetPose(el,'stretch');setTimeout(()=>rmSetPose(el,'sit'),1800)}else if(r<pSpot+pSleep+.17){rmSetPose(el,'lie')}
       else{const x=6+Math.random()*86,y=64+Math.random()*31;rmMove(el,x,y,Math.round(y)+1,'sit')}})},3000)};
+// ===== 품종에 따른 몸 모양 (방·우리 집·셀카·친구랑 놀기에서 같은 그림을 써요) =====
+// 얼굴(bFace)은 이미 품종마다 다르고, 여기서는 몸·다리·꼬리·무늬·크기를 품종에 맞춰요
+const BR_BODY={short:new Set([29,82,84,85]),tuft:new Set([2,97,98,14,16]),notail:new Set([17,46]),big:new Set([2,97,98,14,16,4,95,27,39,73,74]),small:new Set([31])};
+rmCat=function(b){if(!b)return '';if(b.sp==='d'||!b.b)return rmCatBase(b);const i=b.i,f=b.f||'',has=k=>f.includes(k),O=RM_OL;
+  const short=BR_BODY.short.has(i),long=has('L'),bald=has('H'),curly=has('C');
+  const cy=short?42.6:40,ry=short?7.4:9,rx=long?13:12;const legY=short?1.3:3;
+  // 꼬리
+  const tailCol=(b.p==='p'||b.p==='v')?b.d:b.b;let tail='';
+  if(BR_BODY.notail.has(i))tail=`<circle cx="31.4" cy="${cy-1}" r="2.2" fill="${b.b}" stroke="${O}" stroke-width="1.2"/>`;
+  else if(has('S'))tail=`<path d="M30.5 ${cy+1}c3 0 4.6-2 4-4.4" stroke="${O}" stroke-width="5.6" fill="none" stroke-linecap="round"/><path d="M30.5 ${cy+1}c3 0 4.6-2 4-4.4" stroke="${tailCol}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+  else{const tw=long?6.4:bald?3.6:5.4;const d=`M30 ${cy+2}c9 0 10-10 5-13`;tail=`<path d="${d}" stroke="${O}" stroke-width="${tw}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${tailCol}" stroke-width="${tw-2}" fill="none" stroke-linecap="round"/>`+
+    (b.p==='t'?`<path d="M37.6 ${cy-4.6}l2.4-.6M36.4 ${cy-8.6}l2.4.4" stroke="${b.d}" stroke-width="1.6" stroke-linecap="round"/>`:'')+(long?`<path d="M33.6 ${cy-10.6}l1.4-2.2 1 2 1.6-1.6" stroke="${O}" stroke-width="1" fill="none" stroke-linejoin="round"/>`:'')}
+  // 몸통 (장모는 털이 삐죽, 곱슬은 물결)
+  let body;
+  if(long){const pts=[];for(let k=0;k<=16;k++){const a=Math.PI*(1+k/16);const rr=k%2?1:1.13;pts.push(`${(20+Math.cos(a)*rx*rr).toFixed(1)} ${(cy+Math.sin(a)*ry*rr).toFixed(1)}`)}
+    body=`<path d="M${pts.join(' L')} A${rx} ${ry*.9} 0 0 1 ${20-rx} ${cy}Z" fill="${b.b}" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/>`}
+  else body=`<ellipse cx="20" cy="${cy}" rx="${rx}" ry="${ry}" fill="${b.b}" stroke="${O}" stroke-width="1.6"/>`;
+  if(curly)body+=`<path d="M12 ${cy-3}q1.6-1.8 3.2 0t3.2 0t3.2 0t3.2 0M11 ${cy+1}q1.6-1.8 3.2 0t3.2 0t3.2 0t3.2 0t3.2 0" stroke="${b.d}" stroke-width="1" fill="none" opacity=".8"/>`;
+  if(bald)body+=`<path d="M14 ${cy-4}q6 2 12 0M13 ${cy-1}q7 2 14 0" stroke="${O}" stroke-width=".8" fill="none" opacity=".4"/>`;
+  // 몸 무늬
+  let pat='';const P=b.p;
+  if(P==='t')pat=`<path d="M15 ${cy-ry+1.6}q-1 3 0 5M20 ${cy-ry+1}q-1 3 0 5.4M25 ${cy-ry+1.6}q-1 3 0 5" stroke="${b.d}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  if(P==='d')pat=`<g fill="${b.d}"><circle cx="14" cy="${cy-2}" r="1.5"/><circle cx="20.5" cy="${cy-4}" r="1.6"/><circle cx="26" cy="${cy-1.4}" r="1.4"/><circle cx="17" cy="${cy+2.6}" r="1.3"/><circle cx="24" cy="${cy+3}" r="1.2"/></g>`;
+  if(P==='w')pat=`<path d="M22 ${cy-ry+1}c5-.4 8.6 2.6 8.4 6-3.6.6-7.4-1.8-8.4-6z" fill="${b.d}"/><ellipse cx="13.6" cy="${cy+2}" rx="2.6" ry="1.8" fill="${b.d}"/>`;
+  if(P==='k')pat=`<path d="M10 ${cy-1}c1-4 5-6 8-5.6-.4 3.6-4 6-8 5.6z" fill="${b.d}"/><path d="M23 ${cy-ry+1.4}c4 0 7.4 2.6 7.4 6-3.6.4-6.4-2.4-7.4-6z" fill="#E9944E"/>`;
+  if(P==='z')pat=`<path d="M11 ${cy}c1-4 4-5.6 7-5-.6 3.4-3.6 5.4-7 5z" fill="${b.d}"/><path d="M24 ${cy+3}c2-3 5-3.4 6-1-1.4 2.2-4 2.6-6 1z" fill="${b.d}"/>`;
+  if(P==='m'||P==='b'||P==='v'&&false)pat=`<path d="M15.4 ${cy-ry+1.6}c1.6 3 1.4 8.4 4.6 9.4 3.2-1 3-6.4 4.6-9.4" fill="#fff"/>`;
+  if(P==='x')pat=`<path d="M13 ${cy-3}q7-3 14 0" stroke="${b.d}" stroke-width="1.2" fill="none" opacity=".6"/>`;
+  // 다리 (포인트는 진한 발, W·턱시도는 흰 발)
+  const pawC=has('W')||P==='m'?'#fff':P==='p'?b.d:b.b;
+  const legs=`<path d="M13 ${cy+ry-1}v${legY}M27 ${cy+ry-1}v${legY}" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/><path d="M13 ${cy+ry-.6}v${legY-.4}M27 ${cy+ry-.6}v${legY-.4}" stroke="${pawC}" stroke-width="1.6" stroke-linecap="round"/>`;
+  // 귀 끝 털(메인쿤·노르웨이 숲·시베리안)
+  const tuft=BR_BODY.tuft.has(i)?`<path d="M10.2 3.4l-1-3 1.8 2.2M29.8 3.4l1-3-1.8 2.2" stroke="${O}" stroke-width="1" fill="none" stroke-linecap="round"/>`:'';
+  const sc=BR_BODY.big.has(i)?1.12:BR_BODY.small.has(i)?.9:1;
+  return `<svg viewBox="-2 -2 44 54"${sc!==1?` style="transform:scale(${sc});transform-origin:50% 100%"`:''}>${tail}${body}${pat}${legs}<g transform="translate(1,${short?.8:-1}) scale(.95)">${bFace(b)}${tuft}</g></svg>`};
+// 누워 있거나 자는 몸에도 품종 무늬를 얹어요
+function brMarks(b,cx,cy,rx){const P=b.p,d=b.d;
+  if(P==='t')return `<path d="M${cx-rx*.5} ${cy-4.6}q-1 2.6 0 4.4M${cx} ${cy-5.2}q-1 2.8 0 4.8M${cx+rx*.5} ${cy-4.6}q-1 2.6 0 4.4" stroke="${d}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+  if(P==='d')return `<g fill="${d}"><circle cx="${cx-rx*.55}" cy="${cy-1}" r="1.4"/><circle cx="${cx}" cy="${cy-3}" r="1.5"/><circle cx="${cx+rx*.5}" cy="${cy-.6}" r="1.3"/><circle cx="${cx-rx*.15}" cy="${cy+2}" r="1.2"/></g>`;
+  if(P==='w'||P==='z')return `<path d="M${cx} ${cy-5.6}c4 0 6.6 2 6.4 4.6-3 .4-5.6-1.6-6.4-4.6z" fill="${d}"/>`;
+  if(P==='k')return `<path d="M${cx-rx*.6} ${cy}c1-3.6 4-5 6.6-4.6-.4 3-3.4 5-6.6 4.6z" fill="${d}"/><path d="M${cx+1} ${cy-5.6}c3.6 0 6.4 2 6.4 4.8-3.2.4-5.6-1.8-6.4-4.8z" fill="#E9944E"/>`;
+  if(P==='m')return `<path d="M${cx-rx*.85} ${cy+1}q4 3 8 1" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  return ''}
