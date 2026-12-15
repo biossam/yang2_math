@@ -100,21 +100,23 @@ function hsShy(el){const i=+el.dataset.rmc;if(i<150)return false;let st=2;try{st
   if(!el._shy){el._shy=1;const sp=el.dataset.hscell;const h=sp==='yard'?hsYardHides(HS.g):sp==='attic'?hsAtticItems().map(q=>({x:q.x,y:HG.ROOF-q.w*.15,z:q.z-1})):hsHides(c,hsDog(el));const p=h[0]||{x:c.x0+2.5,y:c.y0+c.h*.98,z:Math.round(c.y0*4)+3};if(st===1&&!h.length){p.x=c.x0+c.w*.08}hsPlace(el,p,0);rmSetPose(el,'sit');el.classList.add('shshy')}return true}
 function hsStart(){clearInterval(HS.T);const sc=document.getElementById('hsscene');if(!sc)return;hsGeo();sc.querySelectorAll('.hsc').forEach(hsShy);
   HS.T=setInterval(()=>{const sc=document.getElementById('hsscene');if(!sc||VIEW!=='room'||!hsOn()){clearInterval(HS.T);return}if(HS.seek)return;const g=HS.g;
-    sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.75:.45))return;el.classList.remove('hshide');if(el._wd){wdOpen(el._wd,false);el._wd=null;el.classList.remove('hswd')}
-      const r=Math.random();const real=g.cells.filter(c=>c.r);const cur=hsCellOf(el);
+    sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;const T=brT(el.dataset.rmc);/* 품종 성격 */if(Math.random()<(el._pose==='sleep'?(T.sleep?.88:T.act===3?.55:.75):(T.act===3?.25:T.act===1?.65:.45)))return;el.classList.remove('hshide');if(el._wd){wdOpen(el._wd,false);el._wd=null;el.classList.remove('hswd')}
+      const r=Math.random();const real=g.cells.filter(c=>c.r);const cur=hsCellOf(el);if(T.talk&&r<.06){brSay(el,T.talk);return}
       if(el.dataset.hscell==='yard'){const dog=hsDog(el);
-        if(r<.82){const p=hsYardPt(g);hsGo(el,[p],()=>rmSetPose(el,Math.random()<.35?(dog?'lie':'stretch'):Math.random()<.5?'sleep':'sit'));return}
+        if(r<(T.yard?.93:.75)){const p=hsYardPt(g);if(T.sniff&&Math.random()<.4)setTimeout(()=>brSay(el,'킁킁 👃'),1600);hsGo(el,[p],()=>rmSetPose(el,Math.random()<.35?(dog?'lie':'stretch'):Math.random()<.5?'sleep':'sit'));return}
         const to=real[Math.floor(Math.random()*real.length)];const c0=g.cells.find(c=>c.f===0&&c.r)||real[0];const tmp={dataset:{hscell:String(c0.k)}};
         const pts=[{x:50,y:hsYardTop(g)+1.2},{x:50,y:g.yb(0)-.6},...hsRoute(tmp,to),hsFloorPt(to)];hsGo(el,pts,()=>{el.dataset.hscell=to.k;rmSetPose(el,'sit')});return}
       if(cur==null||el.dataset.hscell==='attic'){if(r<.5)return;const to=real[Math.floor(Math.random()*real.length)];const x=HG.L+HG.CW+HG.SW/2;const topF=Math.max(...real.map(c=>c.f));
         const pts=[{x:x,y:HG.ROOF},{x,y:g.yb(topF)-.4}];const tmp={dataset:{hscell:String(g.cells.findIndex(c=>c.f===topF))}};pts.push(...hsRoute(tmp,to));const p=hsFloorPt(to);pts.push(p);
         hsGo(el,pts,()=>{el.dataset.hscell=to.k;rmSetPose(el,'sit')});return}
       if(r<.16&&real.length>1){const others=real.filter(c=>c!==cur);const to=others[Math.floor(Math.random()*others.length)];const pts=hsRoute(el,to);pts.push(hsFloorPt(to));hsGo(el,pts,()=>{el.dataset.hscell=to.k;rmSetPose(el,'sit')});return}
-      if(r<.21){if(!hsDog(el))hsAttic(el);return}
+      if(T.yard&&r>.86){const c0=g.cells.find(c=>c.f===0&&c.r)||cur;const pts=hsRoute(el,c0);pts.push({x:50,y:g.yb(0)-.6},{x:50,y:hsYardTop(g)+1.2},hsYardPt(g));hsGo(el,pts,()=>{el.dataset.hscell='yard';rmSetPose(el,'sit')});return}
+      if(r<.21||(T.climb&&r<.3)){if(!hsDog(el)){hsAttic(el);return}}
       if(r<.27){const c0=g.cells.find(c=>c.f===0&&c.r)||cur;const pts=hsRoute(el,c0);pts.push({x:50,y:g.yb(0)-.6},{x:50,y:hsYardTop(g)+1.2},hsYardPt(g));hsGo(el,pts,()=>{el.dataset.hscell='yard';rmSetPose(el,'sit')});return}
       if(r<.45){const s=hsSpots(cur,hsDog(el));if(s.length){const p=s[Math.floor(Math.random()*s.length)];hsGo(el,[p],()=>rmSetPose(el,p.pose));return}}
       if(r<.58){const h=hsHides(cur,hsDog(el));if(h.length){const p=h[Math.floor(Math.random()*h.length)];hsGo(el,[p],()=>{el.classList.add('hshide');rmSetPose(el,'sit');if(p.wd){wdOpen(p.wd,true);el._wd=p.wd;el.classList.add('hswd')}});return}}
-      if(r<.68){rmSetPose(el,'sleep');return}if(r<.75){rmSetPose(el,'lie');return}
+      if(r<(T.sleep?.8:T.act===3?.62:.68)){rmSetPose(el,'sleep');return}if(r<(T.sleep?.86:.75)){rmSetPose(el,'lie');return}
+      if(T.sniff&&r<.85)setTimeout(()=>brSay(el,'킁킁 👃'),1600);
       hsGo(el,[hsFloorPt(cur)],()=>rmSetPose(el,Math.random()<.3?'stretch':'sit'))})},2600)}
 // ---------- 집 전체 숨바꼭질 ----------
 function hsSeek(){const sc=document.getElementById('hsscene');if(!sc)return;const cats=[...sc.querySelectorAll('.hsc')];if(!cats.length)return;const g=HS.g;

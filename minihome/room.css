@@ -71,3 +71,7 @@
 .rminv small.rmhint{flex:none;white-space:nowrap;font-size:11px}
 /* 옷장: 친구가 숨으면 문이 열려요 */
 .rmi .wd-o,.hsi .wd-o{display:none}.rmi.wdopen .wd-o,.hsi.wdopen .wd-o{display:inline}.rmi.wdopen .wd-c,.hsi.wdopen .wd-c{display:none}
+/* 품종 성격 칩 · 신나서 달리기 */
+.brchips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 2px}.brchips span{font:700 12px/1 sans-serif;background:#FFF3D6;border:1.5px solid #F3C97A;color:#7A5418;border-radius:99px;padding:5px 9px}
+.brnote{display:block;color:#8A7E72;font-size:11px;margin-bottom:4px}
+.rmc.brrun{transition-duration:.9s!important}
