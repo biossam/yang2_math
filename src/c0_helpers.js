@@ -87,6 +87,12 @@ function figShapesRow(list){// list of 'box','cyl','ball'
    cyl:`<path d="M8 14v34a17 6 0 0 0 34 0V14" fill="#7CD7C2" stroke="${INK}" stroke-width="1.8"/><ellipse cx="25" cy="14" rx="17" ry="6" fill="#B5EADD" stroke="${INK}" stroke-width="1.8"/>`,
    ball:`<circle cx="26" cy="31" r="21" fill="#8FB0F5" stroke="${INK}" stroke-width="1.8"/><path d="M12 24q14 8 28 0" stroke="#fff" stroke-width="2" fill="none"/>`};
   return SV(list.length*58,58,list.map((k,i)=>`<g transform="translate(${i*58},2)">${d[k]}</g>`).join(''))}
+// 1학년 모양 보기: 글자만 있던 보기에 모양 그림을 함께 보여 줘요 (상자·둥근기둥·공, □·△·○)
+function optFig(o){o=String(o).trim();const m=o.match(/^(상자|둥근기둥|공|□|△|○) 모양$/);if(!m)return '';const k={상자:'box',둥근기둥:'cyl',공:'ball'}[m[1]];
+  if(k)return `<span class="optfig">${figShapesRow([k])}</span>`;const n={'□':4,'△':3,'○':0}[m[1]];return `<span class="optfig">${n===4?SV(110,110,`<rect x="12" y="12" width="86" height="86" rx="3" fill="#FFC9A8" stroke="${INK}" stroke-width="3"/>`):figPoly(n,n?'#B5EADD':'#FFE08A')}</span>`}
+// 길이 비교: 왼쪽 끝을 맞춘 두 리본(막대)
+function figRibbons(x,a,y,b,word){const u=24,L=64,W=L+Math.max(a,b)*u+14;const row=(nm,n,yy,col)=>`<text x="${L-8}" y="${yy+15}" text-anchor="end" font-size="13" font-weight="700" fill="${INK}">${nm}</text>`+[...Array(n)].map((_,i)=>`<rect x="${L+i*u}" y="${yy}" width="${u}" height="20" fill="${col}" stroke="${INK}" stroke-width="1.4"/>`).join('');
+  return SV(W,72,`<path d="M${L} 4V68" stroke="#E07A5F" stroke-width="2" stroke-dasharray="4 3"/>`+row(x,a,10,'#FFB3C7')+row(y,b,42,'#9FD8F5'))}
 function figCubes(layers){// layers: 위에서 본 각 칸의 층 수 배열 (한 줄)
   let t='';const s=22;layers.forEach((h,i)=>{for(let k=0;k<h;k++){const x=8+i*s,y=90-(k+1)*s;t+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${PAL[(i+k)%6]}" stroke="${INK}" stroke-width="1.6"/>`}});return SV(layers.length*s+16,96,t)}
 // 숫자·분수 뒤 조사 고치기: 3을/2를, 1로/3으로, {{1§3}}을(3분의 1) …

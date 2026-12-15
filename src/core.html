@@ -812,7 +812,7 @@ function flOpts(st){st.fopt=st.fopt||{};if(st.fopt[st.j])return st.fopt[st.j];co
   return st.fopt[st.j]=shuffle(o.slice(0,4))}
 function flashHTML(st){const c=st.cards[st.j];const P=flParse(c.a),mode=flMode(c);
   let inp='';if(!st.show){
-    if(mode==='mc')inp=`<div class="opts">${flOpts(st).map((o,i)=>`<button class="opt" data-fpick="${i}"><span class="on">${"①②③④"[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div>`;
+    if(mode==='mc')inp=`<div class="opts">${flOpts(st).map((o,i)=>`<button class="opt" data-fpick="${i}"><span class="on">${"①②③④"[i]}</span>${optFig(o)}<span>${fmt(o)}</span></button>`).join('')}</div>`;
     else if(mode==='num')inp=`<div class="fin"><input id="fnum" inputmode="decimal" autocomplete="off" placeholder="숫자" value="${esc(st.fnum||'')}">${P.u?`<div class="uchips">${(st.fu=st.fu||{},st.fu[st.j]=st.fu[st.j]||flUnits(P.u)).map(u=>`<button class="uchip ${st.funit===u?'on':''}" data-funit="${esc(u)}">${esc(u)}</button>`).join('')}</div>`:''}</div><button class="btn wide" data-act="fcheck">확인하기</button>`;
     else inp=`<div class="fin"><input id="ftxt" autocomplete="off" placeholder="${P.k==='frac'?'분수는 3/4, 대분수는 2 1/3처럼 써요':'답을 써 보세요'}" value="${esc(st.ftxt||'')}"></div><button class="btn wide" data-act="fcheck">확인하기</button>`;
     inp+=`<button class="linkbtn" data-act="fdunno">모르겠어요</button>`}
@@ -863,7 +863,7 @@ function probsHTML(st){
   const p=st.list[st.j];if(!p)return '<p>문제를 불러오지 못했어요.</p>';
   const a=st.ans;st.shown=st.shown||{};if(!a&&!st.shown[st.j])st.shown[st.j]=Date.now();
   let ui='';
-  if(p.t==='mc')ui=`<div class="opts">${p.order.map((oi,k)=>{let cls='';if(a){if(oi===0)cls='right';else if(a.pick===oi)cls='wrong';}return `<button class="opt ${cls}" data-pick="${oi}" ${a?'disabled':''}><span class="on">${'①②③④'[k]}</span><span>${fmt(p.x[oi])}</span></button>`}).join('')}</div>`;
+  if(p.t==='mc')ui=`<div class="opts">${p.order.map((oi,k)=>{let cls='';if(a){if(oi===0)cls='right';else if(a.pick===oi)cls='wrong';}return `<button class="opt ${cls}" data-pick="${oi}" ${a?'disabled':''}><span class="on">${'①②③④'[k]}</span>${p.fig?'':optFig(p.x[oi])}<span>${fmt(p.x[oi])}</span></button>`}).join('')}</div>`;
   else if(p.t==='ox')ui=`<div class="ox">${[true,false].map(v=>{let cls='';if(a){if(v===p.x)cls='right';else if(a.pick===v)cls='wrong'}return `<button class="oxb ${cls}" data-ox="${v}" ${a?'disabled':''}>${v?'O':'X'}</button>`}).join('')}</div>`;
   else if(p.t==='sa')ui=a?`<div class="saans">내 답: <b>${esc(a.val||'(빈칸)')}</b> · 정답: <b>${fmt(String(p.x).split('|')[0])}</b></div>`:`<div class="sa"><input id="sain" inputmode="text" autocomplete="off" placeholder="답 입력 (예: 12, 3/4, 2.5)"><button class="btn" data-act="sacheck">확인</button></div>`;
   else if(p.t==='self')ui=a?'':`<p class="muted small">노트에 풀이를 쓴 다음 모범 풀이와 비교해요.</p>${st.reveal?'':`<div id="recbox" class="recbox">${recHTML(recKey(st))}</div><div class="selfalt"><label class="rfile">📷 노트에 푼 풀이를 사진으로 올리기<input type="file" accept="image/*" capture="environment" data-notepic hidden></label>${st.pic&&st.pic[st.j]?`<img class="notepic" src="${st.pic[st.j]}" alt="내 노트 사진">`:''}<textarea id="selftxt" rows="3" placeholder="또는 풀이를 글로 써 보세요 (10글자 이상)">${esc((st.txt&&st.txt[st.j])||'')}</textarea><p class="muted small" style="margin:4px 0 0">녹음 · 사진 · 글 중 하나를 남기면 모범 풀이를 볼 수 있어요.</p></div>`}${a===null&&st.reveal?'':`<button class="btn wide" data-act="reveal">모범 풀이 보기</button>`}`;

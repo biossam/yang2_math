@@ -59,7 +59,7 @@ function hsYardPt(g){const y0=hsYardTop(g);let x=6+Math.random()*88;if(x>40&&x<6
 function hsAtticPt(){return {x:34+Math.random()*32,y:HG.ROOF,z:5}}
 function hsYardHides(g){return hsSpecItems('yard').filter(q=>HS_HIDE.includes(q.k)).map(q=>({x:q.x+(Math.random()-.5)*q.w*.3,y:q.y-q.w*(q.k==='box'?.18:.12),z:q.z-1}))}
 function hsItemsHTML(g){let s=hsSpecItems('attic').concat(hsSpecItems('yard').map(q=>Object.assign(q,{yd:1}))).map(q=>`<div class="hsi" data-hsroom="${q.yd?-2:-1}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${q.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`).join('');g.cells.forEach(c=>{if(!c.r)return;c.r.items.forEach(it=>{const q=hsItemGeo(c,it);if(!q)return;
-  s+=`<div class="hsi" data-hsroom="${c.r.id}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${it.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`})});return s}
+  s+=`<div class="hsi" data-hsroom="${c.r.id}" data-hsit="${c.k}:${it.id}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${it.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`})});return s}
 function hsZonesHTML(g){const R=rmS();const all=rmAll();const n=id=>all.filter(i=>rmHomeOf(i)===id).length;const y0=hsYardTop(g);
   return `<div class="hszone" data-hsroom="-1" style="left:16%;top:${hsPct(g,10)}%;width:68%;height:${hsPct(g,HG.ROOF-10)}%"></div>`+
    `<div class="hszone" data-hsroom="-2" style="left:0;top:${hsPct(g,y0)}%;width:100%;height:${hsPct(g,g.T-y0)}%"></div>`+
@@ -81,6 +81,7 @@ function hsCellOf(el){return HS.g&&HS.g.cells[+el.dataset.hscell]}
 function hsSpots(c,dog){if(!c||!c.r)return [];const o=[];const ar=4/3;c.r.items.forEach(it=>{const I=RM_ITEMS[it.k];if(!I)return;(RM_SPOTS[it.k]||[]).forEach(sp=>{const fx=it.f?(60-sp[0])/60:sp[0]/60;const cx=it.x+(fx-.5)*I.w,cy=it.y-(1-sp[1]/60)*I.w*ar;const q=hsItemGeo(c,it);
   if(dog&&(I.p==='wall'||sp[1]<30))return;o.push({x:c.x0+cx/100*c.w,y:c.y0+cy/100*c.h,z:q.z+sp[3],pose:sp[2]})})});return o}
 function hsHides(c,dog){if(!c||!c.r)return [];const ar=4/3;return c.r.items.filter(it=>{const I=RM_ITEMS[it.k];return I&&I.p!=='wall'&&(dog?HS_HIDE_D:HS_HIDE).includes(it.k)}).map(it=>{const I=RM_ITEMS[it.k];const q=hsItemGeo(c,it);
+  if(it.k==='wardrobe')return {x:q.x+(it.f?1:-1)*q.w*.24,y:c.y0+(it.y-I.w*ar*.21)/100*c.h,z:q.z-1,wd:`#hsscene .hsi[data-hsit="${c.k}:${it.id}"]`};
   const peek=it.k==='box'?.18:.12;return {x:q.x+(Math.random()-.5)*q.w*.35,y:c.y0+(it.y-I.w*ar*peek)/100*c.h,z:q.z-1}})}
 function hsPlace(el,p,dur){const g=HS.g;el.style.transition=dur?`left ${dur}s linear, top ${dur}s linear`:'none';el.style.left=p.x+'%';el.style.top=hsPct(g,p.y)+'%';if(p.z!=null)el.style.zIndex=p.z}
 function hsGo(el,pts,then){const g=HS.g;let k=0;el.classList.add('rmwalk');rmSetPose(el,'sit');clearTimeout(el._t);
@@ -99,7 +100,7 @@ function hsShy(el){const i=+el.dataset.rmc;if(i<150)return false;let st=2;try{st
   if(!el._shy){el._shy=1;const sp=el.dataset.hscell;const h=sp==='yard'?hsYardHides(HS.g):sp==='attic'?hsAtticItems().map(q=>({x:q.x,y:HG.ROOF-q.w*.15,z:q.z-1})):hsHides(c,hsDog(el));const p=h[0]||{x:c.x0+2.5,y:c.y0+c.h*.98,z:Math.round(c.y0*4)+3};if(st===1&&!h.length){p.x=c.x0+c.w*.08}hsPlace(el,p,0);rmSetPose(el,'sit');el.classList.add('shshy')}return true}
 function hsStart(){clearInterval(HS.T);const sc=document.getElementById('hsscene');if(!sc)return;hsGeo();sc.querySelectorAll('.hsc').forEach(hsShy);
   HS.T=setInterval(()=>{const sc=document.getElementById('hsscene');if(!sc||VIEW!=='room'||!hsOn()){clearInterval(HS.T);return}if(HS.seek)return;const g=HS.g;
-    sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.75:.45))return;el.classList.remove('hshide');
+    sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.75:.45))return;el.classList.remove('hshide');if(el._wd){wdOpen(el._wd,false);el._wd=null;el.classList.remove('hswd')}
       const r=Math.random();const real=g.cells.filter(c=>c.r);const cur=hsCellOf(el);
       if(el.dataset.hscell==='yard'){const dog=hsDog(el);
         if(r<.82){const p=hsYardPt(g);hsGo(el,[p],()=>rmSetPose(el,Math.random()<.35?(dog?'lie':'stretch'):Math.random()<.5?'sleep':'sit'));return}
@@ -112,7 +113,7 @@ function hsStart(){clearInterval(HS.T);const sc=document.getElementById('hsscene
       if(r<.21){if(!hsDog(el))hsAttic(el);return}
       if(r<.27){const c0=g.cells.find(c=>c.f===0&&c.r)||cur;const pts=hsRoute(el,c0);pts.push({x:50,y:g.yb(0)-.6},{x:50,y:hsYardTop(g)+1.2},hsYardPt(g));hsGo(el,pts,()=>{el.dataset.hscell='yard';rmSetPose(el,'sit')});return}
       if(r<.45){const s=hsSpots(cur,hsDog(el));if(s.length){const p=s[Math.floor(Math.random()*s.length)];hsGo(el,[p],()=>rmSetPose(el,p.pose));return}}
-      if(r<.58){const h=hsHides(cur,hsDog(el));if(h.length){const p=h[Math.floor(Math.random()*h.length)];hsGo(el,[p],()=>{el.classList.add('hshide');rmSetPose(el,'sit')});return}}
+      if(r<.58){const h=hsHides(cur,hsDog(el));if(h.length){const p=h[Math.floor(Math.random()*h.length)];hsGo(el,[p],()=>{el.classList.add('hshide');rmSetPose(el,'sit');if(p.wd){wdOpen(p.wd,true);el._wd=p.wd;el.classList.add('hswd')}});return}}
       if(r<.68){rmSetPose(el,'sleep');return}if(r<.75){rmSetPose(el,'lie');return}
       hsGo(el,[hsFloorPt(cur)],()=>rmSetPose(el,Math.random()<.3?'stretch':'sit'))})},2600)}
 // ---------- 집 전체 숨바꼭질 ----------
@@ -121,7 +122,7 @@ function hsSeek(){const sc=document.getElementById('hsscene');if(!sc)return;cons
   for(let f=0;f<g.N-1;f++){const a=hsStairStart(g,f),b=hsStairEnd(g,f);const st={x:a.x+(b.x-a.x)*.15,y:a.y,z:0};pool.push(st);poolD.push(st)}pool=pool.sort(()=>Math.random()-.5);poolD=poolD.sort(()=>Math.random()-.5);if(!poolD.length)poolD=pool.filter(p=>!p.attic);
   HS.seek={n:cats.length,f:0};sc.classList.add('rmseeking');const cover=document.createElement('div');cover.className='rmcover';cover.innerHTML='<b>🙈 눈 감아요!</b><span>하나, 둘, 셋…</span>';sc.appendChild(cover);
   cats.forEach(el=>{clearTimeout(el._t);el.classList.remove('rmwalk','hshide','shshy')});
-  setTimeout(()=>{let nc=0,nd=0;cats.forEach((el)=>{const dog=hsDog(el);const P=dog?poolD:pool;const i=dog?nd++:nc++;const p=P[i%P.length];const q=i<P.length?p:{x:p.x+((i/P.length)|0)*3,y:p.y,z:p.z};hsPlace(el,q,0);rmSetPose(el,'sit');el.classList.add('rmhid');if(p.attic)el.classList.add('hsatt')});
+  setTimeout(()=>{let nc=0,nd=0;cats.forEach((el)=>{const dog=hsDog(el);const P=dog?poolD:pool;const i=dog?nd++:nc++;const p=P[i%P.length];const q=i<P.length?p:{x:p.x+((i/P.length)|0)*3,y:p.y,z:p.z};hsPlace(el,q,0);rmSetPose(el,'sit');el.classList.add('rmhid');if(p.wd&&i<P.length){wdOpen(p.wd,true);el.classList.add('hswd')}if(p.attic)el.classList.add('hsatt')});
     cover.innerHTML=`<b>🔍 집 안에 숨은 친구 ${cats.length}마리를 찾아 보세요!</b><span>가구 뒤, 계단 밑, 다락방과 마당까지 살펴봐요</span>`;hsBadge();setTimeout(()=>cover.classList.add('rmfade'),1700);setTimeout(()=>cover.remove(),2400)},1500)}
 function hsBadge(){const sc=document.getElementById('hsscene');if(!sc||!HS.seek)return;let b=sc.querySelector('.rmsbadge');if(!b){b=document.createElement('div');b.className='rmsbadge';sc.appendChild(b)}b.textContent=`🔍 ${HS.seek.f} / ${HS.seek.n}`}
 function hsFound(el){if(!el.classList.contains('rmhid'))return;el.classList.remove('rmhid');HS.seek.f++;const h=document.createElement('i');h.className='rmheart';h.textContent='💗';el.appendChild(h);

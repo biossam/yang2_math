@@ -6,7 +6,7 @@ await p.evaluate(()=>{S.dex={};[0,1,3].forEach((i,n)=>S.dex[i]=today()-n);const 
 await p.click('[data-shfoster="151"]');await p.waitForTimeout(300);await p.click('[data-mb="x"]');await p.waitForTimeout(300);
 console.log('ev after foster',await p.evaluate(()=>JSON.stringify(S.room.shelter.ev)));await p.screenshot({path:'/tmp/sht/c0.png'});
 // trust up so stage 2
-await p.evaluate(()=>{const c=S.room.shelter.cur;c.days[dayStr(today()-1)]=1;c.days[dayStr(today()-2)]=1;c.hearts=10;save();RM_TAB='room';go('room')});await p.waitForTimeout(1200);
+await p.evaluate(()=>{const c=S.room.shelter.cur;let d=today(),n=0;while(n<2){d--;if(!shWk(d)){c.days[dayStr(d)]=1;n++}}c.hearts=10;save();RM_TAB='room';go('room')});await p.waitForTimeout(1200);
 await p.screenshot({path:'/tmp/sht/c1.png'});
 await p.evaluate(()=>{clearInterval(RM_T);document.querySelectorAll('#rmscene .rmc').forEach(e=>{e.style.transition='none';e.classList.remove('rmwalk')})});await p.waitForTimeout(200);await p.click('#rmscene .rmc[data-rmc="151"]',{force:true});await p.waitForTimeout(400);await p.screenshot({path:'/tmp/sht/c2.png'});
 await p.click('[data-mb="0"]');await p.waitForTimeout(3600);await (await p.$('#rmscene')).screenshot({path:'/tmp/sht/c3.png'});await p.waitForTimeout(4000);

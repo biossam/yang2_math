@@ -58,3 +58,5 @@
 .hszone{position:absolute;z-index:2;cursor:pointer;border-radius:10px}
 .hszone:hover{background:rgba(255,255,255,.18)}
 .hslab.hslabsp{cursor:pointer;background:#FFFDF6;z-index:900}
+/* 옷장 안에 숨은 친구는 옷장 틈에 쏙 들어가게 조금 작게 */
+.hsc.hswd svg{transform:scale(.62);transform-origin:50% 100%}

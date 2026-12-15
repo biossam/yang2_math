@@ -1,4 +1,4 @@
-<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-15 14:27"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
+<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-15 14:34"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
 .recbox .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.recbox .rbtn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;background:#FF7563;color:#fff;cursor:pointer}
 .recbox .rbtn.stop{background:#2B2B38}.recbox .rbtn.ghost{background:transparent;color:var(--sub,#8a7f72);border:1.5px solid var(--line,#E9DCC6)}
 .recbox .rt{font-variant-numeric:tabular-nums;font-weight:800}.recbox .dot{width:10px;height:10px;border-radius:50%;background:#FF4B3A;animation:rblink 1s infinite}@keyframes rblink{50%{opacity:.2}}
@@ -77,6 +77,11 @@
 .rmpaws-l{left:2%;transform:scaleX(-1) rotate(-12deg)}.rmpaws-r{right:2%;transform:rotate(-12deg)}
 .rmesc{position:absolute;bottom:-6px;padding:0;border:0;background:none;line-height:0;cursor:pointer;z-index:5;animation:rmpop .3s ease-out}
 .rmesc-l{left:4px}.rmesc-r{right:4px}
+/* 가진 가구 버리기 */
+.rminvw{position:relative;flex:none;display:inline-flex}.rminvx{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;border:1.5px solid #E07A5F;background:#fff;color:#E07A5F;font:700 11px/1 sans-serif;cursor:pointer;padding:0}
+.rminv small.rmhint{flex:none;white-space:nowrap;font-size:11px}
+/* 옷장: 친구가 숨으면 문이 열려요 */
+.rmi .wd-o,.hsi .wd-o{display:none}.rmi.wdopen .wd-o,.hsi.wdopen .wd-o{display:inline}.rmi.wdopen .wd-c,.hsi.wdopen .wd-c{display:none}
 #modal{z-index:10060!important}
 .rmbtn.party{background:#E6EEFF;border-color:#8FB0F5;color:#2F4FA0}
 .ptcard{background:#fff;border:2px solid #E5DCCF;border-radius:16px;padding:4px 14px 12px}
@@ -245,6 +250,8 @@
 .hszone{position:absolute;z-index:2;cursor:pointer;border-radius:10px}
 .hszone:hover{background:rgba(255,255,255,.18)}
 .hslab.hslabsp{cursor:pointer;background:#FFFDF6;z-index:900}
+/* 옷장 안에 숨은 친구는 옷장 틈에 쏙 들어가게 조금 작게 */
+.hsc.hswd svg{transform:scale(.62);transform-origin:50% 100%}
 .grades.g6{grid-template-columns:repeat(6,1fr);gap:6px}.grades.g6 .gbtn{padding:9px 2px}.grades.g6 .gbtn b{font-size:16px}
 @media(max-width:460px){.grades.g6{grid-template-columns:repeat(3,1fr)}}
 .qfig,.cpic{display:flex;justify-content:center;align-items:center;margin:10px 0 14px;padding:10px;background:#FFFDF7;border:2px solid var(--line);border-radius:16px;overflow-x:auto}
@@ -289,6 +296,8 @@
 .mhoutc{position:absolute!important;right:44px;top:-14px}
 .pawtrail{position:absolute;right:8px;top:-20px;font-size:11px;opacity:.5;letter-spacing:4px;transform:rotate(-14deg);pointer-events:none}
 .pawtrail i{font-style:normal;display:inline-block;transform:translateY(-5px)}
+/* 1학년 모양 보기 그림 */
+.optfig{display:inline-flex;align-items:center;margin-right:6px}.optfig svg{width:40px;height:40px}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="ko">
@@ -703,6 +712,12 @@ function figShapesRow(list){// list of 'box','cyl','ball'
    cyl:`<path d="M8 14v34a17 6 0 0 0 34 0V14" fill="#7CD7C2" stroke="${INK}" stroke-width="1.8"/><ellipse cx="25" cy="14" rx="17" ry="6" fill="#B5EADD" stroke="${INK}" stroke-width="1.8"/>`,
    ball:`<circle cx="26" cy="31" r="21" fill="#8FB0F5" stroke="${INK}" stroke-width="1.8"/><path d="M12 24q14 8 28 0" stroke="#fff" stroke-width="2" fill="none"/>`};
   return SV(list.length*58,58,list.map((k,i)=>`<g transform="translate(${i*58},2)">${d[k]}</g>`).join(''))}
+// 1학년 모양 보기: 글자만 있던 보기에 모양 그림을 함께 보여 줘요 (상자·둥근기둥·공, □·△·○)
+function optFig(o){o=String(o).trim();const m=o.match(/^(상자|둥근기둥|공|□|△|○) 모양$/);if(!m)return '';const k={상자:'box',둥근기둥:'cyl',공:'ball'}[m[1]];
+  if(k)return `<span class="optfig">${figShapesRow([k])}</span>`;const n={'□':4,'△':3,'○':0}[m[1]];return `<span class="optfig">${n===4?SV(110,110,`<rect x="12" y="12" width="86" height="86" rx="3" fill="#FFC9A8" stroke="${INK}" stroke-width="3"/>`):figPoly(n,n?'#B5EADD':'#FFE08A')}</span>`}
+// 길이 비교: 왼쪽 끝을 맞춘 두 리본(막대)
+function figRibbons(x,a,y,b,word){const u=24,L=64,W=L+Math.max(a,b)*u+14;const row=(nm,n,yy,col)=>`<text x="${L-8}" y="${yy+15}" text-anchor="end" font-size="13" font-weight="700" fill="${INK}">${nm}</text>`+[...Array(n)].map((_,i)=>`<rect x="${L+i*u}" y="${yy}" width="${u}" height="20" fill="${col}" stroke="${INK}" stroke-width="1.4"/>`).join('');
+  return SV(W,72,`<path d="M${L} 4V68" stroke="#E07A5F" stroke-width="2" stroke-dasharray="4 3"/>`+row(x,a,10,'#FFB3C7')+row(y,b,42,'#9FD8F5'))}
 function figCubes(layers){// layers: 위에서 본 각 칸의 층 수 배열 (한 줄)
   let t='';const s=22;layers.forEach((h,i)=>{for(let k=0;k<h;k++){const x=8+i*s,y=90-(k+1)*s;t+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${PAL[(i+k)%6]}" stroke="${INK}" stroke-width="1.6"/>`}});return SV(layers.length*s+16,96,t)}
 // 숫자·분수 뒤 조사 고치기: 3을/2를, 1로/3으로, {{1§3}}을(3분의 1) …
@@ -794,7 +809,7 @@ Object.assign(GEN,{
  n12a(){const a=ri(0,8),b=ri(0,9-a);return Math.random()<.5?sa(1,`${a} + ${b} = ?`,a+b,`${a}에 ${b}를 더하면 ${a+b}`):mc(1,`${a} + ${b} = ?`,String(a+b),numDs(a+b).map(String),`${a} + ${b} = ${a+b}`)},
  n12b(){const a=ri(1,9),b=ri(0,a);return Math.random()<.5?sa(1,`${a} − ${b} = ?`,a-b,`${a}에서 ${b}를 빼면 ${a-b}`):mc(1,`${a} − ${b} = ?`,String(a-b),numDs(a-b).map(String),`${a} − ${b} = ${a-b}`)},
  n12c(){const n=ri(2,9),a=ri(1,n-1);const [it,u]=pick(ITEMS);return sa(1,`${it} ${n}${josa(u,'을','를')} 두 사람이 나누었어요. 한 사람이 ${a}${josa(u,'을','를')} 가지면 다른 사람은 몇 ${u}?`,n-a,`${n}은 ${a}와 ${n-a}로 가를 수 있어요.`)},
- g12a(){const [x,y]=shuffle(NAMES).slice(0,2);const a=ri(3,9);let b=ri(3,9);if(b===a)b=a+1;const T=pick([['리본','칸','더 긴','더 짧은'],['막대','칸','더 긴','더 짧은']]);const long=Math.random()<.5;const w=long?(a>b?x:y):(a<b?x:y);const tn=T[0],tE=josa(tn,'은','는'),tI=josa(tn,'이','가');return mc(1,`${x}의 ${tE} ${a}${T[1]}, ${y}의 ${tE} ${b}${T[1]} 길이예요. 끝을 맞추었을 때 ${long?T[2]:T[3]} ${tE} 누구의 것일까요?`,w,[w===x?y:x,'둘이 같아요'],`${a}칸과 ${b}칸을 비교하면 ${w}의 ${tI} ${long?'더 길어요':'더 짧아요'}.`)},
+ g12a(){const [x,y]=shuffle(NAMES).slice(0,2);const a=ri(3,9);let b=ri(3,9);if(b===a)b=a+1;const T=pick([['리본','칸','더 긴','더 짧은'],['막대','칸','더 긴','더 짧은']]);const long=Math.random()<.5;const w=long?(a>b?x:y):(a<b?x:y);const tn=T[0],tE=josa(tn,'은','는'),tI=josa(tn,'이','가');return fig(mc(1,`${x}의 ${tE} ${a}${T[1]}, ${y}의 ${tE} ${b}${T[1]} 길이예요. 끝을 맞추었을 때 ${long?T[2]:T[3]} ${tE} 누구의 것일까요?`,w,[w===x?y:x,'둘이 같아요'],`${a}칸과 ${b}칸을 비교하면 ${w}의 ${tI} ${long?'더 길어요':'더 짧아요'}.`),figRibbons(x,a,y,b))},
  n13a(){const t=ri(1,4),o=ri(0,9);const v=t*10+o;return fig(mcn(1,`10개씩 묶음 ${t}개와 낱개 ${o}개는 얼마일까요?`,v,`10개씩 묶음 ${t}개 → ${t*10}, 낱개 ${o}개 → ${v}`,[o*10+t,t+o].filter(x=>x>0&&x!==v)),figTens(t,o))},
  n13b(){const a=ri(11,49);let b=ri(11,49);if(b===a)b=a+1;if(Math.random()<.5){const lo=Math.min(a,b),hi=Math.max(a,b);if(hi-lo<2)return mc(1,`${lo}보다 1 큰 수는?`,String(lo+1),numDs(lo+1).map(String),`${lo} 다음 수는 ${lo+1}`);const v=ri(lo+1,hi-1);return mc(1,`${lo}과 ${hi} 사이에 있는 수는?`,String(v),[lo,hi,hi+1,lo-1].map(String),`${lo}보다 크고 ${hi}보다 작은 수 중 하나는 ${v}`)}return mc(1,`${a}과 ${b} 중 더 큰 수는?`,String(Math.max(a,b)),[String(Math.min(a,b)),'같아요'],`10개씩 묶음의 수부터 비교해요 → ${Math.max(a,b)}`)},
  n14a(){const t=ri(5,9),o=ri(0,9);const v=t*10+o;const rd=['','','','','','오십','육십','칠십','팔십','구십'];return mc(1,`10개씩 묶음 ${t}개와 낱개 ${o}개인 수는?`,String(v),balDs(v,[o*10+t,v+10,v-10].filter(x=>x>0&&x<=100&&x!==v),1).filter(x=>x<=100).map(String),`${t*10}과 ${o} → ${v} (${rd[t]}${o?['','일','이','삼','사','오','육','칠','팔','구'][o]:''})`)},
@@ -2090,7 +2105,7 @@ function flOpts(st){st.fopt=st.fopt||{};if(st.fopt[st.j])return st.fopt[st.j];co
   return st.fopt[st.j]=shuffle(o.slice(0,4))}
 function flashHTML(st){const c=st.cards[st.j];const P=flParse(c.a),mode=flMode(c);
   let inp='';if(!st.show){
-    if(mode==='mc')inp=`<div class="opts">${flOpts(st).map((o,i)=>`<button class="opt" data-fpick="${i}"><span class="on">${"①②③④"[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div>`;
+    if(mode==='mc')inp=`<div class="opts">${flOpts(st).map((o,i)=>`<button class="opt" data-fpick="${i}"><span class="on">${"①②③④"[i]}</span>${optFig(o)}<span>${fmt(o)}</span></button>`).join('')}</div>`;
     else if(mode==='num')inp=`<div class="fin"><input id="fnum" inputmode="decimal" autocomplete="off" placeholder="숫자" value="${esc(st.fnum||'')}">${P.u?`<div class="uchips">${(st.fu=st.fu||{},st.fu[st.j]=st.fu[st.j]||flUnits(P.u)).map(u=>`<button class="uchip ${st.funit===u?'on':''}" data-funit="${esc(u)}">${esc(u)}</button>`).join('')}</div>`:''}</div><button class="btn wide" data-act="fcheck">확인하기</button>`;
     else inp=`<div class="fin"><input id="ftxt" autocomplete="off" placeholder="${P.k==='frac'?'분수는 3/4, 대분수는 2 1/3처럼 써요':'답을 써 보세요'}" value="${esc(st.ftxt||'')}"></div><button class="btn wide" data-act="fcheck">확인하기</button>`;
     inp+=`<button class="linkbtn" data-act="fdunno">모르겠어요</button>`}
@@ -2141,7 +2156,7 @@ function probsHTML(st){
   const p=st.list[st.j];if(!p)return '<p>문제를 불러오지 못했어요.</p>';
   const a=st.ans;st.shown=st.shown||{};if(!a&&!st.shown[st.j])st.shown[st.j]=Date.now();
   let ui='';
-  if(p.t==='mc')ui=`<div class="opts">${p.order.map((oi,k)=>{let cls='';if(a){if(oi===0)cls='right';else if(a.pick===oi)cls='wrong';}return `<button class="opt ${cls}" data-pick="${oi}" ${a?'disabled':''}><span class="on">${'①②③④'[k]}</span><span>${fmt(p.x[oi])}</span></button>`}).join('')}</div>`;
+  if(p.t==='mc')ui=`<div class="opts">${p.order.map((oi,k)=>{let cls='';if(a){if(oi===0)cls='right';else if(a.pick===oi)cls='wrong';}return `<button class="opt ${cls}" data-pick="${oi}" ${a?'disabled':''}><span class="on">${'①②③④'[k]}</span>${p.fig?'':optFig(p.x[oi])}<span>${fmt(p.x[oi])}</span></button>`}).join('')}</div>`;
   else if(p.t==='ox')ui=`<div class="ox">${[true,false].map(v=>{let cls='';if(a){if(v===p.x)cls='right';else if(a.pick===v)cls='wrong'}return `<button class="oxb ${cls}" data-ox="${v}" ${a?'disabled':''}>${v?'O':'X'}</button>`}).join('')}</div>`;
   else if(p.t==='sa')ui=a?`<div class="saans">내 답: <b>${esc(a.val||'(빈칸)')}</b> · 정답: <b>${fmt(String(p.x).split('|')[0])}</b></div>`:`<div class="sa"><input id="sain" inputmode="text" autocomplete="off" placeholder="답 입력 (예: 12, 3/4, 2.5)"><button class="btn" data-act="sacheck">확인</button></div>`;
   else if(p.t==='self')ui=a?'':`<p class="muted small">노트에 풀이를 쓴 다음 모범 풀이와 비교해요.</p>${st.reveal?'':`<div id="recbox" class="recbox">${recHTML(recKey(st))}</div><div class="selfalt"><label class="rfile">📷 노트에 푼 풀이를 사진으로 올리기<input type="file" accept="image/*" capture="environment" data-notepic hidden></label>${st.pic&&st.pic[st.j]?`<img class="notepic" src="${st.pic[st.j]}" alt="내 노트 사진">`:''}<textarea id="selftxt" rows="3" placeholder="또는 풀이를 글로 써 보세요 (10글자 이상)">${esc((st.txt&&st.txt[st.j])||'')}</textarea><p class="muted small" style="margin:4px 0 0">녹음 · 사진 · 글 중 하나를 남기면 모범 풀이를 볼 수 있어요.</p></div>`}${a===null&&st.reveal?'':`<button class="btn wide" data-act="reveal">모범 풀이 보기</button>`}`;
@@ -2399,15 +2414,16 @@ function roomHTML(){const R=rmS();const days=Object.keys(S.days||{}).filter(k=>S
     const sel=RM_EDIT&&RM_SEL!=null?R.items.find(x=>x.id===RM_SEL):null;
     const inv=Object.keys(RM_ITEMS).filter(k=>R.own.includes(k));
     body=`${roomsBar}${roomSceneHTML()}
-    <div class="rmbar">${RM_EDIT?`<button class="rmbtn on" data-rm="edit">✔ 다 꾸몄어요</button>${sel?`<button class="rmbtn" data-rm="flip">↔ 뒤집기</button><button class="rmbtn" data-rm="del">↩ 넣기</button>`:'<span class="rmhint">가구를 끌어서 옮기고, 눌러서 고르세요</span>'}<input class="rmrname" data-rmrname maxlength="10" value="${esc(cur.name)}" placeholder="방 이름">${R.rooms.length>1&&R.cur>0?'<button class="rmbtn" data-rmdelroom>🗑 이 방 없애기</button>':''}`:`<button class="rmbtn" data-rm="edit">🛠 방 꾸미기</button><button class="rmbtn" data-rmtab="cats">🐱 식구 고르기</button>${rmAll().length?'<button class="rmbtn cam" data-rmcam>📸 셀카</button>':''}<button class="rmbtn party" data-rmparty>👫 친구랑 놀기</button>${rmLive().length?'<button class="rmbtn seek" data-rmseek>🙈 숨바꼭질</button>':''}${Object.entries(RM_SNACK).filter(([k])=>(R.snack||{})[k]>0).map(([k,o])=>`<button class="rmbtn snack" data-rmsnack="${k}">${o.e} ${o.n} ${o.g==='toy'?'놀아 주기':'주기'} ×${R.snack[k]}</button>`).join('')||'<span class="rmhint">상점에서 간식과 놀잇감을 살 수 있어요</span>'}`}</div>
-    ${RM_EDIT?`<div class="rminv"><b>가진 가구 놓기</b>${inv.map(k=>`<button class="rminvb" data-rmadd="${k}"><svg viewBox="0 0 60 60" width="34" height="34">${RM_ITEMS[k].s}</svg><span>${RM_ITEMS[k].n}</span></button>`).join('')}</div>`:''}`;
+    <div class="rmbar">${RM_EDIT?`<button class="rmbtn on" data-rm="edit">✔ 다 꾸몄어요</button>${sel?`<button class="rmbtn" data-rm="flip">↔ 뒤집기</button><button class="rmbtn" data-rm="del">🗑 방에서 빼기</button>`:'<span class="rmhint">가구를 끌어서 옮기고, 눌러서 고르세요</span>'}${R.items.length?'<button class="rmbtn" data-rm="clear">🧹 가구 모두 빼기</button>':''}<button class="rmbtn" data-rm="reset">🎨 벽지·바닥 처음대로</button><input class="rmrname" data-rmrname maxlength="10" value="${esc(cur.name)}" placeholder="방 이름">${R.rooms.length>1&&R.cur>0?'<button class="rmbtn" data-rmdelroom>🗑 이 방 없애기</button>':''}`:`<button class="rmbtn" data-rm="edit">🛠 방 꾸미기</button><button class="rmbtn" data-rmtab="cats">🐱 식구 고르기</button>${rmAll().length?'<button class="rmbtn cam" data-rmcam>📸 셀카</button>':''}<button class="rmbtn party" data-rmparty>👫 친구랑 놀기</button>${rmLive().length?'<button class="rmbtn seek" data-rmseek>🙈 숨바꼭질</button>':''}${Object.entries(RM_SNACK).filter(([k])=>(R.snack||{})[k]>0).map(([k,o])=>`<button class="rmbtn snack" data-rmsnack="${k}">${o.e} ${o.n} ${o.g==='toy'?'놀아 주기':'주기'} ×${R.snack[k]}</button>`).join('')||'<span class="rmhint">상점에서 간식과 놀잇감을 살 수 있어요</span>'}`}</div>
+    ${RM_EDIT?`<div class="rminv"><b>가진 가구 놓기</b>${inv.map(k=>`<span class="rminvw"><button class="rminvb" data-rmadd="${k}"><svg viewBox="0 0 60 60" width="34" height="34">${RM_ITEMS[k].s}</svg><span>${RM_ITEMS[k].n}</span></button><button class="rminvx" data-rmtrash="${k}" aria-label="${RM_ITEMS[k].n} 버리기" title="버리기">✕</button></span>`).join('')}<small class="rmhint">✕를 누르면 가진 가구에서 버려요. 놓아 둔 방에서도 함께 빠져요.</small></div>`:''}`;
   }else if(RM_TAB==='shop'){
     const card=(kind,k,o)=>{const own=R.own.includes(k);const on=(kind==='wall'&&R.wall===k)||(kind==='floor'&&R.floor===k);
       const pv=kind==='item'?`<svg viewBox="0 0 60 60" width="46" height="46">${o.s}</svg>`:`<i class="rmsw" style="background:${o.css}"></i>`;
       return `<button class="rmshop ${own?'own':''} ${on?'on':''}" data-rmbuy="${kind}:${k}">${pv}<span>${o.n}</span><em>${on?'사용 중':own?(kind==='item'?'가짐 ✓':'바꾸기'):o.c?`⭐ ${o.c}`:'무료'}</em></button>`};
     body=`${roomsBar}<p class="rmhint" style="margin:0 0 6px">벽지·바닥·가구는 <b>${esc(cur.name)}</b>에 적용돼요</p><div class="rmcoin">내 포인트 <b>⭐ ${R.coins||0}</b><span>문제 세트 1개를 끝까지 풀면 ⭐1, 오늘의 15분을 끝내면 ⭐2, 평일 5일 연속이면 ⭐5</span></div>
     ${[['food','🍽 간식'],['toy','🧶 놀잇감']].map(([g,gt])=>`<h4 class="rmh">${gt} <small>(1번 쓰면 없어져요)</small></h4><div class="rmgrid">${Object.entries(RM_SNACK).filter(([k,o])=>o.g===g).map(([k,o])=>`<button class="rmshop" data-rmbuy="snack:${k}"><i class="rmemo">${o.e}</i><span>${o.n}</span><em>⭐ ${o.c}</em>${(R.snack||{})[k]?`<small class="rmhave">${R.snack[k]}개 있음</small>`:''}</button>`).join('')}</div>`).join('')}
-    <h4 class="rmh">가구</h4><div class="rmgrid">${Object.entries(RM_ITEMS).map(([k,o])=>card('item',k,o)).join('')}</div>
+    <h4 class="rmh">가구</h4><div class="rmgrid">${Object.entries(RM_ITEMS).filter(([k,o])=>o.g!=='el').map(([k,o])=>card('item',k,o)).join('')}</div>
+    <h4 class="rmh">가전</h4><div class="rmgrid">${Object.entries(RM_ITEMS).filter(([k,o])=>o.g==='el').map(([k,o])=>card('item',k,o)).join('')}</div>
     <h4 class="rmh">벽지</h4><div class="rmgrid">${Object.entries(RM_WALL).filter(([k,o])=>!o.sp).map(([k,o])=>card('wall',k,o)).join('')}</div>
     <h4 class="rmh">바닥</h4><div class="rmgrid">${Object.entries(RM_FLOOR).map(([k,o])=>card('floor',k,o)).join('')}</div>`;
   }else if(RM_TAB==='me'){body=jsTabHTML()}else if(RM_TAB==='shel'){body=shTabHTML()}else{
@@ -2431,7 +2447,8 @@ function rmDragInit(){const sc=document.getElementById('rmscene');if(!sc||!RM_ED
     const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(!moved)RM_SEL=RM_SEL===it.id?null:it.id;save();rmRender()};
     el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})})}
 document.addEventListener('click',e=>{if(RM_SEEK&&e.target.closest('#rmscene')){e.preventDefault();e.stopPropagation();const hit=[...document.querySelectorAll('#rmscene .rmc.rmhid')].find(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6});if(hit)rmFound(hit);return}
-  const t=e.target.closest('[data-rmcam],[data-rmroom],[data-rmnew],[data-rmmk],[data-rmhome],[data-rmdelroom],[data-rmseek],[data-rmsnack],[data-rm],[data-rmtab],[data-rmadd],[data-rmbuy],[data-rmc],[data-act="room"],[data-act="dexopen2"]');if(!t)return;
+  const t=e.target.closest('[data-rmcam],[data-rmroom],[data-rmnew],[data-rmmk],[data-rmhome],[data-rmdelroom],[data-rmseek],[data-rmsnack],[data-rm],[data-rmtab],[data-rmadd],[data-rmtrash],[data-rmbuy],[data-rmc],[data-act="room"],[data-act="dexopen2"]');if(!t)return;
+  if(t.dataset.rmtrash){const k=t.dataset.rmtrash,I=RM_ITEMS[k];ask('🗑',`${esc(rmJ(I.n,'을','를'))} 버릴까요?`,'가진 가구에서 없어지고, 놓아 둔 방에서도 빠져요. 다시 쓰려면 상점에서 새로 사야 해요.',[{t:'버리기',cls:'go',fn:()=>{const R2=rmS();R2.own=R2.own.filter(x=>x!==k);R2.rooms.concat(Object.values(rmSpec(R2))).forEach(r=>{r.items=r.items.filter(x=>x.k!==k)});RM_SEL=null;save();rmRender()}}]);return}
   if(t.matches('[data-act="room"]')){e.preventDefault();e.stopPropagation();closeModal();RM_TAB='room';RM_EDIT=false;go('room');return}
   if(t.matches('[data-act="dexopen2"]')){e.preventDefault();e.stopPropagation();openDex();return}
   const R=rmS();e.preventDefault();e.stopPropagation();
@@ -2449,6 +2466,8 @@ document.addEventListener('click',e=>{if(RM_SEEK&&e.target.closest('#rmscene')){
   if(t.dataset.rm==='edit'){RM_EDIT=!RM_EDIT;RM_SEL=null;return rmRender()}
   if(t.dataset.rm==='flip'){const it=R.items.find(x=>x.id===RM_SEL);if(it){it.f=it.f?0:1;save()}return rmRender()}
   if(t.dataset.rm==='del'){R.items=R.items.filter(x=>x.id!==RM_SEL);RM_SEL=null;save();return rmRender()}
+  if(t.dataset.rm==='clear'){ask('🧹',`${esc(rmCur(R).name)}의 가구를 모두 뺄까요?`,'뺀 가구는 가진 가구에 남아 있어서 언제든 다시 놓을 수 있어요.',[{t:'모두 빼기',cls:'go',fn:()=>{const R2=rmS();R2.items=[];RM_SEL=null;save();rmRender()}}]);return}
+  if(t.dataset.rm==='reset'){const c=rmCur(R),T=RM_RT[c.t]||RM_RT.room;c.wall=T.wall;c.floor=T.floor;save();toast('벽지와 바닥을 처음대로 되돌렸어요');return rmRender()}
   if(t.dataset.rmadd){const k=t.dataset.rmadd,I=RM_ITEMS[k];const id=R.nid++;R.items.push({id,k,x:50,y:I.p==='wall'?40:84,f:0});RM_SEL=id;save();toast(`${rmJ(I.n,"을","를")} 놓았어요. 끌어서 옮겨 보세요`);return rmRender()}
   if(t.dataset.rmbuy&&t.dataset.rmbuy.startsWith('snack:')){const k=t.dataset.rmbuy.slice(6),o=RM_SNACK[k];if((R.coins||0)<o.c){toast(`포인트가 ${o.c-(R.coins||0)} 더 필요해요 ⭐`);return}R.coins-=o.c;R.snack=R.snack||{};R.snack[k]=(R.snack[k]||0)+1;save();toast(`${o.e} ${o.n}을(를) 샀어요! 미니룸에서 ${o.g==='toy'?'놀아 주세요':'주세요'}`);return rmRender()}
   if(t.dataset.rmbuy){const [kind,k]=t.dataset.rmbuy.split(':');const o=kind==='item'?RM_ITEMS[k]:kind==='wall'?RM_WALL[k]:RM_FLOOR[k];
@@ -2504,12 +2523,13 @@ function rmWander(){clearInterval(RM_T);const used={};try{shPlaceAll()}catch(e){
       else{const x=6+Math.random()*86,y=64+Math.random()*31;rmMove(el,x,y,Math.round(y)+1,'sit')}})},3000)}
 function rmSeek(){const sc=document.getElementById('rmscene');if(!sc)return;const cats=[...sc.querySelectorAll('.rmc')];if(!cats.length)return;
   const R=rmS();const hides=[];R.items.forEach(it=>{const I=RM_ITEMS[it.k];if(I.p==='wall')return;
-    if(['box','plant','sofa','shelf','lamp','tower','bed','fish','desk','bathtub','washer','basket'].includes(it.k)){const sc2=document.getElementById('rmscene');const ar=sc2.clientWidth/sc2.clientHeight;
+    if(it.k==='wardrobe'){const sc2=document.getElementById('rmscene');hides.push(wdHide(it,I,sc2.clientWidth/sc2.clientHeight));return}
+    if(['box','plant','sofa','shelf','lamp','tower','bed','fish','desk','bathtub','washer','basket','dresser','table','fridge','tv','beanbag'].includes(it.k)){const sc2=document.getElementById('rmscene');const ar=sc2.clientWidth/sc2.clientHeight;
       const peekY=it.k==='box'?it.y-I.w*ar*.18:it.k==='window'?it.y-I.w*ar*.02:it.y-I.w*ar*.12;hides.push({x:it.x+(Math.random()-.5)*I.w*.4,y:peekY,z:(I.p==='wall'?1:Math.round(it.y)-1),k:it.k})}});
   const edges=[{x:3,y:82,z:3},{x:97,y:90,z:3},{x:50,y:108,z:3},{x:3,y:99,z:3},{x:97,y:72,z:3}];
   RM_SEEK={n:cats.length,f:0};sc.classList.add('rmseeking');
   const cover=document.createElement('div');cover.className='rmcover';cover.innerHTML='<b>🙈 눈 감아요!</b><span>하나, 둘, 셋…</span>';sc.appendChild(cover);
-  setTimeout(()=>{const pool=hides.sort(()=>Math.random()-.5);const dogs=cats.filter(rmIsDog);const esc=dogs.length&&Math.random()<.7?dogs[Math.floor(Math.random()*dogs.length)]:null;let pi=0;cats.forEach((el)=>{if(el===esc){rmEscape(sc,el);return}const i=pi++;const h=pool[i]||edges[(i-pool.length)%edges.length];el.style.transition='none';rmSetPose(el,'sit');el.classList.remove('rmwalk');el.style.left=h.x+'%';el.style.top=h.y+'%';el.style.zIndex=h.z;el.classList.add('rmhid')});
+  setTimeout(()=>{const pool=hides.sort(()=>Math.random()-.5);const dogs=cats.filter(rmIsDog);const esc=dogs.length&&Math.random()<.7?dogs[Math.floor(Math.random()*dogs.length)]:null;let pi=0;cats.forEach((el)=>{if(el===esc){rmEscape(sc,el);return}const i=pi++;const h=pool[i]||edges[(i-pool.length)%edges.length];el.style.transition='none';rmSetPose(el,'sit');el.classList.remove('rmwalk');el.style.left=h.x+'%';el.style.top=h.y+'%';el.style.zIndex=h.z;el.classList.add('rmhid');if(h.k==='wardrobe')wdOpen(`#rmscene .rmi[data-rmi="${h.id}"]`,true)});
     cover.innerHTML=`<b>🔍 숨은 친구 ${cats.length}마리를 찾아 보세요!</b><span>${esc?'🐾 발자국을 따라가 봐요 — 방을 탈출한 친구가 있어요!':'가구 뒤, 상자 안, 방 구석을 살펴봐요'}</span>`;rmSeekBadge();setTimeout(()=>cover.classList.add('rmfade'),1600);setTimeout(()=>cover.remove(),2300)},1500)}
 // 강아지 방 탈출: 미니룸 밖(아래 버튼 줄 근처)에 숨고, 방 가장자리에 발자국을 남겨요
 function rmEscape(sc,el){el.classList.add('rmhid','rmgone');el.style.display='none';const side=Math.random()<.5?'l':'r';
@@ -3086,7 +3106,7 @@ function hsYardPt(g){const y0=hsYardTop(g);let x=6+Math.random()*88;if(x>40&&x<6
 function hsAtticPt(){return {x:34+Math.random()*32,y:HG.ROOF,z:5}}
 function hsYardHides(g){return hsSpecItems('yard').filter(q=>HS_HIDE.includes(q.k)).map(q=>({x:q.x+(Math.random()-.5)*q.w*.3,y:q.y-q.w*(q.k==='box'?.18:.12),z:q.z-1}))}
 function hsItemsHTML(g){let s=hsSpecItems('attic').concat(hsSpecItems('yard').map(q=>Object.assign(q,{yd:1}))).map(q=>`<div class="hsi" data-hsroom="${q.yd?-2:-1}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${q.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`).join('');g.cells.forEach(c=>{if(!c.r)return;c.r.items.forEach(it=>{const q=hsItemGeo(c,it);if(!q)return;
-  s+=`<div class="hsi" data-hsroom="${c.r.id}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${it.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`})});return s}
+  s+=`<div class="hsi" data-hsroom="${c.r.id}" data-hsit="${c.k}:${it.id}" style="left:${q.x}%;top:${hsPct(g,q.y)}%;width:${q.w}%;z-index:${q.z};transform:translate(-50%,-100%) scaleX(${it.f?-1:1})"><svg viewBox="0 0 60 60" width="100%">${q.I.s}</svg></div>`})});return s}
 function hsZonesHTML(g){const R=rmS();const all=rmAll();const n=id=>all.filter(i=>rmHomeOf(i)===id).length;const y0=hsYardTop(g);
   return `<div class="hszone" data-hsroom="-1" style="left:16%;top:${hsPct(g,10)}%;width:68%;height:${hsPct(g,HG.ROOF-10)}%"></div>`+
    `<div class="hszone" data-hsroom="-2" style="left:0;top:${hsPct(g,y0)}%;width:100%;height:${hsPct(g,g.T-y0)}%"></div>`+
@@ -3108,6 +3128,7 @@ function hsCellOf(el){return HS.g&&HS.g.cells[+el.dataset.hscell]}
 function hsSpots(c,dog){if(!c||!c.r)return [];const o=[];const ar=4/3;c.r.items.forEach(it=>{const I=RM_ITEMS[it.k];if(!I)return;(RM_SPOTS[it.k]||[]).forEach(sp=>{const fx=it.f?(60-sp[0])/60:sp[0]/60;const cx=it.x+(fx-.5)*I.w,cy=it.y-(1-sp[1]/60)*I.w*ar;const q=hsItemGeo(c,it);
   if(dog&&(I.p==='wall'||sp[1]<30))return;o.push({x:c.x0+cx/100*c.w,y:c.y0+cy/100*c.h,z:q.z+sp[3],pose:sp[2]})})});return o}
 function hsHides(c,dog){if(!c||!c.r)return [];const ar=4/3;return c.r.items.filter(it=>{const I=RM_ITEMS[it.k];return I&&I.p!=='wall'&&(dog?HS_HIDE_D:HS_HIDE).includes(it.k)}).map(it=>{const I=RM_ITEMS[it.k];const q=hsItemGeo(c,it);
+  if(it.k==='wardrobe')return {x:q.x+(it.f?1:-1)*q.w*.24,y:c.y0+(it.y-I.w*ar*.21)/100*c.h,z:q.z-1,wd:`#hsscene .hsi[data-hsit="${c.k}:${it.id}"]`};
   const peek=it.k==='box'?.18:.12;return {x:q.x+(Math.random()-.5)*q.w*.35,y:c.y0+(it.y-I.w*ar*peek)/100*c.h,z:q.z-1}})}
 function hsPlace(el,p,dur){const g=HS.g;el.style.transition=dur?`left ${dur}s linear, top ${dur}s linear`:'none';el.style.left=p.x+'%';el.style.top=hsPct(g,p.y)+'%';if(p.z!=null)el.style.zIndex=p.z}
 function hsGo(el,pts,then){const g=HS.g;let k=0;el.classList.add('rmwalk');rmSetPose(el,'sit');clearTimeout(el._t);
@@ -3126,7 +3147,7 @@ function hsShy(el){const i=+el.dataset.rmc;if(i<150)return false;let st=2;try{st
   if(!el._shy){el._shy=1;const sp=el.dataset.hscell;const h=sp==='yard'?hsYardHides(HS.g):sp==='attic'?hsAtticItems().map(q=>({x:q.x,y:HG.ROOF-q.w*.15,z:q.z-1})):hsHides(c,hsDog(el));const p=h[0]||{x:c.x0+2.5,y:c.y0+c.h*.98,z:Math.round(c.y0*4)+3};if(st===1&&!h.length){p.x=c.x0+c.w*.08}hsPlace(el,p,0);rmSetPose(el,'sit');el.classList.add('shshy')}return true}
 function hsStart(){clearInterval(HS.T);const sc=document.getElementById('hsscene');if(!sc)return;hsGeo();sc.querySelectorAll('.hsc').forEach(hsShy);
   HS.T=setInterval(()=>{const sc=document.getElementById('hsscene');if(!sc||VIEW!=='room'||!hsOn()){clearInterval(HS.T);return}if(HS.seek)return;const g=HS.g;
-    sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.75:.45))return;el.classList.remove('hshide');
+    sc.querySelectorAll('.hsc').forEach(el=>{if(hsShy(el)||el.classList.contains('rmwalk'))return;if(Math.random()<(el._pose==='sleep'?.75:.45))return;el.classList.remove('hshide');if(el._wd){wdOpen(el._wd,false);el._wd=null;el.classList.remove('hswd')}
       const r=Math.random();const real=g.cells.filter(c=>c.r);const cur=hsCellOf(el);
       if(el.dataset.hscell==='yard'){const dog=hsDog(el);
         if(r<.82){const p=hsYardPt(g);hsGo(el,[p],()=>rmSetPose(el,Math.random()<.35?(dog?'lie':'stretch'):Math.random()<.5?'sleep':'sit'));return}
@@ -3139,7 +3160,7 @@ function hsStart(){clearInterval(HS.T);const sc=document.getElementById('hsscene
       if(r<.21){if(!hsDog(el))hsAttic(el);return}
       if(r<.27){const c0=g.cells.find(c=>c.f===0&&c.r)||cur;const pts=hsRoute(el,c0);pts.push({x:50,y:g.yb(0)-.6},{x:50,y:hsYardTop(g)+1.2},hsYardPt(g));hsGo(el,pts,()=>{el.dataset.hscell='yard';rmSetPose(el,'sit')});return}
       if(r<.45){const s=hsSpots(cur,hsDog(el));if(s.length){const p=s[Math.floor(Math.random()*s.length)];hsGo(el,[p],()=>rmSetPose(el,p.pose));return}}
-      if(r<.58){const h=hsHides(cur,hsDog(el));if(h.length){const p=h[Math.floor(Math.random()*h.length)];hsGo(el,[p],()=>{el.classList.add('hshide');rmSetPose(el,'sit')});return}}
+      if(r<.58){const h=hsHides(cur,hsDog(el));if(h.length){const p=h[Math.floor(Math.random()*h.length)];hsGo(el,[p],()=>{el.classList.add('hshide');rmSetPose(el,'sit');if(p.wd){wdOpen(p.wd,true);el._wd=p.wd;el.classList.add('hswd')}});return}}
       if(r<.68){rmSetPose(el,'sleep');return}if(r<.75){rmSetPose(el,'lie');return}
       hsGo(el,[hsFloorPt(cur)],()=>rmSetPose(el,Math.random()<.3?'stretch':'sit'))})},2600)}
 // ---------- 집 전체 숨바꼭질 ----------
@@ -3148,7 +3169,7 @@ function hsSeek(){const sc=document.getElementById('hsscene');if(!sc)return;cons
   for(let f=0;f<g.N-1;f++){const a=hsStairStart(g,f),b=hsStairEnd(g,f);const st={x:a.x+(b.x-a.x)*.15,y:a.y,z:0};pool.push(st);poolD.push(st)}pool=pool.sort(()=>Math.random()-.5);poolD=poolD.sort(()=>Math.random()-.5);if(!poolD.length)poolD=pool.filter(p=>!p.attic);
   HS.seek={n:cats.length,f:0};sc.classList.add('rmseeking');const cover=document.createElement('div');cover.className='rmcover';cover.innerHTML='<b>🙈 눈 감아요!</b><span>하나, 둘, 셋…</span>';sc.appendChild(cover);
   cats.forEach(el=>{clearTimeout(el._t);el.classList.remove('rmwalk','hshide','shshy')});
-  setTimeout(()=>{let nc=0,nd=0;cats.forEach((el)=>{const dog=hsDog(el);const P=dog?poolD:pool;const i=dog?nd++:nc++;const p=P[i%P.length];const q=i<P.length?p:{x:p.x+((i/P.length)|0)*3,y:p.y,z:p.z};hsPlace(el,q,0);rmSetPose(el,'sit');el.classList.add('rmhid');if(p.attic)el.classList.add('hsatt')});
+  setTimeout(()=>{let nc=0,nd=0;cats.forEach((el)=>{const dog=hsDog(el);const P=dog?poolD:pool;const i=dog?nd++:nc++;const p=P[i%P.length];const q=i<P.length?p:{x:p.x+((i/P.length)|0)*3,y:p.y,z:p.z};hsPlace(el,q,0);rmSetPose(el,'sit');el.classList.add('rmhid');if(p.wd&&i<P.length){wdOpen(p.wd,true);el.classList.add('hswd')}if(p.attic)el.classList.add('hsatt')});
     cover.innerHTML=`<b>🔍 집 안에 숨은 친구 ${cats.length}마리를 찾아 보세요!</b><span>가구 뒤, 계단 밑, 다락방과 마당까지 살펴봐요</span>`;hsBadge();setTimeout(()=>cover.classList.add('rmfade'),1700);setTimeout(()=>cover.remove(),2400)},1500)}
 function hsBadge(){const sc=document.getElementById('hsscene');if(!sc||!HS.seek)return;let b=sc.querySelector('.rmsbadge');if(!b){b=document.createElement('div');b.className='rmsbadge';sc.appendChild(b)}b.textContent=`🔍 ${HS.seek.f} / ${HS.seek.n}`}
 function hsFound(el){if(!el.classList.contains('rmhid'))return;el.classList.remove('rmhid');HS.seek.f++;const h=document.createElement('i');h.className='rmheart';h.textContent='💗';el.appendChild(h);
@@ -3171,6 +3192,37 @@ roomHTML=function(){let s=_hsRoomHTML0.apply(this,arguments);try{if(RM_TAB!=='ro
   let lt='';try{lt=aoLetterHTML()}catch(e){}return s.slice(0,i)+hsToggleHTML(false)+lt+s.slice(i)}catch(e){console.warn('house',e);return s}};
 const _hsWander0=rmWander;
 rmWander=function(){if(hsOn()&&document.getElementById('hsscene')){clearInterval(RM_T);hsStart();return}clearInterval(HS.T);return _hsWander0.apply(this,arguments)};
+
+// ===== FURNI: 새 가구 · 가전 · 옷장 숨기 =====
+// 옷장은 친구가 숨으면 문 한쪽이 열리고, 열린 틈으로 친구가 살짝 보여요.
+// g:'el' 은 가전이에요(상점에서 따로 묶어 보여 줘요).
+(function(){const O=RM_OL;
+Object.assign(RM_ITEMS,{
+ wardrobe:{n:'옷장',c:3,p:'floor',w:22,s:`<path d="M12 56v2.5M48 56v2.5" stroke="${O}" stroke-width="2.4"/>
+  <g class="wd-c"><rect x="6" y="3" width="48" height="53" rx="3" fill="#C98E62" stroke="${O}" stroke-width="2"/><path d="M6 50h48" stroke="${O}" stroke-width="1.6"/><rect x="9" y="6" width="20.5" height="42" rx="2" fill="#E3B386" stroke="${O}" stroke-width="1.6"/><rect x="30.5" y="6" width="20.5" height="42" rx="2" fill="#E3B386" stroke="${O}" stroke-width="1.6"/><circle cx="26.5" cy="27" r="1.6" fill="${O}"/><circle cx="33.5" cy="27" r="1.6" fill="${O}"/><path d="M13 12h12M35 12h12" stroke="#F3D2B0" stroke-width="2" stroke-linecap="round"/></g>
+  <g class="wd-o"><path d="M6 6a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v47a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM9 6v42h21.5V6z" fill="#C98E62" fill-rule="evenodd" stroke="${O}" stroke-width="2"/><rect x="9" y="6" width="21.5" height="42" fill="rgba(74,59,52,.22)"/><path d="M6 50h48" stroke="${O}" stroke-width="1.6"/><path d="M10 10h20" stroke="${O}" stroke-width="1.4"/><path d="M13 10l-2 9h7l-2-9M23 10l-2 11h8l-2-11" fill="#FFB8C6" stroke="${O}" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M9 6L2 9.5V51.5L9 48Z" fill="#E3B386" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.2" cy="27" r="1.2" fill="${O}"/><rect x="30.5" y="6" width="20.5" height="42" rx="2" fill="#E3B386" stroke="${O}" stroke-width="1.6"/><circle cx="33.5" cy="27" r="1.6" fill="${O}"/></g>`},
+ dresser:{n:'서랍장',c:2,p:'floor',w:20,s:`<rect x="6" y="22" width="48" height="32" rx="3" fill="#F4C9A0" stroke="${O}" stroke-width="2"/>${[26,36,46].map(y=>`<rect x="10" y="${y-1}" width="40" height="8" rx="2" fill="#FFE3C7" stroke="${O}" stroke-width="1.4"/><circle cx="30" cy="${y+3}" r="1.5" fill="${O}"/>`).join('')}<path d="M10 54v3M50 54v3" stroke="${O}" stroke-width="2.4"/><path d="M38 22c0-5 6-5 6 0" fill="#7CD7C2" stroke="${O}" stroke-width="1.4"/><rect x="14" y="15" width="10" height="7" rx="1.5" fill="#CFEFFF" stroke="${O}" stroke-width="1.4"/>`},
+ chair:{n:'의자',c:1,p:'floor',w:12,s:`<rect x="16" y="8" width="28" height="22" rx="5" fill="#7CD7C2" stroke="${O}" stroke-width="2"/><rect x="12" y="30" width="36" height="8" rx="3" fill="#B5EADD" stroke="${O}" stroke-width="2"/><path d="M16 38v18M44 38v18" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/>`},
+ table:{n:'식탁',c:2,p:'floor',w:28,s:`<rect x="4" y="26" width="52" height="7" rx="3" fill="#E8BE86" stroke="${O}" stroke-width="2"/><path d="M10 33v22M50 33v22" stroke="${O}" stroke-width="3" stroke-linecap="round"/><path d="M10 33v22M50 33v22" stroke="#D9A86A" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="22" cy="24" rx="6" ry="2.4" fill="#fff" stroke="${O}" stroke-width="1.3"/><path d="M36 25v-7h6v7" fill="#FFB8C6" stroke="${O}" stroke-width="1.3"/>`},
+ beanbag:{n:'빈백 소파',c:2,p:'floor',w:18,s:`<path d="M8 52c-4-14 4-30 22-32 18 2 26 18 22 32z" fill="#FFD66B" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M16 40c8 5 20 5 28 0" stroke="#F3B93E" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+ hammock:{n:'고양이 해먹',c:3,p:'floor',w:20,s:`<path d="M8 56V14M52 56V14" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/><path d="M8 56V14M52 56V14" stroke="#E8D5B5" stroke-width="1.2" stroke-linecap="round"/><path d="M4 56h12M44 56h12" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/><path d="M8 20c6 18 38 18 44 0" fill="#FFB8C6" stroke="${O}" stroke-width="2"/><path d="M14 26c8 8 24 8 32 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>`},
+ tv:{n:'TV',c:3,p:'floor',w:24,g:'el',s:`<rect x="12" y="44" width="36" height="12" rx="2" fill="#D9A86A" stroke="${O}" stroke-width="2"/><path d="M30 38v6" stroke="${O}" stroke-width="2.6"/><rect x="4" y="8" width="52" height="32" rx="3" fill="#3E4A5C" stroke="${O}" stroke-width="2"/><rect x="8" y="12" width="44" height="24" rx="1.5" fill="#9FD8F5"/><circle cx="22" cy="24" r="5" fill="#FFD66B"/><path d="M8 32c8-6 14-6 20-2s14 2 24-4v10H8z" fill="#8FD694"/>`},
+ fridge:{n:'냉장고',c:4,p:'floor',w:18,g:'el',s:`<rect x="10" y="2" width="40" height="55" rx="4" fill="#F4F6FA" stroke="${O}" stroke-width="2"/><path d="M10 21h40" stroke="${O}" stroke-width="1.8"/><path d="M15 9v8M15 26v14" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><circle cx="38" cy="32" r="3" fill="#FF9AB3" stroke="${O}" stroke-width="1"/><rect x="33" y="40" width="9" height="6" rx="1" fill="#FFE08A" stroke="${O}" stroke-width="1"/>`},
+ aircon:{n:'에어컨',c:3,p:'wall',w:24,g:'el',s:`<rect x="4" y="16" width="52" height="18" rx="5" fill="#F4F6FA" stroke="${O}" stroke-width="2"/><path d="M8 29h44" stroke="${O}" stroke-width="1.4"/><circle cx="48" cy="22" r="1.6" fill="#7CD7C2"/><path d="M14 38c2 3 2 6 0 9M30 38c2 3 2 6 0 9M46 38c2 3 2 6 0 9" stroke="#9FD8F5" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+ fan:{n:'선풍기',c:2,p:'floor',w:13,g:'el',s:`<circle cx="30" cy="20" r="15" fill="#E6F6FF" stroke="${O}" stroke-width="2"/><path d="M30 20c-2-8 4-12 6-8s-2 6-6 8zM30 20c8-2 12 4 8 6s-6-2-8-6zM30 20c2 8-4 12-6 8s2-6 6-8zM30 20c-8 2-12-4-8-6s6 2 8 6z" fill="#7CD7C2" stroke="${O}" stroke-width="1"/><circle cx="30" cy="20" r="2.4" fill="${O}"/><path d="M30 35v16" stroke="${O}" stroke-width="2.6"/><ellipse cx="30" cy="54" rx="10" ry="3.5" fill="#E6F6FF" stroke="${O}" stroke-width="2"/>`},
+ robot:{n:'로봇청소기',c:3,p:'floor',w:14,g:'el',s:`<ellipse cx="30" cy="48" rx="24" ry="9" fill="#5B6B8C" stroke="${O}" stroke-width="2"/><ellipse cx="30" cy="45" rx="24" ry="8" fill="#9AA8C4" stroke="${O}" stroke-width="2"/><circle cx="30" cy="43" r="3" fill="#7CD7C2" stroke="${O}" stroke-width="1"/>`},
+ microwave:{n:'전자레인지',c:2,p:'floor',w:18,g:'el',s:`<rect x="10" y="38" width="40" height="18" rx="2" fill="#E8BE86" stroke="${O}" stroke-width="2"/><rect x="6" y="14" width="48" height="24" rx="3" fill="#F4F6FA" stroke="${O}" stroke-width="2"/><rect x="10" y="18" width="30" height="16" rx="2" fill="#3E4A5C" stroke="${O}" stroke-width="1.4"/><circle cx="47" cy="22" r="2" fill="${O}"/><path d="M44 29h6M44 33h6" stroke="${O}" stroke-width="1.4"/>`}
+});
+// 올라앉는 자리 [x, y(0~60), 자세, 앞(1)/뒤(-1)]
+Object.assign(RM_SPOTS,{wardrobe:[[30,2,'sleep',1]],dresser:[[18,20,'sit',1]],chair:[[30,28,'sit',1]],table:[[30,24,'lie',1]],beanbag:[[30,26,'lie',1]],hammock:[[30,28,'sleep',1]],
+ tv:[[48,42,'sit',1]],fridge:[[30,1,'sleep',1]],fan:[[30,52,'sit',-1]],robot:[[30,42,'sit',1]],microwave:[[30,12,'sit',1]]});
+})();
+// 숨는 곳에 옷장·서랍장·식탁 밑·냉장고 옆도 넣어요 (강아지도 옷장·식탁 밑은 들어가요)
+try{HS_HIDE.push('wardrobe','dresser','table','fridge','tv','beanbag');HS_HIDE_D.push('wardrobe','table','beanbag')}catch(e){}
+// 옷장 숨기: 친구 자리와 열 옷장
+function wdHide(it,I,ar){return {x:it.x+(it.f?1:-1)*I.w*.24,y:it.y-I.w*ar*.21,z:Math.round(it.y)-1,k:'wardrobe',id:it.id}}
+function wdOpen(sel,on){document.querySelectorAll(sel).forEach(e=>e.classList.toggle('wdopen',on))}
 
 // 오프라인 QR 만들기 (QRCode for JavaScript, Kazuhiko Arase, MIT · qrcode-terminal 판)
 const QRLIB=(()=>{const M={};const req=n=>M[n.replace('./','')];
