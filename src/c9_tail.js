@@ -2,9 +2,13 @@
 const C={};CONCEPTS.forEach((c,i)=>{c.i=i;C[c.id]=c});
 const EXAMS={};for(let g=1;g<=6;g++){EXAMS[g+'-1']=g+'학년 1학기';EXAMS[g+'-2']=g+'학년 2학기'}
 const RANGES_G={};for(let g=1;g<=6;g++)RANGES_G[g]=[[g+'-1','1학기'],[g+'-2','2학기'],[g+'a',g+'학년 전체']];
-const RANGES=[].concat(...Object.values(RANGES_G));
-const gradeOfRange=r=>+String(r)[0]||1;
-const subjOf=u=>UNITS[u].g+'학년';
+EXAMS['s6-1']='6학년 1학기 사회';EXAMS['s6-2']='6학년 2학기 사회';
+// 사회는 's' 범위(s6-1, s6-2, s6a)로 따로 고른다
+const RANGES_S={6:[['s6-1','1학기'],['s6-2','2학기'],['s6a','6학년 전체']]};
+const RANGES=[].concat(...Object.values(RANGES_G),...Object.values(RANGES_S));
+const gradeOfRange=r=>+String(r).replace(/^s/,'')[0]||1;
+const subjR=r=>/^s/.test(String(r))?'soc':'math';
+const subjOf=u=>UNITS[u].g+'학년'+(UNITS[u].sj==='soc'?' 사회':'');
 const LV=['','기본','응용','도전'];
 const TY={ox:'O, X',mc:'고르기',sa:'답 쓰기',self:'말로 설명하기'};
 const INTERVAL=[0,1,2,4,7,14,30];

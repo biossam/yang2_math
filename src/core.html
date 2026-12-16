@@ -344,10 +344,10 @@ const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezone
 const dayStr=n=>new Date(n*86400000).toISOString().slice(0,10);
 function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}schedulePush()}
 const examOf=cid=>S.map[cid]||C[cid].ex;
-function inRange(cid,r=S.range){const c=C[cid];if(!c)return false;if(/a$/.test(r))return UNITS[c.u].g===+r[0];return c.ex===r}
+function inRange(cid,r=S.range){const c=C[cid];if(!c)return false;if((c.sj||'math')!==subjR(r))return false;if(/a$/.test(r))return UNITS[c.u].g===gradeOfRange(r);return c.ex===r}
 const rangeIds=()=>CONCEPTS.filter(c=>inRange(c.id)).map(c=>c.id);
 const curGrade=()=>gradeOfRange(S.range);
-const rangeName=()=>{const r=RANGES.find(r=>r[0]===S.range)||RANGES[0];return /a$/.test(r[0])?r[1]:gradeOfRange(r[0])+'학년 '+r[1]};
+const rangeName=()=>{const r=RANGES.find(r=>r[0]===S.range)||RANGES[0];const g=gradeOfRange(r[0]);if(subjR(r[0])==='soc')return /a$/.test(r[0])?g+'학년 사회 전체':g+'학년 '+r[1]+' 사회';return /a$/.test(r[0])?r[1]:g+'학년 '+r[1]};
 function cs(cid){if(!S.c[cid])S.c[cid]={box:0,due:0,blank:[],acc:null,n:0,seen:0};return S.c[cid]}
 function mastery(cid){const c=S.c[cid];if(!c||!c.seen)return null;const b=c.blank.length?c.blank.slice(-2).reduce((a,x)=>a+x,0)/c.blank.slice(-2).length/100:null;if(b==null)return c.acc==null?null:c.acc;if(c.acc==null)return b;return .5*b+.5*c.acc}
 function lvFor(m){return m==null||m<.5?1:m<.8?2:3}
@@ -616,7 +616,7 @@ function ask(icon,title,msg,btns,cancel='취소',extra=''){const el=document.get
 function closeModal(){const el=document.getElementById('modal');el.classList.remove('on');el.innerHTML=''}
 function resetAll(){const r=S.range,sp=S.sp,mp=S.map,dx=S.dex;S=fresh();S.range=r;S.sp=sp;S.map=mp;S.dex=dx||{};S.dexChecked=today()-1;save();toast('기록을 초기화했어요');go('home')}
 function gradeChips(){const g=curGrade();return `<div class="grades g6">${[1,2,3,4,5,6].map(n=>`<button class="gbtn ${g===n?'on':''}" data-grade="${n}"><b>${n}학년</b></button>`).join('')}</div>`}
-function rangeChips(){return `<div class="chips">${RANGES_G[curGrade()].map(([k,t])=>`<button class="chip ${S.range===k?'on':''}" data-range="${k}">${t}</button>`).join('')}</div>`}
+function rangeChips(){const g=curGrade(),soc=subjR(S.range)==='soc';return (RANGES_S[g]?`<div class="chips subj"><button class="chip ${soc?'':'on'}" data-subj="math">🔢 수학</button><button class="chip ${soc?'on':''}" data-subj="soc">🌏 사회</button></div>`:'')+`<div class="chips">${(soc?RANGES_S:RANGES_G)[g].map(([k,t])=>`<button class="chip ${S.range===k?'on':''}" data-range="${k}">${t}</button>`).join('')}</div>`}
 function dday(){return ''}
 
 // ===== 오늘의 3문제 =====
@@ -805,10 +805,10 @@ function flParse(a){let x=String(a).replace(/\s*\([^)]*\)\s*$/,'').trim();
 function flUnits(u){const fam=FU_FAM.find(f=>f.includes(u))||[];const o=[u];for(const v of fam.concat(['개','cm','분','°','원','명']))if(!o.includes(v)&&o.length<4)o.push(v);return shuffle(o)}
 function flNorm(t){return String(t).replace(/[x*]/gi,'×').replace(/\([^)]*\)/g,'').replace(/\.\.\./g,'…').replace(/[\s.,~·!?'"]/g,'').toLowerCase()}
 function flFrac(t){t=String(t).trim();let m=t.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);if(m)return {w:+m[1],n:+m[2],d:+m[3],v:+m[1]+ +m[2]/+m[3]};m=t.match(/^(\d+)\s*\/\s*(\d+)$/);if(m)return {w:0,n:+m[1],d:+m[2],v:+m[1]/+m[2]};m=t.match(/^\d+(\.\d+)?$/);if(m)return {w:0,n:0,d:1,v:+t,plain:true};return null}
-function flMode(c){const P=flParse(c.a);const g=+C[c.cid].u[0];if(g<=2)return 'mc';if(P.k==='text'&&/\d/.test(P.core)&&/[,=÷×:…]/.test(P.core)&&P.core.length>6)return 'mc';return P.k}
+function flMode(c){const P=flParse(c.a);const g=+C[c.cid].u[0];if(g<=2||C[c.cid].sj)return 'mc';if(P.k==='text'&&/\d/.test(P.core)&&/[,=÷×:…]/.test(P.core)&&P.core.length>6)return 'mc';return P.k}
 function flOpts(st){st.fopt=st.fopt||{};if(st.fopt[st.j])return st.fopt[st.j];const c=st.cards[st.j],P=flParse(c.a);let o;
   if(P.k==='num'){o=[c.a,...balDs(P.n,[],P.n>=200&&Number.isInteger(P.n)?10**(Math.floor(Math.log10(P.n))-1):1).map(v=>(P.u?`${cm(v)}${/^[a-zA-Z°%²³]/.test(P.u)&&P.u!=='%'&&P.u!=='°'?' ':''}${P.u}`:cm(v)))]}
-  else{const g=C[c.cid].u[0];const pool=[...new Set(Object.values(C).filter(k=>k.u[0]===g).flatMap(k=>k.fl.map(f=>f[1])).filter(a=>a!==c.a&&flParse(a).k===P.k&&flNorm(a)!==flNorm(c.a)))];o=[c.a,...shuffle(pool).slice(0,3)]}
+  else{const g=C[c.cid].u[0],sj=C[c.cid].sj||'';const pool=[...new Set(Object.values(C).filter(k=>k.u[0]===g&&(k.sj||'')===sj).flatMap(k=>k.fl.map(f=>f[1])).filter(a=>a!==c.a&&flParse(a).k===P.k&&flNorm(a)!==flNorm(c.a)))];o=[c.a,...shuffle(pool).slice(0,3)]}
   return st.fopt[st.j]=shuffle(o.slice(0,4))}
 function flashHTML(st){const c=st.cards[st.j];const P=flParse(c.a),mode=flMode(c);
   let inp='';if(!st.show){
@@ -921,6 +921,7 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('flip')){b.classList.toggle('open');return}
   if(d.go){go(d.go);return}
   if(d.grade){const g=+d.grade,o=curGrade();if(g!==o){S.rangeBy=S.rangeBy||{};S.rangeBy[o]=S.range;S.range=S.rangeBy[g]||RANGES_G[g][RANGES_G[g].length-1][0];save();toast(g+'학년으로 바꿨어요');render()}return}
+  if(d.subj){const g=curGrade();if(d.subj===subjR(S.range))return;S.subjBy=S.subjBy||{};S.subjBy[subjR(S.range)]=S.range;S.range=(d.subj==='soc'?(S.subjBy.soc&&gradeOfRange(S.subjBy.soc)===g?S.subjBy.soc:'s'+g+'a'):(S.subjBy.math&&gradeOfRange(S.subjBy.math)===g?S.subjBy.math:g+'a'));save();toast(d.subj==='soc'?'사회 공부로 바꿨어요':'수학 공부로 바꿨어요');render();return}
   if(d.unitpr){const u=d.unitpr;const cs=rangeIds().filter(id=>C[id].u===u);if(!cs.length){toast('문항이 부족해요');return}return startProbs(practiceList(shuffle(cs),10),UNITS[u].g+'학년 '+UNITS[u].t+' 10문제')}
   if(d.sp){S.sp=d.sp;S.catPick=null;save();toast(rmJ(PETW(),'으로')+' 정했어요');render();return}
   if(d.range){S.range=d.range;save();render();return}
@@ -1015,7 +1016,7 @@ document.addEventListener('change',e=>{const i=e.target.closest('[data-recfile]'
 
 // ===== ONBOARD: 처음 들어오면 학년과 함께 모을 친구 고르기 =====
 let OB={g:0,sp:''};
-function obOpen(){ask('🐾','yang2수학에 온 걸 환영해요!','몇 학년 수학을 복습할까요? 공부하면 숨어 있는 친구를 모아 양이하우스에서 함께 살 수 있어요.',[],'나중에 고를게요',
+function obOpen(){ask('🐾','yang2수학에 온 걸 환영해요!','몇 학년 공부를 복습할까요? (6학년은 사회도 있어요) 공부하면 숨어 있는 친구를 모아 양이하우스에서 함께 살 수 있어요.',[],'나중에 고를게요',
  `<div class="obg">${[1,2,3,4,5,6].map(n=>`<button class="${OB.g===n?'on':''}" data-obg="${n}">${n}학년</button>`).join('')}</div>
   <p class="obh">함께 모을 친구</p><div class="obs">${[['cat','🐱','고양이'],['dog','🐶','강아지'],['both','🐱🐶','둘 다']].map(([k,e,t])=>`<button class="${OB.sp===k?'on':''}" data-obs="${k}"><span>${e}</span>${t}</button>`).join('')}</div>
   <button class="lpbig s" data-obgo="1" ${OB.g&&OB.sp?'':'disabled'}>시작하기 ▶</button>`)}

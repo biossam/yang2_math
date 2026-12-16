@@ -1,7 +1,7 @@
 import re,datetime,sys
 D='/home/claude/nm/'
 s=open(D+'src/core.html').read()
-content=''.join(open(D+'src/'+f).read()+'\n' for f in ['c0_helpers.js','c1_g12.js','c2_g34.js','c3_g56.js','c9_tail.js'])
+content=''.join(open(D+'src/'+f).read()+'\n' for f in ['c0_helpers.js','c1_g12.js','c2_g34.js','c3_g56.js','c4_soc6.js','c9_tail.js'])
 pets=open(D+'src/pets.js').read()
 css=open(D+'minihome/room.css').read()+open(D+'minihome/party.css').read()+open(D+'minihome/jibsa.css').read()+open(D+'minihome/shelter.css').read()+open(D+'minihome/care.css').read()+open(D+'minihome/house.css').read()+open(D+'src/extra.css').read()
 js=''.join(open(D+'minihome/'+f).read()+'\n' for f in ['room.js','shelter.js','jibsa.js','breed.js','care.js','house.js','furni.js'])+open(D+'src/qr.js').read()+open(D+'minihome/party.js').read()
