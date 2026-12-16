@@ -382,7 +382,7 @@ function curStreak(){return streakInfo().n}
 // ===== 문제 고르기 =====
 function pool(cid){return C[cid].pr.map((p,i)=>Object.assign({},p,{id:cid+'-'+i,cid}))}
 for(const k in GEN){const f=GEN[k];GEN[k]=()=>{let q;for(let i=0;i<20;i++){q=f();if(q.t!=='mc'||q.x.length>=3)break}return q}}
-function genOne(cid){const g=C[cid].gen;if(!g)return null;const p=GEN[pick(g)]();return Object.assign(p,{id:cid+'-g'+Math.random().toString(36).slice(2,8),cid,gen:true})}
+function genOne(cid){const g=C[cid].gen;if(!g||!g.length)return null;const p=GEN[pick(g)]();return Object.assign(p,{id:cid+'-g'+Math.random().toString(36).slice(2,8),cid,gen:true})}
 const lastSeen=id=>S.p[id]?S.p[id].last:-99;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pickOne(cid,lv,used){
@@ -624,7 +624,7 @@ function daysLeft(){if(!S.examDate)return null;return Math.round((new Date(S.exa
 function dailyPool(){const dn=(S.daily&&S.daily.done)||{};return rangeIds().flatMap(id=>pool(id)).filter(p=>!dn[p.id])}
 const dailyToday=()=>((S.daily&&S.daily.log)||{})[dayStr(today())]||0;
 function similarTo(mid,m){const C0=C[m.cid];if(!C0)return null;
-  if(C0.gen&&Math.random()<.7){const g=genOne(m.cid);if(g)return g}
+  if(C0.gen&&C0.gen.length&&Math.random()<.7){const g=genOne(m.cid);if(g)return g}
   const dn=(S.daily&&S.daily.done)||{};const all=pool(m.cid).filter(p=>p.id!==mid&&!dn[p.id]);
   const sc=p=>(p.t===m.t?0:2)+Math.abs((p.l||1)-(m.l||1))+Math.random()*.5;
   const c=all.sort((a,b)=>sc(a)-sc(b))[0];if(c)return c;
@@ -642,7 +642,7 @@ function pickDaily0(){
   const sOK=p=>p.t!=='self'||!out.some(q=>q.t==='self');
   for(const p of left){if(out.length===3)break;if(!cids.has(p.cid)&&sOK(p)){out.push(p);cids.add(p.cid)}}
   for(const p of left){if(out.length===3)break;if(!out.includes(p)&&sOK(p))out.push(p)}
-  const g=rangeIds().filter(id=>C[id].gen);let t=0;while(out.length<3&&g.length&&t++<10){const q=genOne(pick(g));if(q)out.push(q)}
+  const g=rangeIds().filter(id=>C[id].gen&&C[id].gen.length);let t=0;while(out.length<3&&g.length&&t++<10){const q=genOne(pick(g));if(q)out.push(q)}
   return out.map(prepare);
 }
 function dailyHTML(){
