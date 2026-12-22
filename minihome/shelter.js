@@ -1,11 +1,15 @@
 
 // ===== SHELTER: 유기묘·유기견 보호소 · 임시보호 5일 · 입양 =====
-// 보호소는 도감의 친구를 모두 만난 학생에게 열려요(학년 상관없음). 한 번 열리면 계속 열려 있어요.
+// 보호소는 문제 세트로 새 친구를 수학 10마리(6학년은 사회 10마리도) 만나면 열려요. 도감을 다 채워도 열려요. 한 번 열리면 계속 열려 있어요.
 // 고양이를 고르면 고양이 6마리, 강아지를 고르면 강아지 6마리, 둘 다 고르면 3마리씩.
 function shDexFull(){try{const L=BREEDS.filter(spOK);return L.length>0&&L.every(b=>S.dex&&S.dex[b.i])}catch(e){return false}}
+const SH_NEED=10;
+const shNeedSoc=()=>{try{return !!RANGES_S[curGrade()]}catch(e){return false}};
+function shUnlockOK(){try{const m=metN();return m.math>=SH_NEED&&(!shNeedSoc()||m.soc>=SH_NEED)}catch(e){return false}}
+function shGoalHTML(){try{if(shShow())return '';const m=metN();const f=(n)=>`<b>${Math.min(n,SH_NEED)}/${SH_NEED}</b>`;return `<br><br>🐾 <b>보호소</b>까지: 수학으로 만난 새 친구 ${f(m.math)}${shNeedSoc()?` · 사회로 만난 새 친구 ${f(m.soc)}`:''}`}catch(e){return ''}}
 function shShow(){try{const H=shS();if(S.shOpen||H.cur||Object.keys(H.adopted).length)return true;
-  if(shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
-function shIntro(){ask('🏡','친구들을 모두 만났어요!',`도감을 가득 채웠어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
+  if(shUnlockOK()||shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
+function shIntro(){ask('🏡',shNeedSoc()?'수학·사회 친구를 10마리씩 만났어요!':'새 친구를 10마리 만났어요!',`열심히 공부해서 많은 친구를 만났어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
 const shWk=d=>{const w=new Date(d*86400000).getUTCDay();return w===0||w===6};
 const shIsDog=i=>i>=156;
 const shW=i=>shIsDog(i)?'강아지':'고양이';

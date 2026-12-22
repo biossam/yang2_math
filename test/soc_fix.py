@@ -2,8 +2,8 @@ import asyncio,subprocess,time,sys
 from playwright.async_api import async_playwright
 # 사회 문제를 일부러 틀리고 → 틀린 문제 고치기 → 오답노트 다시 풀기까지 오류가 없는지
 WRONG=r'''()=>{const st=RUN.steps[RUN.i];if(st.k!=='probs')return st.k;const p=st.list[st.j];
- if(p.t==='mc'){const i=p.order.findIndex(k=>k!==0);document.querySelector(`[data-pick="${i}"]`).click();return 'mc'}
- if(p.t==='ox'){document.querySelector(`[data-ox="${p.x?0:1}"]`)?.click()||[...document.querySelectorAll('[data-ox]')].find(b=>b.dataset.ox!==String(p.x))?.click();return 'ox'}
+ if(p.t==='mc'){document.querySelector('[data-pick="1"]').click();return 'mc'}
+ if(p.t==='ox'){document.querySelector(`[data-ox="${!p.x}"]`).click();return 'ox'}
  const s=document.querySelector('[data-self]');if(s){[...document.querySelectorAll('[data-self]')].pop().click();return 'self'}return 'other:'+p.t}'''
 async def run(pg,label):
     for i in range(40):

@@ -1,4 +1,4 @@
-<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-16 11:47"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
+<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-22 11:16"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
 .recbox .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.recbox .rbtn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;background:#FF7563;color:#fff;cursor:pointer}
 .recbox .rbtn.stop{background:#2B2B38}.recbox .rbtn.ghost{background:transparent;color:var(--sub,#8a7f72);border:1.5px solid var(--line,#E9DCC6)}
 .recbox .rt{font-variant-numeric:tabular-nums;font-weight:800}.recbox .dot{width:10px;height:10px;border-radius:50%;background:#FF4B3A;animation:rblink 1s infinite}@keyframes rblink{50%{opacity:.2}}
@@ -2050,7 +2050,7 @@ function catFall(el){const t=document.createElement('span');t.innerHTML=el.datas
 function catBig(b){const u=catImg(b);return u?`<img class="catph" src="${u}" alt="" data-fb='${`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="96" height="86">${bFace(b)}</svg>`}
 function dexHTML(){const dx=S.dex||{};const n=Object.keys(dx).length;
   return `<div class="dex">${BREEDS.filter(b=>spOK(b)||dx[b.i]).map(b=>dx[b.i]?`<button class="dexi on" data-dexb="${b.i}">${catImg(b)?`<img class="dexph" src="${catImg(b)}" alt="" loading="lazy" data-fb='${`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`.replace(/'/g,"&#39;")}' onerror="catFall(this)">`:`<svg viewBox="0 -2 40 36" width="44" height="40">${bFace(b)}</svg>`}<span>${esc(b.n)}</span></button>`:`<div class="dexi"><svg viewBox="0 -2 40 36" width="44" height="40" class="sil">${bFace(b)}</svg><span>???</span></div>`).join('')}</div><p class="small muted center">${n}/${BREEDS.filter(spOK).length}종 만났어요</p>`}
-function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 평일 5일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.`,[{t:'🏠 양이하우스에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
+function openDex(){const w=PETW();ask('📖',w+' 도감',`문제 세트를 끝까지 풀 때마다 숨은 ${rmJ(w,'이','가')} 나타나요. 찾으면 도감에 모여요. 평일 5일 연속 공부하면 한 마리를 선물로 받아요! 평일에 하루 쉴 때마다 도감의 친구 중 한 마리가 집을 나가요. 토·일요일은 쉬어도 괜찮아요.${typeof shGoalHTML==='function'?shGoalHTML():''}`,[{t:'🏠 양이하우스에서 친구들 보기',cls:'go',fn:()=>{RM_TAB='room';RM_EDIT=false;go('room')}}],'닫기',dexHTML())}
 let LOST_SHOWN=false;
 // 토·일요일은 학교에서 공부하지 않으니, 문제를 안 풀어도 친구가 떠나지 않아요
 const isWeekend=n=>{const w=new Date(n*86400000).getUTCDay();return w===0||w===6};
@@ -2072,8 +2072,11 @@ const CAT_TOTAL=10;
 const CAT_SLOTS=['hero','win','box','brand','daily','tail','loaf','nav','peekb','mhout','card'];const CAT_HIGH=new Set(['win','loaf','brand','hero','nav']);/* 높은 자리: 고양이만 (강아지는 못 올라가요) */let CAT_ORDER=CAT_SLOTS.slice();
 function catOrd(){const d=today();if(CAT_ORDER._d!==d||CAT_ORDER._sp!==S.sp){const sx=(S.seedX=S.seedX||Math.floor(Math.random()*1e6));const a=CAT_SLOTS.slice();let t=(d*2654435761+sx*40503)>>>0;const rnd=()=>{t=(t+0x6D2B79F5)>>>0;let x=Math.imul(t^(t>>>15),1|t);x=(x+Math.imul(x^(x>>>7),61|x))^x;return ((x^(x>>>14))>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const ci=a.indexOf('card');if(ci>=0){a.splice(ci,1);a.push('card')}if(S.sp==='dog'){const lo=a.filter(x=>!CAT_HIGH.has(x)),hi=a.filter(x=>CAT_HIGH.has(x));a.length=0;a.push(...lo,...hi)}a._d=d;a._sp=S.sp;CAT_ORDER=a}return CAT_ORDER}
 let CAT_PREV=null;
-function catSync(){const t=today();if(S.setDay!==t){S.setDay=t;S.setN=0;S.cats=[];S.catStart=t;save()}else if(S.catStart!==t){S.cats=[];S.catStart=t;save()}return Math.min(S.setN||0,CAT_TOTAL)}
-function setDone(n=1,stars=n){catSync();let got=0;if(stars>0){try{got=rmEarn(stars)}catch(e){}}if(RUN&&RUN.reward)RUN.reward.got=got;const b=S.setN||0;if(n>0){S.setN=Math.min(CAT_TOTAL,b+n);if(S.setN>b)S.setNew=S.setN-b}save();weekGift()}
+function catSync(){const t=today();if(S.setDay!==t){S.setDay=t;S.setN=0;S.cats=[];S.slotSj=[];S.catStart=t;save()}else if(S.catStart!==t){S.cats=[];S.catStart=t;save()}return Math.min(S.setN||0,CAT_TOTAL)}
+function setDone(n=1,stars=n){catSync();let got=0;if(stars>0){try{got=rmEarn(stars)}catch(e){}}if(RUN&&RUN.reward)RUN.reward.got=got;const b=S.setN||0;if(n>0){S.setN=Math.min(CAT_TOTAL,b+n);if(S.setN>b)S.setNew=S.setN-b;S.slotSj=S.slotSj||[];const sj=runSj();for(let k=b;k<S.setN;k++)S.slotSj[k]=sj}save();weekGift()}
+// 어느 과목 세트로 숨은 친구인지 기억해, 처음 만난 친구 수를 과목별로 센다(보호소 열기 조건)
+function runSj(){try{const ps=RUN&&RUN.steps.find(s=>s.k==='probs');const c=ps&&ps.list&&ps.list[0]&&C[ps.list[0].cid];return c&&c.sj==='soc'?'soc':'math'}catch(e){return 'math'}}
+function metN(){if(!S.met){S.met={math:Object.keys(S.dex||{}).length,soc:0};save()}return S.met}
 // ===== 보상 규칙: 맞힌 만큼 별, 고친 만큼 보너스, 찍기는 빼기 =====
 const FIX_CAP=10;
 function rewardSet(){const ps=RUN.steps.find(s=>s.k==='probs');if(!ps||!ps.list)return;const n=ps.list.length,t=today();
@@ -2135,11 +2138,11 @@ function placeCats(m){
   const dly=m.querySelector('.daily');if(dly)dly.insertAdjacentHTML('beforeend',hcat('daily',CAT.loaf(B('daily'),46),'dailyc'));
   const nav=document.querySelector('.topnav');if(nav){const o=nav.querySelector('.navc');if(o)o.remove();}if(nav)nav.insertAdjacentHTML('beforeend',hcat('nav',CAT.peek(B('nav'),28),'navc'));
 }
-function findCat(id,el){S.cats=S.cats||[];el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');
+function findCat(id,el){metN();S.cats=S.cats||[];el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');
   const br=B(id);S.dex=S.dex||{};const first=!S.dex[br.i];
   const already=S.cats.includes(id);
   if(!already){S.cats.push(id);el.classList.add('found')}
-  if(first)S.dex[br.i]=today();save();
+  if(first){S.dex[br.i]=today();const k=catOrd().indexOf(id);const sj=(S.slotSj||[])[k]==='soc'?'soc':'math';S.met[sj]=(S.met[sj]||0)+1}save();
   const n=S.cats.length,v=catSync();document.querySelectorAll('.catn').forEach(x=>x.textContent=n+'/'+v);document.querySelectorAll('.dexn').forEach(x=>x.textContent=Object.keys(S.dex).length);
   const pic=catBig(br);
   ask(pic,(first?'🎉 새 친구! ':'')+esc(br.n),esc(br.t)+catCredit(br)+`<br><span class="small">${already?'이미 찾은 친구예요.':n>=v?`오늘 숨은 친구 ${v}마리를 모두 찾았어요!`:`숨은 친구 ${n}/${v} 찾았어요.`}</span>`,[{t:'📖 도감 보기',cls:'go',fn:openDex}],'닫기')}
@@ -2872,12 +2875,16 @@ document.addEventListener('change',e=>{if(!CAM)return;const t=e.target;if(t.matc
 
 
 // ===== SHELTER: 유기묘·유기견 보호소 · 임시보호 5일 · 입양 =====
-// 보호소는 도감의 친구를 모두 만난 학생에게 열려요(학년 상관없음). 한 번 열리면 계속 열려 있어요.
+// 보호소는 문제 세트로 새 친구를 수학 10마리(6학년은 사회 10마리도) 만나면 열려요. 도감을 다 채워도 열려요. 한 번 열리면 계속 열려 있어요.
 // 고양이를 고르면 고양이 6마리, 강아지를 고르면 강아지 6마리, 둘 다 고르면 3마리씩.
 function shDexFull(){try{const L=BREEDS.filter(spOK);return L.length>0&&L.every(b=>S.dex&&S.dex[b.i])}catch(e){return false}}
+const SH_NEED=10;
+const shNeedSoc=()=>{try{return !!RANGES_S[curGrade()]}catch(e){return false}};
+function shUnlockOK(){try{const m=metN();return m.math>=SH_NEED&&(!shNeedSoc()||m.soc>=SH_NEED)}catch(e){return false}}
+function shGoalHTML(){try{if(shShow())return '';const m=metN();const f=(n)=>`<b>${Math.min(n,SH_NEED)}/${SH_NEED}</b>`;return `<br><br>🐾 <b>보호소</b>까지: 수학으로 만난 새 친구 ${f(m.math)}${shNeedSoc()?` · 사회로 만난 새 친구 ${f(m.soc)}`:''}`}catch(e){return ''}}
 function shShow(){try{const H=shS();if(S.shOpen||H.cur||Object.keys(H.adopted).length)return true;
-  if(shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
-function shIntro(){ask('🏡','친구들을 모두 만났어요!',`도감을 가득 채웠어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
+  if(shUnlockOK()||shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
+function shIntro(){ask('🏡',shNeedSoc()?'수학·사회 친구를 10마리씩 만났어요!':'새 친구를 10마리 만났어요!',`열심히 공부해서 많은 친구를 만났어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
 const shWk=d=>{const w=new Date(d*86400000).getUTCDay();return w===0||w===6};
 const shIsDog=i=>i>=156;
 const shW=i=>shIsDog(i)?'강아지':'고양이';
