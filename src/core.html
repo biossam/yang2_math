@@ -486,7 +486,7 @@ function render(){
   else if(VIEW==='room')m.innerHTML=roomHTML();
   else if(VIEW==='run')m.innerHTML=runHTML();
   if(VIEW!=='run')m.insertAdjacentHTML('afterbegin',topbarHTML()+'<nav class="topnav" aria-label="메뉴">'+navHTML()+'</nav>');if(VIEW==='room'&&typeof rmWander==='function'){rmWander();rmDragInit()};
-  placeCats(m);
+  placeCats(m);if(VIEW==='home'){try{if(typeof shShow==='function')shShow()}catch(e){}}
   {const v=catSync();if(S.setNew&&VIEW!=='run'){{const k=S.setNew;setTimeout(()=>toast('🐾 문제 세트 완료! '+PETW()+' '+(k>1?k+'마리가':'한 마리가')+' 어딘가에 숨었어요'),900);S.setNew=0;save()}}CAT_PREV=v}
   renderShelf();renderMapSide();
   setSync(syncState);
@@ -542,7 +542,7 @@ function catSync(){const t=today();if(S.setDay!==t){S.setDay=t;S.setN=0;S.cats=[
 function setDone(n=1,stars=n){catSync();let got=0;if(stars>0){try{got=rmEarn(stars)}catch(e){}}if(RUN&&RUN.reward)RUN.reward.got=got;const b=S.setN||0;if(n>0){S.setN=Math.min(CAT_TOTAL,b+n);if(S.setN>b)S.setNew=S.setN-b;S.slotSj=S.slotSj||[];const sj=runSj();for(let k=b;k<S.setN;k++)S.slotSj[k]=sj}save();weekGift()}
 // 어느 과목 세트로 숨은 친구인지 기억해, 처음 만난 친구 수를 과목별로 센다(보호소 열기 조건)
 function runSj(){try{const ps=RUN&&RUN.steps.find(s=>s.k==='probs');const c=ps&&ps.list&&ps.list[0]&&C[ps.list[0].cid];return c&&c.sj==='soc'?'soc':'math'}catch(e){return 'math'}}
-function metN(){if(!S.met){S.met={math:Object.keys(S.dex||{}).length,soc:0};save()}return S.met}
+function metN(){if(!S.met){const n=Object.keys(S.dex||{}).length;S.met={math:n,soc:0,old:n};save()}else if(S.met.old==null){S.met.old=S.met.math||0;save()}return S.met}
 // ===== 보상 규칙: 맞힌 만큼 별, 고친 만큼 보너스, 찍기는 빼기 =====
 const FIX_CAP=10;
 function rewardSet(){const ps=RUN.steps.find(s=>s.k==='probs');if(!ps||!ps.list)return;const n=ps.list.length,t=today();

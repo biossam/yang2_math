@@ -1,4 +1,4 @@
-<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-22 11:16"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
+<!doctype html><html><head><title>yang2수학</title><script>var APPVER="12-22 11:56"</script><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="yang2수학"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF8EE"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.recbox{margin:10px 0 12px;padding:12px 14px;border:2px dashed var(--line,#E9DCC6);border-radius:18px;background:var(--card,#fff)}
 .recbox .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.recbox .rbtn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;background:#FF7563;color:#fff;cursor:pointer}
 .recbox .rbtn.stop{background:#2B2B38}.recbox .rbtn.ghost{background:transparent;color:var(--sub,#8a7f72);border:1.5px solid var(--line,#E9DCC6)}
 .recbox .rt{font-variant-numeric:tabular-nums;font-weight:800}.recbox .dot{width:10px;height:10px;border-radius:50%;background:#FF4B3A;animation:rblink 1s infinite}@keyframes rblink{50%{opacity:.2}}
@@ -1766,7 +1766,7 @@ function render(){
   else if(VIEW==='room')m.innerHTML=roomHTML();
   else if(VIEW==='run')m.innerHTML=runHTML();
   if(VIEW!=='run')m.insertAdjacentHTML('afterbegin',topbarHTML()+'<nav class="topnav" aria-label="메뉴">'+navHTML()+'</nav>');if(VIEW==='room'&&typeof rmWander==='function'){rmWander();rmDragInit()};
-  placeCats(m);
+  placeCats(m);if(VIEW==='home'){try{if(typeof shShow==='function')shShow()}catch(e){}}
   {const v=catSync();if(S.setNew&&VIEW!=='run'){{const k=S.setNew;setTimeout(()=>toast('🐾 문제 세트 완료! '+PETW()+' '+(k>1?k+'마리가':'한 마리가')+' 어딘가에 숨었어요'),900);S.setNew=0;save()}}CAT_PREV=v}
   renderShelf();renderMapSide();
   setSync(syncState);
@@ -2076,7 +2076,7 @@ function catSync(){const t=today();if(S.setDay!==t){S.setDay=t;S.setN=0;S.cats=[
 function setDone(n=1,stars=n){catSync();let got=0;if(stars>0){try{got=rmEarn(stars)}catch(e){}}if(RUN&&RUN.reward)RUN.reward.got=got;const b=S.setN||0;if(n>0){S.setN=Math.min(CAT_TOTAL,b+n);if(S.setN>b)S.setNew=S.setN-b;S.slotSj=S.slotSj||[];const sj=runSj();for(let k=b;k<S.setN;k++)S.slotSj[k]=sj}save();weekGift()}
 // 어느 과목 세트로 숨은 친구인지 기억해, 처음 만난 친구 수를 과목별로 센다(보호소 열기 조건)
 function runSj(){try{const ps=RUN&&RUN.steps.find(s=>s.k==='probs');const c=ps&&ps.list&&ps.list[0]&&C[ps.list[0].cid];return c&&c.sj==='soc'?'soc':'math'}catch(e){return 'math'}}
-function metN(){if(!S.met){S.met={math:Object.keys(S.dex||{}).length,soc:0};save()}return S.met}
+function metN(){if(!S.met){const n=Object.keys(S.dex||{}).length;S.met={math:n,soc:0,old:n};save()}else if(S.met.old==null){S.met.old=S.met.math||0;save()}return S.met}
 // ===== 보상 규칙: 맞힌 만큼 별, 고친 만큼 보너스, 찍기는 빼기 =====
 const FIX_CAP=10;
 function rewardSet(){const ps=RUN.steps.find(s=>s.k==='probs');if(!ps||!ps.list)return;const n=ps.list.length,t=today();
@@ -2880,11 +2880,12 @@ document.addEventListener('change',e=>{if(!CAM)return;const t=e.target;if(t.matc
 function shDexFull(){try{const L=BREEDS.filter(spOK);return L.length>0&&L.every(b=>S.dex&&S.dex[b.i])}catch(e){return false}}
 const SH_NEED=10;
 const shNeedSoc=()=>{try{return !!RANGES_S[curGrade()]}catch(e){return false}};
-function shUnlockOK(){try{const m=metN();return m.math>=SH_NEED&&(!shNeedSoc()||m.soc>=SH_NEED)}catch(e){return false}}
+// 사회가 생기기 전(2026.12.16 이전)에 이미 친구 10마리 이상을 만난 학생은 바로 열어 준다
+function shUnlockOK(){try{const m=metN();return (m.old||0)>=SH_NEED||(m.math>=SH_NEED&&(!shNeedSoc()||m.soc>=SH_NEED))}catch(e){return false}}
 function shGoalHTML(){try{if(shShow())return '';const m=metN();const f=(n)=>`<b>${Math.min(n,SH_NEED)}/${SH_NEED}</b>`;return `<br><br>🐾 <b>보호소</b>까지: 수학으로 만난 새 친구 ${f(m.math)}${shNeedSoc()?` · 사회로 만난 새 친구 ${f(m.soc)}`:''}`}catch(e){return ''}}
 function shShow(){try{const H=shS();if(S.shOpen||H.cur||Object.keys(H.adopted).length)return true;
   if(shUnlockOK()||shDexFull()){S.shOpen=today();save();setTimeout(shIntro,700);return true}return false}catch(e){return false}}
-function shIntro(){ask('🏡',shNeedSoc()?'수학·사회 친구를 10마리씩 만났어요!':'새 친구를 10마리 만났어요!',`열심히 공부해서 많은 친구를 만났어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
+function shIntro(){ask('🏡',(S.met&&S.met.old>=SH_NEED)?'친구를 10마리 넘게 만났어요!':shNeedSoc()?'수학·사회 친구를 10마리씩 만났어요!':'새 친구를 10마리 만났어요!',`열심히 공부해서 많은 친구를 만났어요. 이제 양이하우스에 <b>🐾 보호소</b>가 열렸어요.<br>보호소에는 가족을 기다리는 친구들이 있어요. 공부하며 매일 돌봐 주면 조금씩 마음을 열어요.<br><br><b>진짜 동물은 상으로 받는 게 아니라, 끝까지 함께하는 가족이에요.</b>`,[{t:'🐾 보호소 가 보기',cls:'go',fn:()=>{RM_TAB='shel';RM_EDIT=false;go('room')}}],'나중에')}
 const shWk=d=>{const w=new Date(d*86400000).getUTCDay();return w===0||w===6};
 const shIsDog=i=>i>=156;
 const shW=i=>shIsDog(i)?'강아지':'고양이';
